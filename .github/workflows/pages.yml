@@ -112,6 +112,10 @@ jobs:
     steps:
       # main's tool builds every version, also on a tag push (a tag may
       # predate the tool); fetch-depth 0 brings the tags.
+      # GitHub serves one deployment per commit: where main was deployed at a
+      # commit before its tag existed, the tag's run ends green and its site is
+      # not served. Push main and the tag together (git push origin main vX.Y.Z),
+      # or follow the tag with a commit that this workflow runs on.
       - uses: actions/checkout@v7
         with:
           ref: main
