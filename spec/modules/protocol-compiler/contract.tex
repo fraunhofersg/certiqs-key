@@ -3,7 +3,7 @@
 % Produced by harness/assemble_contract.py from module.yaml and claims/*.tex.
 % Edit the claim files and regenerate; `--check` fails if this file is stale.
 \documentclass[11pt,a4paper]{article}
-\pdftrailerid{60be5848636939ca2ca280f7f0febda7}
+\pdftrailerid{c60863c9495b6672b9ebb3478874403c}
 %% --- 1. Mathematics (order matters: physics after braket wins \ket, \tr) ---
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -309,7 +309,7 @@
 \newcommand{\termdef}[2]{\hypertarget{#1}{}\emph{#2}\index{#2}}
 \newcommand{\termref}[2]{\hyperlink{#1}{#2}}
 \newcommand{\exttermref}[3]{\hyperref{#1}{}{#2}{#3}}
-\hypersetup{pdftitle={Protocol compiler (protocol-compiler) -- contract 0.24.0}}
+\hypersetup{pdftitle={Protocol compiler (protocol-compiler) -- contract 0.25.0}}
 
 % Claims of other contracts cited here (\xref, [[...]]).
 \DeclareXref{foundations/def:binary64}{Definition}{Binary64 numbers, declared values and dyadic lattices}{../foundations/contract.pdf}
@@ -397,7 +397,7 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Protocol compiler (protocol-compiler)}\\[4pt]
-{\large Contract, version 0.24.0}
+{\large Contract, version 0.25.0}
 \end{center}
 \begin{overview}
 This module compiles a \termref{term-protocol-specification}{protocol specification} into the finite \termref{term-protocol-declaration}{protocol declaration} the key-rate engine consumes. The specification has five parts: Alice's source as the transmitter module emits it, the receiver's measurement, a reduction chain in two segments (source links that replace Alice's signal ensemble, then receiver links that replace Bob's measurement), the public announcements with sifting and key rule, and the constraint entries; the declaration comes with an \termref{term-index-map}{index map} fixing the order of every alphabet and of the sectors. Operators on the measured system are lists of sector blocks against a declared sector map, every numerical condition is decided exactly on the declared binary64 numbers at no tolerance, and the compiler passes declared data through unchanged, constructing only the raw-key map, the index map and the measurement families that carry the weights of public choices. Its main results are three. A public choice of known bias, such as a basis choice, enters as a weight inside the measurement operators and never as a separate fraction: the weighted family stays a measurement, a weight that depends on no private setting is reproduced exactly as the probability of its choice value wherever the weighted family is the one emitted, and a weight that depends on the private setting of a measuring station, of either party, is applied after that station's reduction chain and commutes with it (\hyperlink{claim-protocol-compiler/thm:choice-encoding}{Theorem~\ref*{thm:choice-encoding}}). Passing the validator's eight checks establishes every target condition of a \termref{term-well-formed-declaration}{well-formed declaration}, and every check except the feasibility check is complete, so a well-formed declaration is refused only when neither a default candidate nor a supplied witness state is verified to be feasible (\hyperlink{claim-protocol-compiler/thm:validator-soundness}{Theorem~\ref*{thm:validator-soundness}}). Gates at emission decide whether a well-formed declaration may back a key-length claim, and every gate failure has one fixed outcome: a refusal, or an emission flagged as not eligible to back such a claim (\hyperlink{claim-protocol-compiler/thm:gates}{Theorem~\ref*{thm:gates}}). The compiler decides what the record of the reduction chain and the transmitter's output make decidable and names the rest: the soundness of each reduction link, the licence that restricts the attacks considered, and the physical fidelity of the declared data are obligations it records and never establishes.
@@ -406,7 +406,7 @@ This module compiles a \termref{term-protocol-specification}{protocol specificat
 \noindent{\small\textcolor{nnGrey}{\itshape Grey text}, here and throughout, is non-normative: it explains, and nothing in it is assumed or proved.}
 
 \smallskip
-\noindent{\small The \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/spec/modules/protocol-compiler/design.md}{design notes} (non-normative) explain why the module is built as it is and draw its processing flowchart. The dependencies between the sections are drawn in \href{graphs/overview.svg}{the section dependency matrix}, and \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/spec/modules/protocol-compiler/graphs/README.md}{the graph index} opens every section's dependency graph. The \href{digest.pdf}{statements digest} holds every definition, assumption, result and requirement without the proofs. \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/harness/contract-reading.md}{How to read a contract} explains this layout and its links.}
+\noindent{\small The \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/spec/modules/protocol-compiler/design.md}{design notes} (non-normative) explain why the module is built as it is and draw its processing flowchart. The dependencies between the sections are drawn in \href{graphs/overview.svg}{the section dependency matrix}, and \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/spec/modules/protocol-compiler/graphs/README.md}{the graph index} opens every section's dependency graph. The \href{digest.pdf}{statements digest} holds every definition, assumption, result and requirement without the proofs. \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/harness/contract-reading.md}{How to read a contract} explains this layout and its links.}
 
 {\small\tableofcontents}
 
@@ -548,6 +548,8 @@ Term & Meaning & Defined in\\
 \exttermref{../foundations/contract.pdf}{term-factor-enclosure}{factor enclosure} & a matrix box of columns together with an exact positive diagonal core, such that the matrix is the product of a matrix L the box contains, the core and the adjoint of L & \extref{../foundations/contract.pdf}{foundations/def:factor-enclosure}\\
 \addlinespace[2pt]
 \termref{term-feasible-set}{feasible set} & The set of normalised block-list states on A and the measured system that meet the declared marginal and every constraint entry, each read exactly. & \mref{Definition}{def:feasible}\\
+\addlinespace[2pt]
+\exttermref{../foundations/contract.pdf}{term-floating-point-bound}{floating-point bound} & the tier of a key-rate number that is the value, computed with some arithmetic step in floating point whose rounding no claim bounds, of a lower bound on the minimum of the objective that a claim establishes under hypotheses that claim names & \extref{../foundations/contract.pdf}{foundations/def:tiers}\\
 \addlinespace[2pt]
 \termref{term-gate-outcome-table}{gate outcome table} & The table that assigns to each gate failure its outcome, a refusal or an emission that is not key-length-eligible, or none for the two certificate-absent rows, the refusal taking precedence where a declaration meets both kinds of row. & \mref{Definition}{def:gate-outcome-table}\\
 \addlinespace[2pt]
@@ -994,7 +996,7 @@ ensemble form is a POVM is Theorem~\ref{thm:sifting-and-key}\,(v).
 \claimmeta{\metalabel{Used by}\mref{Rem.}{rem:party-label-restriction}, \mref{Def.}{def:exact}, \mref{Def.}{def:target}, \mref{Def.}{def:feasible}, \mref{Lem.}{lem:hermitian-constraint-values}, \mref{Rem.}{rem:wellposed}, \mref{Def.}{def:homog}, \mref{Def.}{def:spec}, \mref{Def.}{def:compile}, \mref{Thm.}{thm:measurements-and-statistics}, \mref{Def.}{def:weighted}, \mref{Rem.}{rem:alphabet}, \mref{Thm.}{thm:sifting-and-key}, \mref{Thm.}{thm:feasibility}, \mref{Def.}{def:validator}, \mref{Thm.}{thm:validator-soundness}, \mref{Def.}{def:chaincond}, \mref{Thm.}{thm:chain-consumption}, \mref{Def.}{def:eligible}, \mref{Thm.}{thm:gates}, \mref{Ass.}{ass:coin}, \mref{Req.}{req:declaration-keys}, \mref{Req.}{req:operator-form}, \mref{Req.}{req:derived-objects}, \mref{Req.}{req:da1-source-identity}, \mref{Req.}{req:reference-companion-compiled}, \extref{../meat-core/contract.pdf}{meat-core/def:declaration}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/declaration.py}{certiqs_key.protocol_compiler.declaration:CandidateDeclaration}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/declaration.py}{certiqs_key.protocol_compiler.declaration:CandidateDeclaration}}
 
 % claim protocol-compiler/rem:party-label-restriction
 \claimsummary{protocol-compiler/rem:party-label-restriction}{Deriving the party labels from the factor list is narrower than the basic format, which may label the tensor factors of one sector differently. Only the premises placing the laboratories read the labels; two parties inside one measured system need two measured factors.}
@@ -1163,7 +1165,7 @@ POVM form these readings are the paragraphs above.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:summation-condition}, \mref{Def.}{def:target}, \mref{Rem.}{rem:engine-admission}, \mref{Def.}{def:feasible}, \mref{Def.}{def:well-formed-spec}, \mref{Def.}{def:compile}, \mref{Thm.}{thm:measurements-and-statistics}, \mref{Def.}{def:weighted}, \mref{Rem.}{rem:condfamily}, \mref{Ex.}{ex:condfamily}, \mref{Thm.}{thm:sifting-and-key}, \mref{Thm.}{thm:feasibility}, \mref{Def.}{def:validator}, \mref{Thm.}{thm:validator-soundness}, \mref{Def.}{def:chaincond}, \mref{Thm.}{thm:chain-consumption}, \mref{Thm.}{thm:band-a}, \mref{Def.}{def:eligible}, \mref{Thm.}{thm:gates}, \mref{Prop.}{prop:conservative}, \mref{Req.}{req:derived-objects}, \mref{Req.}{req:no-window}, \mref{Req.}{req:physical-family-decision}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/exact.py}{certiqs_key.foundations.exact:sum_in_declared_order}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/exact.py}{certiqs_key.foundations.exact:sum_in_declared_order}}
 
 % claim protocol-compiler/rem:summation-condition
 \claimsummary{protocol-compiler/rem:summation-condition}{Completeness alone says that the computed floating-point sum is the identity; the summation condition is what makes it an identity of the declared numbers. A family of exactly representable entries may therefore still be refused, since the condition is on the additions.}
@@ -1442,8 +1444,8 @@ semidefinite or scalar inequality, and $\omega\succeq0$ with $\tr\omega=1$.
 \metasep \metalabel{Used by}\mref{Lem.}{lem:hermitian-constraint-values}, \mref{Rem.}{rem:wellposed}, \mref{Rem.}{rem:block-restriction}, \mref{Def.}{def:homog}, \mref{Def.}{def:phi}, \mref{Thm.}{thm:measurements-and-statistics}, \mref{Thm.}{thm:feasibility}, \mref{Thm.}{thm:validator-soundness}, \mref{Prop.}{prop:conservative}, \extref{../meat-core/contract.pdf}{meat-core/def:feasible}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/feasibility.py}{certiqs_key.protocol_compiler.feasibility:in_feasible_set}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/feasibility.py}{certiqs_key.protocol_compiler.feasibility:in_feasible_set}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 % claim protocol-compiler/lem:hermitian-constraint-values
 \claimsummary{protocol-compiler/lem:hermitian-constraint-values}{For a Hermitian constraint operator and a Hermitian \ensuremath{\omega}, the partial trace of their product over the measured system is Hermitian and its trace real; under D(ii) and D(vi) every trusted right-hand side is Hermitian. So both sides of each constraint line can be compared.}
@@ -1713,7 +1715,7 @@ tagged.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:party-local-soundness}, \mref{Def.}{def:spec}, \mref{Def.}{def:compile}, \mref{Thm.}{thm:typing}, \mref{Thm.}{thm:feasibility}, \mref{Def.}{def:validator}, \mref{Thm.}{thm:validator-soundness}, \mref{Def.}{def:eligible}, \mref{Thm.}{thm:gates}, \mref{Prop.}{prop:conservative}, \mref{Ass.}{ass:atk}, \mref{Req.}{req:declaration-keys}, \mref{Req.}{req:tag-reading}, \extref{../meat-core/contract.pdf}{meat-core/def:homog}, \extref{../meat-core/contract.pdf}{meat-core/rem:tagged-entries-and-accumulation}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:licensed_for_the_emitted_mode}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:licensed_for_the_emitted_mode}}
 
 % claim protocol-compiler/rem:party-local-soundness
 \claimsummary{protocol-compiler/rem:party-local-soundness}{A party-local entry shrinks the feasible set more than its untagged reading and is sound only if every attack reaches its factor through a channel on that factor alone with a spectral certificate. The reduction chain's producer owes it and the attack-set licence attests it; nothing here decides it.}
@@ -2032,7 +2034,7 @@ its own map, compared at branch~(c) of V7 and nowhere else, for the reason
 \metasep \metalabel{Used by}\mref{Def.}{def:well-formed-spec}, \mref{Thm.}{thm:typing}, \mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:alphabet}, \mref{Thm.}{thm:sifting-and-key}, \mref{Rem.}{rem:sidecond}, \mref{Def.}{def:validator}, \mref{Thm.}{thm:chain-consumption}, \mref{Thm.}{thm:gates}, \mref{Ass.}{ass:spec}, \mref{Ass.}{ass:alice-meas}, \mref{Req.}{req:da1-source-identity}, \mref{Req.}{req:choice-weighting-record}, \mref{Req.}{req:band-a-ideal-receiver}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/spec.py}{certiqs_key.protocol_compiler.spec:ProtocolSpecification}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/spec.py}{certiqs_key.protocol_compiler.spec:ProtocolSpecification}}
 
 % claim protocol-compiler/def:well-formed-spec
 \claimsummary{protocol-compiler/def:well-formed-spec}{A specification is well-formed when its declared data are as declared: finite alphabets and systems, total tables, exactly admissible measurement families, the presented physical one included, normalised weights and Hermitian, tagged constraint blocks. The compiler decides every clause.}
@@ -2288,8 +2290,8 @@ accumulated by this map or by its consumer.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:typing}, \mref{Rem.}{rem:rbuilt}, \mref{Thm.}{thm:measurements-and-statistics}, \mref{Def.}{def:weighted}, \mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:condfamily}, \mref{Rem.}{rem:relabel}, \mref{Thm.}{thm:sifting-and-key}, \mref{Thm.}{thm:feasibility}, \mref{Def.}{def:validator}, \mref{Rem.}{rem:chain-and-validator}, \mref{Thm.}{thm:chain-consumption}, \mref{Thm.}{thm:band-a}, \mref{Thm.}{thm:gates}, \mref{Req.}{req:declaration-keys}, \mref{Req.}{req:pass-through}, \mref{Req.}{req:da1-source-identity}, \mref{Req.}{req:conditional-family-decision}, \mref{Req.}{req:reference-companion-compiled}, \extref{../meat-core/contract.pdf}{meat-core/cor:reference-companion-factors}, \extref{../meat-core/contract.pdf}{meat-core/prop:reference-companion}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:compile_specification}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:compile_specification}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 % claim protocol-compiler/thm:typing
 \claimsummary{protocol-compiler/thm:typing}{A declaration the compilation map emits satisfies the typing conditions D(i), D(ii), D(iv) and D(vi), and its index map is a bijection on every alphabet it indexes. Each follows from the construction or from a check decided on the emitted data, never from a source certificate.}
@@ -2317,8 +2319,8 @@ ordered and its index is recoverable from its semantic label.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:measurements-and-statistics}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:compile_specification}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:compile_specification}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 D(i): each system of $\Spec$ is declared finite-dimensional and each alphabet
@@ -2469,8 +2471,8 @@ general format).
 \metasep \metalabel{Used by}\mref{Thm.}{thm:measurements-and-statistics}, \mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:alphabet}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/statistics.py}{certiqs_key.protocol_compiler.statistics:phi_distribution}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/statistics.py}{certiqs_key.protocol_compiler.statistics:phi_distribution}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 % claim protocol-compiler/thm:measurements-and-statistics
 \claimsummary{protocol-compiler/thm:measurements-and-statistics}{Declared measurement families are exact POVMs block by block, per factor and, in POVM form, per Alice sector in the general format; the product and denoted ensemble families are POVMs by theorem. So D(iii) holds, and the statistics are a distribution on every normalised positive block-list state.}
@@ -2554,8 +2556,8 @@ on $\Chatset$.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:exactness}, \mref{Thm.}{thm:validator-soundness}, \mref{Thm.}{thm:chain-consumption}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:check_v3}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:check_v3}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 (i) The predicates are decided on the emitted objects, not inferred
@@ -2997,8 +2999,8 @@ family was decided.
 \metasep \metalabel{Used by}\mref{Def.}{def:well-formed-spec}, \mref{Thm.}{thm:measurements-and-statistics}, \mref{Lem.}{lem:weighted}, \mref{Lem.}{lem:weighted-factor}, \mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:exactness}, \mref{Rem.}{rem:condfamily}, \mref{Ex.}{ex:condfamily}, \mref{Rem.}{rem:relabel}, \mref{Rem.}{rem:alphabet}, \mref{Thm.}{thm:band-a}, \mref{Ass.}{ass:coin}, \mref{Rem.}{rem:coin-scope}, \mref{Req.}{req:choice-weighting-record}, \mref{Req.}{req:conditional-family-decision}, \mref{Req.}{req:binary64-weights}, \mref{Req.}{req:weight-preparation}, \mref{Req.}{req:setting-only-weighting}, \mref{Req.}{req:weight-list}, \mref{Req.}{req:stochastic-weights}, \mref{Req.}{req:weighted-family-emission}, \mref{Req.}{req:no-lattice-exponent}, \mref{Req.}{req:physical-family-decision}, \mref{Req.}{req:band-a-ideal-receiver}, \mref{Req.}{req:band-a-identity-link}, \mref{Req.}{req:reference-companion-compiled}, \extref{../meat-core/contract.pdf}{meat-core/cor:reference-companion-factors}, \extref{../meat-core/contract.pdf}{meat-core/prop:reference-companion}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:decide_conditional_families}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:decide_conditional_families}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 % claim protocol-compiler/lem:weighted
 \claimsummary{protocol-compiler/lem:weighted}{Weighting keeps a measurement a measurement and acts block by block. The independent form has the declared state-independent choice marginal; the setting-dependent form returns the delivered family when the choice is forgotten, and its choice marginal may depend on the state through the setting.}
@@ -3076,8 +3078,8 @@ function of the state, and \emph{no identity of the form
 \metasep \metalabel{Used by}\mref{Lem.}{lem:weighted-factor}, \mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:exactness}, \mref{Rem.}{rem:condfamily}, \mref{Ex.}{ex:condfamily}, \mref{Req.}{req:reference-companion-compiled}, \extref{../meat-core/contract.pdf}{meat-core/cor:reference-companion-factors}, \extref{../meat-core/contract.pdf}{meat-core/prop:reference-companion}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:choice_mass}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:choice_mass}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 (i) Each $N_{u,t}=q_tN_{u|t}\succeq0$ since $q_t>0$ and $N_{u|t}\succeq0$, and
@@ -3175,7 +3177,7 @@ $\Vset_P$ indexes no element of the weighted family, and so no block.
 \metasep \metalabel{Used by}\mref{Req.}{req:reference-companion-compiled}, \extref{../meat-core/contract.pdf}{meat-core/cor:reference-companion-factors}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/companion.py}{certiqs_key.protocol_compiler.companion:_weighted_factor}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/companion.py}{certiqs_key.protocol_compiler.companion:_weighted_factor}}
 
 \begin{proof}
 A pair $(v,f)$ lies in $\Vset_P$ exactly when $P(f\,|\,t(v))>0$
@@ -3323,8 +3325,8 @@ refusal emits no declaration.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:relabel}, \mref{Req.}{req:setting-only-weighting}, \mref{Req.}{req:stochastic-weights}, \mref{Req.}{req:weighted-family-emission}, \mref{Req.}{req:no-fixed-fraction}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:resolve_povm}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:resolve_povm}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 Under the hypothesis of (i)--(iii) the emitted family is the weighted family
@@ -3896,8 +3898,8 @@ $\hold=\mathsf B$.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:measurements-and-statistics}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/spec.py}{certiqs_key.protocol_compiler.spec:derived_holder_key_rule}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/spec.py}{certiqs_key.protocol_compiler.spec:derived_holder_key_rule}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 (i) is Definition~\ref{def:spec}\,(d) together with \eqref{eq:jointann}: the
@@ -4139,8 +4141,8 @@ and the two lists of decisions coincide item for item.
 \metasep \metalabel{Used by}\mref{Def.}{def:validator}, \mref{Thm.}{thm:validator-soundness}, \mref{Rem.}{rem:completeness}, \mref{Rem.}{rem:chain-and-validator}, \mref{Req.}{req:feasibility-witness}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/feasibility.py}{certiqs_key.protocol_compiler.feasibility:check_feasibility}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/feasibility.py}{certiqs_key.protocol_compiler.feasibility:check_feasibility}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 \emph{Idea.} The default candidate is $\tau_A\otimes\idon{\Qsys}/d_{\Qsys}$,
@@ -4617,8 +4619,8 @@ with $a$ the derived function.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:typing}, \mref{Thm.}{thm:measurements-and-statistics}, \mref{Rem.}{rem:condfamily}, \mref{Thm.}{thm:validator-soundness}, \mref{Def.}{def:chaincond}, \mref{Rem.}{rem:chain-and-validator}, \mref{Thm.}{thm:chain-consumption}, \mref{Req.}{req:tag-reading}, \mref{Req.}{req:no-window}, \mref{Req.}{req:validator-refusals}, \mref{Req.}{req:feasibility-witness}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:validate}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:validate}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 % claim protocol-compiler/thm:validator-soundness
 \claimsummary{protocol-compiler/thm:validator-soundness}{Passing the validator's eight checks establishes every target condition of a well-formed declaration, and every check but the feasibility check is complete, so a well-formed declaration is refused only when no default or supplied candidate is verified feasible. Every decision is finite and exact.}
@@ -4753,8 +4755,8 @@ the corresponding count of (iv).
 \metasep \metalabel{Used by}\mref{Rem.}{rem:condfamily}, \mref{Rem.}{rem:completeness}, \mref{Thm.}{thm:chain-consumption}, \mref{Def.}{def:eligible}, \mref{Thm.}{thm:gates}, \mref{Req.}{req:validation-transcript}, \mref{Req.}{req:witness-refusal-meaning}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:decidability_counts}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:decidability_counts}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 \emph{Idea.} Parts (i) and (ii) are proved together, by pairing each check
@@ -5346,8 +5348,8 @@ descriptors, and states neither.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:relabel}, \mref{Rem.}{rem:alphabet}, \mref{Rem.}{rem:chaincond-reductions}, \mref{Rem.}{rem:source-segment-rules}, \mref{Rem.}{rem:chain-and-validator}, \mref{Thm.}{thm:chain-consumption}, \mref{Rem.}{rem:coarse}, \mref{Thm.}{thm:band-a}, \mref{Ass.}{ass:link}, \mref{Req.}{req:operator-form}, \mref{Req.}{req:chain-refusals}, \mref{Req.}{req:band-a-identity-link}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/chain.py}{certiqs_key.protocol_compiler.chain:check_chain}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/chain.py}{certiqs_key.protocol_compiler.chain:check_chain}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 % claim protocol-compiler/rem:chaincond-reductions
 \claimsummary{protocol-compiler/rem:chaincond-reductions}{The compiler's (C1)\textendash{}(C3) are conditions on the record's fields and differ from the reductions module's composability, tuple chaining and stage order, whose numbers they share. That module proves the chain composes; this one decides on the record what can be decided there and names the rest.}
@@ -5658,8 +5660,8 @@ the \termref{term-band-a}{Band A} identity link, and no proof below invokes them
 \metasep \metalabel{Used by}\mref{Rem.}{rem:coarse}, \mref{Req.}{req:chain-refusals}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/chain.py}{certiqs_key.protocol_compiler.chain:check_chain}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/chain.py}{certiqs_key.protocol_compiler.chain:check_chain}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 \emph{Idea.} Items (i) and (i$'$) count what each condition decides. Items
@@ -6045,8 +6047,8 @@ $F_v=\Fph_v$, entry for entry, for every $v\in\Vset$.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:choice-encoding}, \mref{Thm.}{thm:band-a}, \mref{Req.}{req:band-a-ideal-receiver}, \mref{Req.}{req:band-a-identity-link}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/declared_premises.py}{certiqs_key.protocol_compiler.declared_premises:is_band_a}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_instances_bb84.py}{registry_instances_bb84.py}, \coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/declared_premises.py}{certiqs_key.protocol_compiler.declared_premises:is_band_a}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_instances_bb84.py}{registry_instances_bb84.py}, \coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 % claim protocol-compiler/thm:band-a
 \claimsummary{protocol-compiler/thm:band-a}{On the direct one-sector route every chain condition but the receiver family's exact admissibility holds by inspection, and the identity link, which delivers the declared measurement, is sound by exhibition. The receiver's residual physical content is the ideal-receiver assumption.}
@@ -6152,7 +6154,7 @@ receiver performs is Assumption~\ref{ass:ideal}, and no condition on the link.
 \metasep \metalabel{Used by}\mref{Req.}{req:band-a-ideal-receiver}, \mref{Req.}{req:band-a-identity-link}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_instances_bb84.py}{registry_instances_bb84.py}, \coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_instances_bb84.py}{registry_instances_bb84.py}, \coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}}
 
 \begin{proof}
 (i) $\sum_sd_s=d_{s_0}$ is the one-term sum, so $d_{\Qsys}=d_{s_0}$. The
@@ -6342,8 +6344,8 @@ channel (Definition~\ref{def:homog}).
 \metasep \metalabel{Used by}\mref{Rem.}{rem:gate-by-certificate-form}, \mref{Def.}{def:gate-outcome-table}, \mref{Thm.}{thm:gates}, \mref{Req.}{req:source-licence-passed-on}, \mref{Req.}{req:eligibility-flag}, \mref{Req.}{req:gate-outcomes}, \mref{Req.}{req:attestation-presence}, \mref{Req.}{req:vacuous-gate-report}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:GateId}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}, \coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_transmitter.py}{registry_transmitter.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:GateId}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}, \coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_transmitter.py}{registry_transmitter.py}}
 
 % claim protocol-compiler/rem:gate-by-certificate-form
 \claimsummary{protocol-compiler/rem:gate-by-certificate-form}{Gate (G2) refuses every block-form certificate by its form, pure or not, and admits an ensemble presentation, whose blocks are rank one by theorem; the refusal rests on scope, not on that difference. At several Alice sectors a presentation is not globally pure, and the gate does not demand it.}
@@ -6489,7 +6491,7 @@ emission, not key-length-eligible \\
 \metasep \metalabel{Used by}\mref{Thm.}{thm:gates}, \mref{Req.}{req:gate-outcomes}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
 
 % claim protocol-compiler/thm:gates
 \claimsummary{protocol-compiler/thm:gates}{Each gate is decidable or a presence test, and each failure has one fixed outcome, a refusal or an emission flagged as backing no key length, never a default, dropped entry, changed source mode or licence the compiler writes. Passing asserts nothing about the apparatus or attack-set inclusion.}
@@ -6616,8 +6618,8 @@ round.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:notfallback}, \mref{Req.}{req:gate-outcomes}, \mref{Req.}{req:attestation-presence}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}, \coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_transmitter.py}{registry_transmitter.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_protocol_compiler.py}{registry_protocol_compiler.py}, \coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_transmitter.py}{registry_transmitter.py}}
 
 \begin{proof}
 \emph{Idea.} Each gate condition is either a finite list of exact identities,
@@ -7232,7 +7234,7 @@ emitted.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:declaration}, \mref{Def.}{def:homog}, \mref{Def.}{def:compile}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/declaration.py}{certiqs_key.protocol_compiler.declaration:CandidateDeclaration}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/declaration.py}{certiqs_key.protocol_compiler.declaration:CandidateDeclaration}}
 
 % claim protocol-compiler/req:operator-form
 \claimsummary{protocol-compiler/req:operator-form}{Every operator on the measured system is held and emitted as its block list. Where there are several sectors its direct sum is formed only as the argument of chain condition (C4), decided there and discarded.}
@@ -7282,7 +7284,7 @@ $\tau_A^{1/2}M_x\tau_A^{1/2}$ from a POVM slot.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:declaration}, \mref{Def.}{def:compile}, \mref{Def.}{def:weighted}, \extref{../foundations/contract.pdf}{foundations/def:declared-data}, \extref{../foundations/contract.pdf}{foundations/req:consumer-decides-exactly}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:compile_specification}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:compile_specification}}
 
 % claim protocol-compiler/req:derived-objects
 \claimsummary{protocol-compiler/req:derived-objects}{The product family, the lifted operators and the family an ensemble form denotes are rules of the general format and never data: nothing forms, rounds or decides them. Every exact predicate is decided per measured factor and per Alice sector on declared blocks.}
@@ -7332,7 +7334,7 @@ party-locally, whatever module emitted it.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:homog}, \mref{Def.}{def:validator}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:check_v6}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:check_v6}}
 
 % claim protocol-compiler/req:no-window
 \claimsummary{protocol-compiler/req:no-window}{The engine declares no numerical tolerance, so no check of the validator reads a window and nothing in this contract is decided at one. Licensing and the admission predicates are decided exactly.}
@@ -7351,7 +7353,7 @@ Definition~\ref{def:exact} are decided exactly.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:exact}, \mref{Def.}{def:homog}, \mref{Def.}{def:validator}, \extref{../foundations/contract.pdf}{foundations/req:consumer-decides-exactly}, \extref{../foundations/contract.pdf}{foundations/req:tolerance-scope}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:validate}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:validate}}
 
 % claim protocol-compiler/req:source-licence-passed-on
 \claimsummary{protocol-compiler/req:source-licence-passed-on}{A declaration carries the transmitter's source-replacement licence record, re-decided by gate (G2), to the consuming engine exactly when it is emitted in trusted-source mode with Alice's dimension at least two. Its certificate and attestation are the ones supplied.}
@@ -7374,7 +7376,7 @@ demanded nor emitted (\xref{transmitter/req:licence-scope}).
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:eligible}, \extref{../transmitter/contract.pdf}{transmitter/def:srcert}, \extref{../transmitter/contract.pdf}{transmitter/req:attestation-record}, \extref{../transmitter/contract.pdf}{transmitter/req:licence-scope}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:compile_specification}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:compile_specification}}
 
 % claim protocol-compiler/req:da1-source-identity
 \claimsummary{protocol-compiler/req:da1-source-identity}{In trusted-source mode at d\_A = 1 each weighted member of the source's ensemble must equal the letter's measurement weight times the summed ensemble, decided exactly, or the specification is refused. Alice's letter weights then equal the source's, and no emitted state depends on the letter.}
@@ -7424,7 +7426,7 @@ in the declared order and the first entry at which the two sides differ.
 \claimreading{With a trusted source and a one-dimensional retained system A, Alice's letter is local randomness that the analysis treats as independent of everything the source sends out. The engine therefore requires two things of the declaration and refuses it otherwise: Alice's letter probabilities equal the source's, number for number, and every letter of positive probability is sent as the same state. A source whose emitted state depends on the letter is declared with a retained system A of dimension two or more and a source-replacement certificate.}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:declaration}, \mref{Def.}{def:spec}, \mref{Def.}{def:compile}, \mref{Ass.}{ass:alice-meas}, \extref{../meat-core/contract.pdf}{meat-core/def:roundmodel}, \extref{../meat-core/contract.pdf}{meat-core/prop:trivial-alice-system}, \extref{../transmitter/contract.pdf}{transmitter/ass:ens}, \extref{../transmitter/contract.pdf}{transmitter/def:source-segment}, \extref{../transmitter/contract.pdf}{transmitter/def:srcert}, \extref{../transmitter/contract.pdf}{transmitter/rem:da1}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/declared_premises.py}{certiqs_key.protocol_compiler.declared_premises:decide_da1_source_identity}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/declared_premises.py}{certiqs_key.protocol_compiler.declared_premises:decide_da1_source_identity}}
 
 % claim protocol-compiler/req:choice-weighting-record
 \claimsummary{protocol-compiler/req:choice-weighting-record}{Both forms of the choice-weighted family are formed, and emitted wherever they are the emitted family. The setting-dependent weighting adds no link and no register to the chain record, which stays unchanged, and is recorded beside it, one entry per weighted factor.}
@@ -7491,7 +7493,7 @@ rest.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:compile}, \mref{Def.}{def:weighted}, \mref{Rem.}{rem:condfamily}, \mref{Ex.}{ex:condfamily}, \mref{Def.}{def:chaincond}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:decide_conditional_families}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:decide_conditional_families}}
 
 % claim protocol-compiler/req:binary64-weights
 \claimsummary{protocol-compiler/req:binary64-weights}{A declared weight in either form that is not exactly a finite binary64 number is rejected as malformed input before it enters any sum or product. This is the declared input type, not a failed predicate, and it has no refusal string of its own.}
@@ -7513,7 +7515,7 @@ report and no refusal string.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:weighted}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:weighted_family}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:weighted_family}}
 
 % claim protocol-compiler/req:weight-preparation
 \claimsummary{protocol-compiler/req:weight-preparation}{Decimal and rational user weights may be converted to binary64 by the declaring entry point before they reach this module, with the moves recorded and normalisation and bound directions preserved. The preparation asserts no bound on the resulting change of key rate.}
@@ -7536,7 +7538,7 @@ resulting change of the key rate.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:weighted}, \mref{Req.}{req:binary64-weights}, \extref{../foundations/contract.pdf}{foundations/req:who-snaps}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/runs/inputs.py}{certiqs_key.runs.inputs:prepare_probabilities}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/runs/inputs.py}{certiqs_key.runs.inputs:prepare_probabilities}}
 
 % claim protocol-compiler/req:setting-only-weighting
 \claimsummary{protocol-compiler/req:setting-only-weighting}{A setting-dependent weighting presented through anything but the station's setting, such as the outcome alphabet or the device outcome, is refused by type. A value whose weight varied with the device outcome would be inferred from it and would not be a choice.}
@@ -7558,7 +7560,7 @@ component other than that factor's setting.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:weighted}, \mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:relabel}, \mref{Ass.}{ass:coin}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:refuse_outcome_dependent_weighting}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:refuse_outcome_dependent_weighting}}
 
 % claim protocol-compiler/req:weight-list
 \claimsummary{protocol-compiler/req:weight-list}{The declared weights of the setting-independent form are decided exactly: each positive by its sign, and their sum equal to one in the declared order without rounding. A weight that is not positive is refused by type, and a list whose sum is not one or rounds is refused with one named reason.}
@@ -7580,7 +7582,7 @@ or whose declared-order accumulation rounds at some addition, is refused with
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:weighted}, \extref{../foundations/contract.pdf}{foundations/req:declared-order}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:weighted_family}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:weighted_family}}
 
 % claim protocol-compiler/req:stochastic-weights
 \claimsummary{protocol-compiler/req:stochastic-weights}{The declared matrix of a setting-dependent weighting is decided exactly: every entry non-negative by its sign and every row sum equal to one in the declared order without rounding. A negative entry or a row not summing exactly to one is refused with its own reason.}
@@ -7603,7 +7605,7 @@ declared-order sum is not exactly $1$, is refused with
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:weighted}, \mref{Thm.}{thm:choice-encoding}, \extref{../foundations/contract.pdf}{foundations/req:declared-order}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:setting_weighted_family}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:setting_weighted_family}}
 
 % claim protocol-compiler/req:weighted-family-emission
 \claimsummary{protocol-compiler/req:weighted-family-emission}{Every product a weighting forms is decided binary64, emitted or handed on, and the emitted family exactly admissible, before anything is emitted. A failure refuses and emits nothing; an exact product that is binary64 but off the instance's lattice is emitted as it is.}
@@ -7636,7 +7638,7 @@ on it exactly and on it alone.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:exact}, \mref{Def.}{def:weighted}, \mref{Thm.}{thm:choice-encoding}, \mref{Def.}{def:chaincond}, \extref{../foundations/contract.pdf}{foundations/req:exact-emission}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:decide_emission}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:decide_emission}}
 
 % claim protocol-compiler/req:no-lattice-exponent
 \claimsummary{protocol-compiler/req:no-lattice-exponent}{The compiler declares no lattice exponent for what it emits, so it never rounds or snaps its emission and never declares a nearby family: a failed emission condition refuses. It owes its consumer the five exact conditions, not a lattice.}
@@ -7670,7 +7672,7 @@ rather than inheriting them from a lattice.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:exact}, \mref{Def.}{def:weighted}, \mref{Req.}{req:weighted-family-emission}, \extref{../foundations/contract.pdf}{foundations/req:declared-lattice}, \extref{../foundations/contract.pdf}{foundations/req:exact-emission}, \extref{../foundations/contract.pdf}{foundations/req:who-snaps}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:decide_emission}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:decide_emission}}
 
 % claim protocol-compiler/req:no-fixed-fraction
 \claimsummary{protocol-compiler/req:no-fixed-fraction}{The emitted declaration carries the output-state test-statistics model and never a fixed fraction. A specification requesting a state-independent fraction applied outside the operators is refused.}
@@ -7698,7 +7700,7 @@ applied outside the operators --- is refused with
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:choice-encoding}, \mref{Rem.}{rem:exactness}, \extref{../reductions/contract.pdf}{reductions/ass:tsm}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:refuse_fixed_fraction}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/weights.py}{certiqs_key.protocol_compiler.weights:refuse_fixed_fraction}}
 
 \section{Requirements: validation, feasibility and the chain}\label{group-protocol-compiler/req:validator-refusals}
 \sectionintro{The engine refuses a failing check with a reason naming it, repairs nothing, and reports in a check's transcript only the decisions it took. It tests the default feasibility candidate before a supplied witness, emits neither, and never reports a refusal for want of a witness as a defect of the protocol. It decides the presented physical receiver family exactly admissible on every route, and refuses a chain failing one of its conditions where the chain is consumed, before a declaration exists. It takes the Band-A route only for one \termref{term-measured-factor}{measured factor} whose receiver system, and transmitted system where the source is trusted, is two-dimensional and whose declared family is projective, and only where that factor's one link supplies the identity channel as data, keeps the outcomes as they are and delivers the declared family. It emits both segments of the chain record and both slots of every link, empty or not, and omits the link-soundness row from its ledger only on \termref{term-band-a}{Band A} and on a single exact instance link the reductions module emitted in the same run, a provenance it never reads from the specification. Where the chain carries a reference companion, it compiles a companion declaration beside the declaration by the same map, decides none of its family's predicates and emits it evaluation-only, with no run of its own.}
@@ -7744,7 +7746,7 @@ and what the check names with it:
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:validator}, \mref{Thm.}{thm:validator-soundness}, \extref{../foundations/contract.pdf}{foundations/req:consumer-decides-exactly}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:validate}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:validate}}
 
 % claim protocol-compiler/req:validation-transcript
 \claimsummary{protocol-compiler/req:validation-transcript}{A check may stop at a failed prerequisite or predicate. Its transcript then reports only the decisions it took, in their execution order, and no outcome is inferred for a predicate it did not execute.}
@@ -7762,7 +7764,7 @@ a predicate it did not execute.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:validator}, \mref{Thm.}{thm:validator-soundness}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:CheckOutcome}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/validation.py}{certiqs_key.protocol_compiler.validation:CheckOutcome}}
 
 % claim protocol-compiler/req:feasibility-witness
 \claimsummary{protocol-compiler/req:feasibility-witness}{At a non-empty constraint list the engine tests the default candidate first and, if it fails, a supplied witness, emits neither, and refuses exactly when the default candidate fails and no supplied witness verifies.}
@@ -7789,7 +7791,7 @@ the supplied one fails.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:feasible}, \mref{Thm.}{thm:feasibility}, \mref{Def.}{def:validator}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/feasibility.py}{certiqs_key.protocol_compiler.feasibility:check_feasibility}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/feasibility.py}{certiqs_key.protocol_compiler.feasibility:check_feasibility}}
 
 % claim protocol-compiler/req:witness-refusal-meaning
 \claimsummary{protocol-compiler/req:witness-refusal-meaning}{A refusal at the feasibility check is never reported to a user as a defect of the protocol: it means only that no feasible state was shown, and a well-formed declaration can be refused there.}
@@ -7835,7 +7837,7 @@ first inexact addition). The decision stops at the first failure.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:exact}, \mref{Def.}{def:well-formed-spec}, \mref{Def.}{def:weighted}, \mref{Def.}{def:chaincond}, \mref{Thm.}{thm:band-a}, \mref{Req.}{req:conditional-family-decision}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:decide_physical_family}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:decide_physical_family}}
 
 % claim protocol-compiler/req:chain-refusals
 \claimsummary{protocol-compiler/req:chain-refusals}{A chain failing a condition on it is refused where it is consumed, before a declaration exists, with a reason naming the condition; the licensed-only and source-mode rules have reasons of their own. No refusal emits a declaration.}
@@ -7866,7 +7868,7 @@ declaration.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:chaincond}, \mref{Rem.}{rem:source-segment-rules}, \mref{Thm.}{thm:chain-consumption}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/chain.py}{certiqs_key.protocol_compiler.chain:check_chain}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/chain.py}{certiqs_key.protocol_compiler.chain:check_chain}}
 
 % claim protocol-compiler/req:band-a-ideal-receiver
 \claimsummary{protocol-compiler/req:band-a-ideal-receiver}{A specification on the Band-A route is refused unless it has one measured factor, a two-dimensional receiver system and transmitted system, and a projective declared receiver measurement. The route then never rests on an ideal-receiver premise its own declared data contradict.}
@@ -7924,7 +7926,7 @@ index of the first element that is not a projector, unless
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:spec}, \mref{Def.}{def:weighted}, \mref{Def.}{def:banda}, \mref{Thm.}{thm:band-a}, \mref{Ass.}{ass:ideal}, \mref{Req.}{req:physical-family-decision}, \mref{Req.}{req:band-a-identity-link}
 \metasep \metalabel{Used by}\mref{Req.}{req:band-a-identity-link}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/declared_premises.py}{certiqs_key.protocol_compiler.declared_premises:decide_band_a_ideal_receiver}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/declared_premises.py}{certiqs_key.protocol_compiler.declared_premises:decide_band_a_ideal_receiver}}
 
 % claim protocol-compiler/req:band-a-identity-link
 \claimsummary{protocol-compiler/req:band-a-identity-link}{On the Band-A route the one receiver link must supply the identity channel as data and keep the outcomes as they are, and the pullback identity then decides that the measurement the link delivers is the declared one. A specification failing any of this is refused before a declaration exists.}
@@ -7973,7 +7975,7 @@ declaration alone.
 \claimreading{The idealised Band-A route is taken only when its one reduction step is the identity map given as numbers, keeps your outcomes as they are, and hands on exactly the measurement you declared. The engine checks all three on the record and refuses anything else, so on this route the key length is always computed for the measurement your declaration names, with any declared public choice applied to it, and the premise that the reduction step is sound is proved rather than left to you.}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:weighted}, \mref{Def.}{def:chaincond}, \mref{Def.}{def:banda}, \mref{Thm.}{thm:band-a}, \mref{Ass.}{ass:link}, \mref{Req.}{req:chain-refusals}, \mref{Req.}{req:band-a-ideal-receiver}, \mref{Req.}{req:link-row-provenance}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/declared_premises.py}{certiqs_key.protocol_compiler.declared_premises:decide_band_a_identity_link}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/declared_premises.py}{certiqs_key.protocol_compiler.declared_premises:decide_band_a_identity_link}}
 
 % claim protocol-compiler/req:chain-record-slots
 \claimsummary{protocol-compiler/req:chain-record-slots}{The emitted chain record carries the source segment, the receiver segment and, on every link, the constraint slot and the licence slot, whether or not they are empty, Band A included.}
@@ -7994,7 +7996,7 @@ empty and the receiver segment is one identity link with both slots empty.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:chaincond}, \extref{../reductions/contract.pdf}{reductions/rem:ordering}
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:chain_record}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:chain_record}}
 
 % claim protocol-compiler/req:link-row-provenance
 \claimsummary{protocol-compiler/req:link-row-provenance}{The ledger omits \hyperlink{claim-protocol-compiler/ass:link}{A-LINK} only on Band A and where every measured factor's receiver segment is the single exact instance link of a reductions artefact of the same run, with the identity outcome correspondence. That provenance is the run's, never read from the specification.}
@@ -8068,7 +8070,7 @@ fails, the row is emitted.
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:spec}, \mref{Def.}{def:weighted}, \mref{Rem.}{rem:relabel}, \mref{Def.}{def:chaincond}, \mref{Thm.}{thm:chain-consumption}, \mref{Rem.}{rem:obligations-discharged}, \mref{Def.}{def:banda}, \mref{Thm.}{thm:band-a}, \mref{Ass.}{ass:link}, \mref{Req.}{req:band-a-ideal-receiver}, \mref{Req.}{req:band-a-identity-link}, \extref{../reductions/contract.pdf}{reductions/cor:entries}, \extref{../reductions/contract.pdf}{reductions/domination/def:domination-link}, \extref{../reductions/contract.pdf}{reductions/lem:linear}, \extref{../reductions/contract.pdf}{reductions/thm:chain}, \extref{../reductions/contract.pdf}{reductions/thm:emit}, \extref{../reductions/contract.pdf}{reductions/thm:emitted-product}, \extref{../reductions/contract.pdf}{reductions/thm:licence}, \extref{../reductions/contract.pdf}{reductions/thm:transfer}
 \metasep \metalabel{Assumes}\extaref{../reductions/contract.pdf}{reductions/ass:meas}{A-MEAS}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:link_row_discharged}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/compile.py}{certiqs_key.protocol_compiler.compile:link_row_discharged}}
 
 % claim protocol-compiler/req:reference-companion-compiled
 \claimsummary{protocol-compiler/req:reference-companion-compiled}{Where the chains of one or more measured factors carry a reference companion, the compiler forms beside the declaration one companion replacing each, by the same map, weighted exactly with its factor enclosures, decides none of its predicates and emits it evaluation-only, with no run of its own.}
@@ -8131,13 +8133,13 @@ companion} $\Decl^{\mathrm{ref}}$, in \iface{reference_companion}:
   companion of and the companion's record carried unchanged.
 \end{enumerate}
 Where no measured factor's last link carries a companion, nothing of this
-requirement applies, and the run forms its first-order number on $\Decl$
+requirement applies, and the run forms its \exttermref{../foundations/contract.pdf}{term-floating-point-bound}{floating-point bound} on $\Decl$
 alone, its blocks resting as the records of the artefact say.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:declaration}, \mref{Def.}{def:exact}, \mref{Def.}{def:compile}, \mref{Def.}{def:weighted}, \mref{Lem.}{lem:weighted}, \mref{Lem.}{lem:weighted-factor}, \mref{Def.}{def:validator}, \mref{Def.}{def:chaincond}, \mref{Req.}{req:pass-through}, \extref{../foundations/contract.pdf}{foundations/def:factor-enclosure}, \extref{../meat-core/contract.pdf}{meat-core/prop:reference-companion}, \extref{../meat-core/contract.pdf}{meat-core/req:companion-admission}, \extref{../reductions/contract.pdf}{reductions/cor:reference-companion}, \extref{../reductions/contract.pdf}{reductions/lem:row-relaxation}, \extref{../reductions/contract.pdf}{reductions/req:reference-companion}
 \metasep \metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/req:companion-admission}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/companion.py}{certiqs_key.protocol_compiler.companion:compile_reference_companion}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/companion.py}{certiqs_key.protocol_compiler.companion:compile_reference_companion}}
 
 \section{Requirements: the emission gates}\label{group-protocol-compiler/req:eligibility-flag}
 \sectionintro{The engine emits the eligibility flag true only for a key-length-eligible declaration and produces, for each gate failure, the outcome the \termref{term-gate-outcome-table}{gate outcome table} fixes. It tests attestations for presence and never for truth, and records a vacuous pass of the licensed-class gate as vacuous.}
@@ -8158,7 +8160,7 @@ only if that declaration is \termref{term-key-length-eligible}{key-length-eligib
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:eligible}, \mref{Thm.}{thm:gates}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
 
 % claim protocol-compiler/req:gate-outcomes
 \claimsummary{protocol-compiler/req:gate-outcomes}{A failing check or a failing certificate is refused with the check or the condition named, whatever else fails; an unlicensed list or an absent attack-set licence alone is emitted marked not key-length-eligible. The engine never supplies a missing attestation or proceeds as though it had one.}
@@ -8215,7 +8217,7 @@ had one.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:compile}, \mref{Def.}{def:eligible}, \mref{Def.}{def:gate-outcome-table}, \mref{Thm.}{thm:gates}, \extref{../foundations/contract.pdf}{foundations/req:consumer-decides-exactly}, \extref{../transmitter/contract.pdf}{transmitter/def:source-spec}, \extref{../transmitter/contract.pdf}{transmitter/req:failing-certificate}, \extref{../transmitter/contract.pdf}{transmitter/req:licence-scope}, \extref{../transmitter/contract.pdf}{transmitter/req:marginal-fill}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
 
 % claim protocol-compiler/req:attestation-presence
 \claimsummary{protocol-compiler/req:attestation-presence}{The retention attestation (SR3) behind gate (G2) and the attack-set licence behind gate (G3)(b) are tested for presence and never for truth. The engine never supplies one and never verifies one.}
@@ -8236,7 +8238,7 @@ never verifies one.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:eligible}, \mref{Thm.}{thm:gates}, \mref{Ass.}{ass:atk}, \extref{../transmitter/contract.pdf}{transmitter/def:srcert}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
 
 % claim protocol-compiler/req:vacuous-gate-report
 \claimsummary{protocol-compiler/req:vacuous-gate-report}{In untrusted-source mode gate (G3)(a) passes by construction, so the gate report records it as passed vacuously and not as passed. A vacuous pass is never reported as evidence of anything.}
@@ -8254,7 +8256,7 @@ it never reports the vacuous pass as evidence of anything.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:eligible}, \mref{Rem.}{rem:degenerate}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/protocol_compiler/gates.py}{certiqs_key.protocol_compiler.gates:resolve_gates}}
 \clearpage
 \bookmarksetupnext{level=part}
 \section*{Interface}\addcontentsline{toc}{section}{Interface}

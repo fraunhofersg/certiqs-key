@@ -33,7 +33,6 @@ import numpy as np
 import pytest
 from instances.common.errors import OpticalModelError
 from instances.common.honest.single_photon_loss_depolarizing import (
-    PHI_PLUS_FOCK,
     channel_state,
     honest_distribution,
     honest_provider,
@@ -42,10 +41,22 @@ from instances.common.honest.single_photon_loss_depolarizing import (
 )
 from instances.common.optics import ReceiverParameters
 from optical_bb84_prologue import run_prologue
+from tests.support.bell_states import PHI_PLUS
 from tests.support.lowered_templates import ANNOUNCEMENT_RESOLVED
 
-from certiqs_key.foundations.exact import Cx
+from certiqs_key.foundations.exact import Cx, matrix
 from certiqs_key.protocol_compiler.declaration import CandidateDeclaration
+
+#: ``|Phi^+><Phi^+|`` on ``A (x) C_1``, whose one-photon basis is
+#: ``[|V>, |H>]``: the vector ``[0, 1, 1, 0]/sqrt2``, written out.
+PHI_PLUS_FOCK = matrix(
+    (
+        (0, 0, 0, 0),
+        (0, F(1, 2), F(1, 2), 0),
+        (0, F(1, 2), F(1, 2), 0),
+        (0, 0, 0, 0),
+    )
+)
 
 _CACHE: dict[tuple[int, int | None], CandidateDeclaration] = {}
 
@@ -140,7 +151,9 @@ def test_the_channel_state_is_an_exact_normalized_hermitian_psd_state(
     qber: F, transmittance: F
 ) -> None:
     """Trace one EXACTLY, Hermitian exactly, and positive to the float floor."""
-    state = channel_state(qber=qber, transmittance=transmittance, cutoff=1, q_dim=9)
+    state = channel_state(
+        PHI_PLUS, qber=qber, transmittance=transmittance, cutoff=1, q_dim=9
+    )
     assert _trace(state) == 1
     assert _is_hermitian(state)
     assert _smallest_eigenvalue(state) > -1e-15
@@ -159,6 +172,7 @@ def test_the_alice_marginal_is_the_maximally_mixed_qubit_at_every_loss(
     """
     q_dim = 9
     state = channel_state(
+        PHI_PLUS,
         qber=F(1, 50), transmittance=transmittance, cutoff=1, q_dim=q_dim
     )
     for alice_row in range(2):
@@ -173,7 +187,9 @@ def test_the_alice_marginal_is_the_maximally_mixed_qubit_at_every_loss(
 def test_at_zero_error_and_no_loss_the_state_is_phi_plus_in_the_photon_block() -> None:
     """``v = 1`` leaves the projector alone; the padding carries no weight."""
     q_dim = 9
-    state = channel_state(qber=F(0), transmittance=F(1), cutoff=1, q_dim=q_dim)
+    state = channel_state(
+        PHI_PLUS, qber=F(0), transmittance=F(1), cutoff=1, q_dim=q_dim
+    )
     for alice_row in range(2):
         for photon_row in range(2):
             for alice_column in range(2):
@@ -196,7 +212,9 @@ def test_the_flag_sectors_and_the_higher_photon_blocks_carry_no_weight() -> None
     statistics rather than an arbitrary padding.
     """
     q_dim = 9
-    state = channel_state(qber=F(1, 50), transmittance=F(3, 4), cutoff=1, q_dim=q_dim)
+    state = channel_state(
+        PHI_PLUS, qber=F(1, 50), transmittance=F(3, 4), cutoff=1, q_dim=q_dim
+    )
     occupied = {0, 1, 2}  # the vacuum and the two one-photon basis vectors
     for alice in range(2):
         for c in range(q_dim):
@@ -358,13 +376,13 @@ def test_a_float_or_an_out_of_domain_parameter_is_refused(
 
 def test_a_cutoff_below_one_has_nowhere_to_put_the_photon() -> None:
     with pytest.raises(OpticalModelError, match="at least 1"):
-        channel_state(qber=F(1, 50), transmittance=F(1), cutoff=0, q_dim=9)
+        channel_state(PHI_PLUS, qber=F(1, 50), transmittance=F(1), cutoff=0, q_dim=9)
 
 
 def test_a_declaration_too_small_for_the_preserved_space_is_refused() -> None:
     """``d_Q`` below ``(N+1)(N+2)/2`` is not a declaration of this model."""
     with pytest.raises(OpticalModelError, match="preserved dimension"):
-        channel_state(qber=F(1, 50), transmittance=F(1), cutoff=2, q_dim=5)
+        channel_state(PHI_PLUS, qber=F(1, 50), transmittance=F(1), cutoff=2, q_dim=5)
 
 
 def test_a_declaration_that_is_not_a_qubit_source_is_refused() -> None:

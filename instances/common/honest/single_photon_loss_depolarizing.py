@@ -1,7 +1,7 @@
 """Library model ``single_photon_loss_depolarizing``: one photon, a depolarizer, loss.
 
-ONE MODEL for optical BB84, any instance written in Python that reads
-:data:`PHI_PLUS_FOCK`, and a protocol document. The text below is
+ONE MODEL for optical BB84, any instance written in Python that calls
+:func:`one_photon_state`, and a protocol document. The text below is
 the instance's own.
 
 WHAT THE MODEL IS
@@ -14,10 +14,13 @@ honest model is the simplest one that has anything to say about loss:
 
     rho(Q, eta) = eta * [ omega(Q) on A (x) C_1 ]  +  (1 - eta) * [ tau_A (x) vac ]
 
--- a single photon that arrives with probability ``eta`` carrying the Werner
-state ``omega(Q) = v |Phi+><Phi+| + (1 - v) 1/4``, ``v = 1 - 2Q``, and vacuum
-otherwise. Both ``Q`` and ``eta`` are exact rationals and MODEL parameters, never
-observed frequencies; a ``float`` is refused rather than widened, for the reason
+-- a single photon that arrives with probability ``eta`` carrying the
+depolarized source state ``omega(Q) = v Psi + (1 - v) tau_A (x) 1/2``,
+``v = 1 - 2Q``, and vacuum otherwise. ``Psi`` is the state the declaration's own
+source-replacement certificate declares, ``|Phi+><Phi+|`` for optical BB84,
+and is read from the declaration. Both ``Q`` and ``eta`` are exact rationals
+and MODEL parameters, never observed frequencies; a ``float`` is refused rather
+than widened, for the reason
 :mod:`instances.common.honest.depolarized_bell_pair` gives.
 
 DARK COUNTS ARE NOT IN THE STATE, AND THAT IS THE POINT
@@ -61,8 +64,10 @@ THE FOCK BASIS ORDER IS THE TRAP, AND IT IS NOT THE OBVIOUS ONE
 :mod:`certiqs_key.receiver.fock` fixes occupation vectors in ASCENDING lexicographic
 order, so on two modes the one-photon block is indexed ``[(0,1), (1,0)]`` -- the
 photon in the LAST mode first. The channel's modes are declared ``(Z_H, Z_V)``,
-so the one-photon block's basis is ``[|V>, |H>]`` and NOT ``[|H>, |V>]``. That is
-verified against the emitted blocks in the tests; here it means
+so the one-photon block's basis is ``[|V>, |H>]`` and NOT ``[|H>, |V>]``, while
+the certificate's transmitted qubit is written ``[|H>, |V>]``:
+:func:`one_photon_state` exchanges the two. That is
+verified against the emitted blocks in the tests; for optical BB84 it means
 ``|Phi+> = (|0>_A|H> + |1>_A|V>)/sqrt2`` has amplitudes ``[0, 1, 1, 0]`` on
 ``A (x) C_1`` and not ``[1, 0, 0, 1]``. Getting it backwards produces a state
 that is still a state, still has the right marginal, and gives the wrong error
@@ -76,15 +81,11 @@ from fractions import Fraction
 from typing import Any, ClassVar, cast
 
 from certiqs_key.foundations.exact import (
-    ONE,
     Matrix,
     add,
     equal,
-    identity,
-    outer_projector,
     partial_trace_second,
     scale,
-    vector,
     zeros,
 )
 from certiqs_key.protocol_compiler import (
@@ -99,32 +100,37 @@ from certiqs_key.runs.pipeline import (
     raw_factored_loss_applied,
 )
 from instances.common.errors import OpticalModelError
+from instances.common.honest.depolarized_bell_pair import depolarize
 from instances.common.honest.interface import (
     HonestContext,
     channel_mode_labels,
+    declared_source_state,
     precondition,
 )
 
 __all__ = [
     "MODEL",
-    "PHI_PLUS_FOCK",
     "SinglePhotonLossDepolarizing",
     "channel_state",
     "honest_distribution",
     "honest_provider",
+    "one_photon_state",
     "preserved_dimension",
     "raw_joint_distribution",
     "raw_joint_provider",
     "visibility",
 ]
 
-#: ``|Phi+><Phi+|`` on ``A (x) C_1``, exactly, with ``A`` first and the ONE-PHOTON
-#: block in its own ascending-occupation basis ``[|V>, |H>]``. See the module
-#: docstring: the amplitudes are ``[0, 1, 1, 0]`` for that reason and no other.
-PHI_PLUS_FOCK: Matrix = outer_projector(vector([0, 1, 1, 0]), Fraction(2))
 
-#: ``1_{A (x) C_1} / 4``: the fully depolarized end of the family, at ``v = 0``.
-_MAXIMALLY_MIXED: Matrix = scale(Fraction(1, 4), identity(4))
+def one_photon_state(state: Matrix) -> Matrix:
+    """Return a state on ``A (x) (H, V)`` in the basis of ``A (x) C_1``.
+
+    ``A`` is first in both. The transmitted qubit is written ``[|H>, |V>]`` and
+    the one-photon block ``[|V>, |H>]`` (module docstring), so the second
+    index is exchanged and nothing else changes.
+    """
+    order = (1, 0, 3, 2)
+    return tuple(tuple(state[row][column] for column in order) for row in order)
 
 
 def preserved_dimension(cutoff: int) -> int:
@@ -144,11 +150,18 @@ def visibility(qber: Fraction) -> Fraction:
 
 
 def channel_state(
-    *, qber: Fraction, transmittance: Fraction, cutoff: int, q_dim: int
+    source: Matrix,
+    *,
+    qber: Fraction,
+    transmittance: Fraction,
+    cutoff: int,
+    q_dim: int,
 ) -> Matrix:
     """Return the honest joint state on ``A (x) Q``, exactly, with ``A`` first.
 
     Args:
+        source: ``Psi`` on ``A (x) (H, V)``, the declared source-replacement
+            state whose second half is sent.
         qber: ``Q``, the single-basis error parameter of the depolarizing
             channel, an exact rational in ``[0, 1/2)``.
         transmittance: ``eta``, the probability that the photon arrives, an exact
@@ -175,11 +188,10 @@ def channel_state(
             "declaration of the squashed model this instance builds"
         )
     weight = _checked(transmittance, "eta", upper=Fraction(1), open_upper=False)
-    v = visibility(qber)
-    photon = add(scale(v, PHI_PLUS_FOCK), scale(1 - v, _MAXIMALLY_MIXED))
+    photon = one_photon_state(depolarize(source, visibility(qber)))
     return add(
         scale(weight, _embedded_photon(photon, q_dim)),
-        scale((1 - weight) * Fraction(1, 2), _vacuum(q_dim)),
+        scale(1 - weight, _vacuum(partial_trace_second(source, 2, 2), q_dim)),
     )
 
 
@@ -204,15 +216,12 @@ def _embedded_photon(block: Matrix, q_dim: int) -> Matrix:
     return tuple(tuple(row) for row in out)
 
 
-def _vacuum(q_dim: int) -> Matrix:
-    """Return ``1_A (x) |vac><vac|`` on ``A (x) Q``, unnormalized.
-
-    Scaled by ``(1 - eta) / 2`` it is ``(1 - eta) tau_A (x) |vac><vac|`` at
-    ``tau_A = 1_A / 2``, which is the declared marginal.
-    """
+def _vacuum(marginal: Matrix, q_dim: int) -> Matrix:
+    """Return ``tau_A (x) |vac><vac|`` on ``A (x) Q``, ``tau_A`` the marginal."""
     out = [list(row) for row in zeros(2 * q_dim, 2 * q_dim)]
-    for alice in range(2):
-        out[alice * q_dim][alice * q_dim] = ONE
+    for row in range(2):
+        for column in range(2):
+            out[row * q_dim][column * q_dim] = marginal[row][column]
     return tuple(tuple(row) for row in out)
 
 
@@ -223,7 +232,7 @@ def _checked_state(
     transmittance: Fraction,
     cutoff: int,
 ) -> Matrix:
-    """Return the honest state, refused on the three grounds this model has.
+    """Return the honest state, or refuse a declaration this model cannot read.
 
     Split out so that the coarse distribution and the raw ``X x V`` one
     refuse on exactly the same grounds rather than one of them checking less.
@@ -233,18 +242,27 @@ def _checked_state(
             "this model replaces one qubit source, so it applies to a "
             f"declaration with d_A = 2; this one has {declaration.alice_dim}"
         )
-    state = channel_state(
-        qber=qber,
-        transmittance=transmittance,
-        cutoff=cutoff,
-        q_dim=declaration.q_dim,
-    )
     if declaration.alice_marginal is None:
         raise OpticalModelError(
             "the honest state carries a trusted A-marginal, but the declaration "
             "is in untrusted-source mode and declares none; nothing here stands "
             "in for a tau_A that was not declared"
         )
+    source = declared_source_state(declaration)
+    if source is None or len(source) != 4:
+        raise OpticalModelError(
+            "the photon carries the transmitted half of the declared "
+            "source-replacement state, so this model needs a certificate that "
+            "states it as one matrix on two qubits (form: pure); this "
+            "declaration carries none"
+        )
+    state = channel_state(
+        source,
+        qber=qber,
+        transmittance=transmittance,
+        cutoff=cutoff,
+        q_dim=declaration.q_dim,
+    )
     marginal = partial_trace_second(state, declaration.alice_dim, declaration.q_dim)
     if not equal(marginal, declaration.alice_marginal):
         raise OpticalModelError(

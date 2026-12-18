@@ -166,7 +166,7 @@ class CertifiedEvaluation:
 
     @property
     def reported(self) -> bool:
-        """Whether the run is reported at the certified tier (items (vi), (vii))."""
+        """Whether the run is reported at ``enclosed_bound`` (items (vi), (vii))."""
         return self.status == "certified"
 
     @property
@@ -190,7 +190,7 @@ class CertifiedEvaluation:
     ) -> dict[str, Any]:
         """Return ``stages.key_rate.certified``, the frank-wolfe interface's fields.
 
-        ``first_order`` is the first-order number on the declaration the
+        ``first_order`` is the first-order bound on the declaration the
         points were evaluated on (item (ix)): in the fallback the searched
         declaration's, ``None`` where it has none.
         """

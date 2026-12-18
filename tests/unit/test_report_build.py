@@ -156,7 +156,7 @@ def test_numbers_are_read_from_the_record_never_recomputed() -> None:
     }
     assert result["security_parameter"]["auth_factor"] == 2
     assert result["rounds"] == 1_000_000_000
-    assert result["reported_tier"] == "first-order"
+    assert result["reported_tier"] == "float_bound"
     assert result["completeness"] is not None
     assert result["completeness"]["eps_star"] == "1/1000000"
 

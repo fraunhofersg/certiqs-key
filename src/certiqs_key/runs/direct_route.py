@@ -46,9 +46,9 @@ its place, no number formed on the companion reaches the key length, so the
 blocks the companion carried are NOT evaluated off their snap: they rest in
 the group ``reference bracket withdrawn`` with the cause
 ``companion_not_certified``, and the status stays ``counted``, the run's
-first-order number being the companion's. The certified record's
+first-order bound being the companion's. The certified record's
 ``premises`` and ``resting_blocks`` (item (ix)) are read from the decision for
-the declaration the certified number is formed on
+the declaration h_cert is formed on
 (:func:`certified_premises`).
 """
 
@@ -98,7 +98,7 @@ __all__ = [
 #: data sector the artefact named was evaluated off its snap.
 EVALUATED_OFF_CONDITION: Final[str] = (
     "every moved block and data sector the artefact named was evaluated off its "
-    "snap: the run's first-order number is the bound on the reference companion "
+    "snap: the run's h_lb is the bound on the reference companion "
     "(foundations/def:evaluated-off-snap; "
     "meat-core/frank-wolfe/req:bracket-on-reference (v))"
 )
@@ -219,7 +219,7 @@ class DirectRoute:
 
     @property
     def counted(self) -> bool:
-        """Whether the run's first-order number is the bound on the companion."""
+        """Whether the run's h_lb is the bound on the companion."""
         return self.status == "counted"
 
     @property
@@ -360,7 +360,7 @@ def _certified_on_searched(key_rate: object) -> bool:
     """Whether the key length is formed from a number certified on ``D``, the searched.
 
     Read off the certified record (``req:certified-evaluation`` (ix)): status
-    ``certified`` -- the key length is formed from the certified number -- on
+    ``certified`` -- the key length is formed from h_cert -- on
     the declaration ``searched``. Beside a counted companion bound that is the
     fallback of item (i).
     """
@@ -404,7 +404,7 @@ def direct_route(
     ``certified_on_searched`` says whether the number the decision is taken
     for is formed on the searched declaration; by default the number the
     run's key length is formed from (:func:`_certified_on_searched`).
-    :func:`certified_premises` passes the certified number's declaration.
+    :func:`certified_premises` passes h_cert's declaration.
     """
     stations = _stations(result)
     # Read structurally: a result composed by hand (a test's, a caller's that
@@ -518,8 +518,8 @@ def certified_premises(result: SliceResult) -> dict[str, Any] | None:
     """Return ``premises`` and ``resting_blocks`` of the run's certified record.
 
     ``meat-core/frank-wolfe/req:certified-evaluation`` (ix): the short id of
-    A-SNAP wherever a moved block or class of the declaration the certified
-    number is formed on rests on it (``foundations/req:snap-reference`` (iii)),
+    A-SNAP wherever a moved block or class of the declaration h_cert is
+    formed on rests on it (``foundations/req:snap-reference`` (iii)),
     and those blocks as the run's record names them. The declaration is the
     record's ``declaration``: on the searched one every moved block or class
     rests, the companion's carried blocks with the cause

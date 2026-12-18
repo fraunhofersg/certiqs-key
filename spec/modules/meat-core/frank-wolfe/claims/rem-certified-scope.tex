@@ -1,15 +1,15 @@
 % ---
 % id: meat-core/frank-wolfe/rem:certified-scope
 % kind: rem
-% title: "What a certified number rests on"
+% title: "What a reliable bound rests on"
 % summary: >-
-%   A certified number rests on the claims, the modelling premises of its
+%   A reliable bound rests on the claims, the modelling premises of its
 %   declaration and the correctness of the code, its ball-arithmetic library
 %   included, and on no premise about arithmetic. It does not reach data
 %   computed before the declaration; a receiver weight in floating point
 %   withholds it.
 % user_statement: >-
-%   Certified means that every number between the declaration and the key
+%   A reliable bound means every number between the declaration and the key
 %   rate was computed exactly or with a rigorous bound on its rounding. It
 %   does not mean that the declaration describes your devices: the source,
 %   receiver and laboratory premises in the report still apply, and a number
@@ -21,7 +21,7 @@
 %   in factor form; otherwise, as for some lossy multi-photon receivers, the
 %   rate can be certified on the snapped measurement, resting there on that
 %   premise, unless the run sets strict_snaps. A floating-point multiclick
-%   weight keeps the first-order number.
+%   weight keeps the floating-point bound.
 % prominence: standard
 % status: accepted
 % uses: [cor:certified-keylength, cor:certified-keylength-reference, lem:certified-bracket, lem:certified-bracket-enclosed, thm:firstorder, req:certified-evaluation, rem:fo-arithmetic, rem:fo-check-exposures, meat-core/lem:branch-support, foundations/def:tiers, foundations/cor:least-eigenvalue-over-enclosure, foundations/cor:rank-over-factor-enclosure]
@@ -33,7 +33,7 @@
 % ---
 
 \begin{remark}\label{rem:certified-scope}
-A certified number, Requirement~\ref{req:certified-evaluation}, is by
+\tref[\tierenclosed]{\Atierenclosed}, Requirement~\ref{req:certified-evaluation}, is by
 Corollary~\ref{cor:certified-keylength} a lower bound on the value of the
 declaration it is formed on, and it rests on three things.
 
@@ -46,20 +46,20 @@ establishes at the point itself: positive definite blocks, which give
 (H-SUPP) by Lemma~\ref{lem:branch-support}\,(i); (H-POS) with certified
 signs; and the exact gradient, which is (H-NOPERT). The binary64 checks whose
 exposures Remark~\ref{rem:fo-check-exposures} names, the oracle's return and
-the gradient the search computed enter no certified number, and the
-exposures of Remark~\ref{rem:fo-arithmetic} are those of the first-order
-number, not of this one.
+the gradient the search computed enter no certified bound, and the
+exposures of Remark~\ref{rem:fo-arithmetic} are those of the
+\tref{\tierfloat}, not of this one.
 
 \emph{The modelling premises of that declaration.} They are the premises of
-the first-order number on the same declaration, and certification decides
+the \tref{first-order bound} on the same declaration, and certification decides
 none of them and adds none. Where the number is formed on the declaration
 the run searched, the blocks that rest there on
-\xref{foundations/ass:snapped-measurement} rest on it for the certified number
+\xref{foundations/ass:snapped-measurement} rest on it for the \tierenclosed{}
 as well. That includes the fallback of
 Requirement~\ref{req:certified-evaluation}\,(i): where a companion counts but
 certifies no point and the number is certified on the searched declaration,
 the blocks the companion carried rest on that assumption for the reported
-key length, though they would not for the companion's first-order number
+key length, though they would not for the companion's \tierfloat{}
 (Requirement~\ref{req:bracket-on-reference}\,(v)). On a reference companion
 the number holds of the companion itself, not of the centres of its
 enclosure; and the premises of the source and the receiver remain, on every
@@ -123,7 +123,7 @@ factor enclosure, as where the receiver forms its blocks without an exact
 dilation of its instrument, for a generic component with none, or where a squashing map acts on a data sector after
 the factor is formed. A run whose companion reads such an element at a pair
 that is not \tref{key-inert} certifies no point on the companion, and it
-reaches the certified tier only through the fallback of
+reaches the \tierenclosed{} tier only through the fallback of
 Requirement~\ref{req:certified-evaluation}\,(i), on the declaration it
 searched, which does not run under the strict option \emph{strict\_snaps}
 (\xref{foundations/req:snap-reference}\,(iv)), resting there on

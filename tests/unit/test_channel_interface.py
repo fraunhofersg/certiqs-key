@@ -22,7 +22,8 @@ from fractions import Fraction as F
 import pytest
 from instances.bb84.specification import bb84_specification
 from instances.bb84.surface import channel_interface as qubit_interface
-from instances.common.honest.depolarized_bell_pair import PHI_PLUS, honest_distribution
+from instances.common.honest.depolarized_bell_pair import honest_distribution
+from tests.support.bell_states import PHI_PLUS
 
 from certiqs_key.foundations.exact import (
     Matrix,
@@ -199,6 +200,7 @@ def test_the_optical_honest_model_is_the_formula_computed_from_the_data(
     )
 
     built = channel_state(
+        psi,
         qber=qber, transmittance=transmittance, cutoff=1, q_dim=q_dim
     )
     assert equal(state, built)

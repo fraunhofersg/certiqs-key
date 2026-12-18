@@ -38,6 +38,30 @@ says what happens and what to do instead.
   a Python heredoc that touches LaTeX turns `\c` into a control character and
   the edit misses. Write the script to a file and run it.
 
+## Tier labels
+
+- **Never write a tier's label by hand.** The labels (estimate,
+  floating-point bound, reliable bound) live in the term list
+  (`src/certiqs_key/runs/report/glossary.yaml`, `tiers`) and its LaTeX copy
+  in `spec/macros.tex`. Code calls `glossary.tier_label`; a claim body
+  writes `\tref{\tierfloat}` or `\tref[\tierfloat]{\atierfloat}`; records and
+  reports carry only the identifiers (`estimate`, `float_bound`,
+  `enclosed_bound`). A bare macro before a space eats the space in TeX:
+  write `\tierfloat{}` there.
+- **"Certified" is the method, not a tier.** The certified evaluation, its
+  record key `certified` and status value `certified`, `certified_on` and
+  h_cert, "the certified bound", keep the word; a withheld h_cert is not a
+  reliable bound. "First-order bound" is the linearisation bound of
+  `thm:firstorder`, whatever arithmetic evaluates it. A search-and-replace
+  of either word breaks method names.
+- **Releases up to v0.1.0 write `first-order` and `certified`** as tier
+  values and `first_order_reported` / `certified_reported` as reason codes.
+  The report builder refuses their records; map old values through
+  `glossary.tier_from_deprecated`. Frozen oracle registries keep the old
+  strings, and tests that compare live values with them translate.
+- After a rename, `python tests/unit/test_tier_terms.py` lists every
+  leftover of a deprecated label in tier sense.
+
 ## YAML (claim headers, open items, `module.yaml`)
 
 - A colon inside an unquoted plain scalar (a history line, a human's words

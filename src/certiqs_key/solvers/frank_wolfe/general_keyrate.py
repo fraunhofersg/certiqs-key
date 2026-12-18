@@ -11,8 +11,8 @@ result and the gate.
 THE KEY LENGTH IS ``cor:fo-keylength``: the core's ``cor:keylength-bound`` at
 ``h = h_lb`` (:func:`key_length_from_first_order`), from the bracket of
 ``thm:firstorder`` and nothing else; ``h_low`` is a convergence diagnostic and
-no length is computed from it. On a run reported at the certified tier it is
-``cor:certified-keylength`` at the certified number instead, computed exactly
+no length is computed from it. On a run reported at the ``enclosed_bound``
+tier it is ``cor:certified-keylength`` at ``h_cert`` instead, computed exactly
 (``req:certified-evaluation`` (vi)), and ``h_lb`` is recorded beside it.
 
 AND IT IS REPORTED ONLY ON A COMPILED DECLARATION
@@ -24,9 +24,9 @@ and without it withholds the length with a reason opening
 reported as before.
 
 THE CLAIM ROOTS AND THE LEDGER FOLLOW WHAT IS REPORTED:
-the certificate names the first-order root whenever a bound is reported
-(:func:`result_claim_roots`), and the ledger emits the rows of those roots'
-closures; beside each row, the declared values it binds
+the certificate names the root of the bound (``thm:firstorder``) whenever a
+bound is reported (:func:`result_claim_roots`), and the ledger emits the rows
+of those roots' closures; beside each row, the declared values it binds
 (:func:`declared_values`,
 :func:`certiqs_key.meat_core.reasons.assumption_bindings`).
 """
@@ -44,9 +44,9 @@ import numpy as np
 
 from certiqs_key.domain.bindings import LedgerBindings
 from certiqs_key.domain.claim_closure import (
-    CERTIFIED_REFERENCE_ROOT,
-    CERTIFIED_ROOT,
     DROPPED_ROOT,
+    ENCLOSED_BOUND_REFERENCE_ROOT,
+    ENCLOSED_BOUND_ROOT,
     ESTIMATE_ROOT,
     FIRST_ORDER_ROOT,
     KEY_LENGTH_ROOT,
@@ -157,7 +157,7 @@ class GeneralKeyRateResult:
     key_length_reason: str
     #: The code ``key_length_reason`` opens with, one of
     #: :data:`KEY_LENGTH_REASON_CODES` (so a consumer need not read it off the
-    #: prose with a regular expression). ``first_order_reported``
+    #: prose with a regular expression). ``float_bound_reported``
     #: exactly when a key length is reported.
     key_length_reason_code: str
     reported_tier: Assurance
@@ -223,12 +223,12 @@ class GeneralKeyRateResult:
     #: length it would give, a diagnostic from which no length is reported.
     reference_bracket: Mapping[str, Any] | None = None
     #: THE CERTIFIED EVALUATION (frank-wolfe ``certified_evaluation.record``;
-    #: ``req:certified-evaluation`` (ix)) on a run that forms a first-order
-    #: number; ``None`` on every other run. Where its ``status`` is
+    #: ``req:certified-evaluation`` (ix)) on a run that forms the first-order
+    #: bound ``h_lb``; ``None`` on every other run. Where its ``status`` is
     #: ``certified`` the key length is formed from ``certified_bound`` and the
-    #: tier is ``certified``; ``h_lb`` stays the first-order number.
+    #: tier is ``enclosed_bound``; ``h_lb`` stays the ``float_bound`` number.
     certified: Mapping[str, Any] | None = None
-    #: THE CERTIFIED NUMBER EXACTLY, ``h^cert`` as the evaluation formed it,
+    #: THE ``enclosed_bound`` NUMBER EXACTLY, ``h^cert`` as the evaluation formed it,
     #: where a point was certified; ``None`` otherwise. ``certified`` records
     #: it rounded toward ``-inf``. NOT PART OF THE PAYLOAD: read in memory by
     #: the run tier, which forms case (b)'s comparison length from the number
@@ -263,14 +263,16 @@ class GeneralKeyRateResult:
             self.h_lb_dropped is not None and not self.dropped_set
         ):
             raise ValueError("the bound name must match the declared dropped set")
-        first = self.reported_tier in (Assurance.FIRST_ORDER, Assurance.CERTIFIED)
-        if (self.reported_tier is Assurance.CERTIFIED) != (
-            self.key_length_reason_code == CERTIFIED_REASON
+        first = self.reported_tier in (Assurance.FLOAT_BOUND, Assurance.ENCLOSED_BOUND)
+        if (self.reported_tier is Assurance.ENCLOSED_BOUND) != (
+            self.key_length_reason_code == ENCLOSED_BOUND_REASON
         ):
-            raise ValueError("the certified tier is reported with its own reason code")
+            raise ValueError(
+                "the enclosed_bound tier is reported with its own reason code"
+            )
         if first != (bound is not None and self.key_length is not None):
             raise ValueError(
-                "first-order requires a lower bound and its emitted length"
+                "a bound tier requires a lower bound and its emitted length"
             )
         if self.key_length is not None and not first:
             raise ValueError("an estimate cannot emit a key length")
@@ -285,7 +287,7 @@ class GeneralKeyRateResult:
                 "security_parameter and net_key_length are emitted exactly when "
                 "key_length is"
             )
-        # THE LABEL WITHOUT ITS EVIDENCE. `first-order` says every hypothesis
+        # THE LABEL WITHOUT ITS EVIDENCE. A bound tier says every hypothesis
         # held at each contributing iterate, and the index set of eq:hlb is
         # FINITE AND NON-EMPTY, so a record claiming it must point at one.
         if first and not any(
@@ -296,27 +298,27 @@ class GeneralKeyRateResult:
             and self.reference_bracket.get("counted") is True
         ):
             raise ValueError(
-                "first-order requires a contributing iterate in the PER-ITERATE record"
+                "a bound tier requires a contributing iterate in the PER-ITERATE record"
             )
 
     @property
     def assurance(self) -> Assurance:
         """Return the ACHIEVED tier, as the frank-wolfe interface's row reads it.
 
-        ``certified`` where the certified evaluation certified a point and the
-        run is reported at that tier (``optimizer_certificate``: "the
-        certified tier where the certified evaluation certified a point and
-        the run is reported at it"); ``first-order`` otherwise exactly when a
-        bound is present. A reading and not a record field. It differs from
+        ``enclosed_bound`` where the certified evaluation certified a point and
+        the run is reported at that tier (``optimizer_certificate``: the top
+        tier "where the certified evaluation certified a point and the run is
+        reported at it"); ``float_bound`` otherwise exactly when a bound is
+        present. A reading and not a record field. It differs from
         ``reported_tier`` where a closed gate or an uncompiled declaration
         withholds the key length: the bracket is still earned, and the claim
         is still only the estimate; a point certified there is recorded under
         ``certified`` and achieves no tier.
         """
-        if self.reported_tier is Assurance.CERTIFIED:
-            return Assurance.CERTIFIED
+        if self.reported_tier is Assurance.ENCLOSED_BOUND:
+            return Assurance.ENCLOSED_BOUND
         bound = self.h_lb_dropped if self.dropped_set else self.h_lb
-        return Assurance.ESTIMATE if bound is None else Assurance.FIRST_ORDER
+        return Assurance.ESTIMATE if bound is None else Assurance.FLOAT_BOUND
 
     @property
     def rate_per_round(self) -> float | None:
@@ -375,11 +377,11 @@ class GeneralKeyRateResult:
 #: What ``assurance_reason`` says on a run that EARNED the rung. Not one of the
 #: interface's machine-readable strings: those name why something was refused
 #: or withdrawn, and nothing was.
-FIRST_ORDER_REASON = "first_order_reported"
+FLOAT_BOUND_REASON = "float_bound_reported"
 
-#: The sentence for :data:`FIRST_ORDER_REASON`, beside the withdrawal reasons'
+#: The sentence for :data:`FLOAT_BOUND_REASON`, beside the withdrawal reasons'
 #: ``REASON_TEXT``: the reason every successful run carries has a text.
-FIRST_ORDER_REASON_TEXT = (
+FLOAT_BOUND_REASON_TEXT = (
     "every hypothesis of frank-wolfe/thm:firstorder held at a contributing "
     "iterate and nothing withdrew its bracket, so the lower bound h_lb is "
     "established and the key length is computed from max{0, h_lb} by "
@@ -388,19 +390,19 @@ FIRST_ORDER_REASON_TEXT = (
 )
 
 #: What ``key_length_reason`` opens with where the key length is formed from
-#: the certified number (``req:certified-evaluation`` (vi)).
-CERTIFIED_REASON = "certified_reported"
+#: ``h_cert``, the ``enclosed_bound`` number (``req:certified-evaluation`` (vi)).
+ENCLOSED_BOUND_REASON = "enclosed_bound_reported"
 
-#: The sentence for :data:`CERTIFIED_REASON`.
-CERTIFIED_REASON_TEXT = (
+#: The sentence for :data:`ENCLOSED_BOUND_REASON`.
+ENCLOSED_BOUND_REASON_TEXT = (
     "the bracket was formed again at the run's final points from the "
     "declaration's data with every arithmetic step exact or rigorously "
     "enclosed (frank-wolfe/req:certified-evaluation), and the key length is "
     "computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; "
-    "the first-order number and its key length are recorded beside it"
+    "h_lb and its key length are recorded beside it"
 )
 
-#: What the reason adds where the certified number is formed in the fallback
+#: What the reason adds where ``h_cert`` is formed in the fallback
 #: of ``req:certified-evaluation`` (i): on the searched declaration, item (vi).
 FALLBACK_REASON_TEXT = (
     ". IN THE FALLBACK (frank-wolfe/req:certified-evaluation (i)): the "
@@ -408,12 +410,14 @@ FALLBACK_REASON_TEXT = (
     "searched, snapped declaration and bounds that declaration's value; the "
     "blocks the companion carried rest on A-SNAP "
     "(foundations/ass:snapped-measurement) for this key length, and h_lb, the "
-    "bound on the companion, stays the run's first-order number, recorded "
-    "beside it and combined with nothing"
+    "bound on the companion, is recorded beside it and combined with "
+    "nothing"
 )
 
 #: The codes that travel with a reported key length, one per tier.
-REPORTED_REASONS: frozenset[str] = frozenset({FIRST_ORDER_REASON, CERTIFIED_REASON})
+REPORTED_REASONS: frozenset[str] = frozenset(
+    {FLOAT_BOUND_REASON, ENCLOSED_BOUND_REASON}
+)
 
 #: A closed key-length gate of ``thm:constrained-accumulation``; the failing
 #: parts are named in the prose.
@@ -436,7 +440,7 @@ HLOW_INFINITE_REASON = (
 
 #: EVERY CODE ``key_length_reason`` MAY OPEN WITH, the closed list
 #: ``key_length_reason_code`` takes its value from (record schema 0.20.0):
-#: :data:`FIRST_ORDER_REASON` on a reported length; a withdrawal or another
+#: :data:`FLOAT_BOUND_REASON` on a reported length; a withdrawal or another
 #: :class:`~certiqs_key.meat_core.reasons.AssuranceReason` where no bound was
 #: established (``objective_infinite`` at ``h_low = +inf``); a closed gate; the
 #: key-length order outside its domain; a declaration without the compiler's
@@ -444,8 +448,8 @@ HLOW_INFINITE_REASON = (
 #: two equal.
 KEY_LENGTH_REASON_CODES: frozenset[str] = frozenset(
     {
-        FIRST_ORDER_REASON,
-        CERTIFIED_REASON,
+        FLOAT_BOUND_REASON,
+        ENCLOSED_BOUND_REASON,
         SECURITY_GATE_CLOSED_REASON,
         ALPHA_OUTSIDE_KEY_LENGTH_DOMAIN_REASON,
         DECLARATION_NOT_COMPILED,
@@ -460,8 +464,8 @@ KEY_LENGTH_REASON_CODES: frozenset[str] = frozenset(
 #: through ``objective_infinite``) gives ``null``.
 KEY_LENGTH_REASON_TEXT: Mapping[str, str] = {
     **{str(code): text for code, text in REASON_TEXT.items()},
-    FIRST_ORDER_REASON: FIRST_ORDER_REASON_TEXT,
-    CERTIFIED_REASON: CERTIFIED_REASON_TEXT,
+    FLOAT_BOUND_REASON: FLOAT_BOUND_REASON_TEXT,
+    ENCLOSED_BOUND_REASON: ENCLOSED_BOUND_REASON_TEXT,
     str(AssuranceReason.OBJECTIVE_INFINITE): HLOW_INFINITE_REASON,
     SECURITY_GATE_CLOSED_REASON: (
         "a security gate of thm:constrained-accumulation did not open; a "
@@ -553,7 +557,7 @@ def result_claim_roots(
     dropped: bool,
     key_length_reported: bool,
     reference: bool = False,
-    certified: bool = False,
+    enclosed_bound: bool = False,
     fallback: bool = False,
 ) -> list[str]:
     """Return the claim roots a result names in ``certificate["claim_roots"]``.
@@ -575,39 +579,41 @@ def result_claim_roots(
     ``reference``: the bound is the one formed on the reference companion
     (``frank-wolfe/req:bracket-on-reference`` (iii)), whose root is
     ``frank-wolfe/cor:fo-reference`` in place of ``thm:firstorder``.
-    ``certified``: the run is reported at the certified tier, so its key
-    length is formed from the certified number, and
+    ``enclosed_bound``: the run is reported at the ``enclosed_bound`` tier, so its
+    key length is formed from ``h_cert``, and
     ``frank-wolfe/cor:certified-keylength``, the corollary that licenses it,
     joins the bound's root on every route; on the reference route
     ``frank-wolfe/cor:certified-keylength-reference``, which carries it over
     to the protocol the companion declares, joins beside it
     (``req:certified-evaluation`` (vi)). Neither adds a premise to the
-    first-order length's: the companion case is split off the
+    length from ``h_lb``: the companion case is split off the
     corollary, so its closure is
     ``frank-wolfe/cor:fo-keylength``'s and the reference corollary's is
     ``cor:fo-reference``'s, which ``tests/unit/test_meat_core_bindings.py``
     holds. The bound's root stays named: the record carries ``h_lb`` beside
-    the certified number.
+    ``h_cert``.
 
-    ``fallback``: the certified number is formed on the searched declaration
-    in the fallback of ``req:certified-evaluation`` (i), the run's first-order
-    number staying the companion's. The roots are then ``cor:fo-reference``
-    (the first-order number recorded), ``cor:certified-keylength`` and
+    ``fallback``: ``h_cert`` is formed on the searched declaration in the
+    fallback of ``req:certified-evaluation`` (i), the run's ``h_lb`` staying
+    the companion's. The roots are then ``cor:fo-reference`` (``h_lb``
+    recorded), ``cor:certified-keylength`` and
     ``cor:keylength-bound``, never ``cor:certified-keylength-reference`` (item
     (vi)): no number formed on the companion reaches the key length.
     """
     if key_length_reported and not bound_reported:
         raise ValueError("a key length is reported only with its bound")
-    if certified and not key_length_reported:
-        raise ValueError("the certified tier is reported only with its key length")
-    if fallback and not (certified and reference):
+    if enclosed_bound and not key_length_reported:
+        raise ValueError("the enclosed_bound tier is reported only with its key length")
+    if fallback and not (enclosed_bound and reference):
         raise ValueError("the fallback certifies beside a companion's bound only")
     bound_root = (
         REFERENCE_ROOT if reference else DROPPED_ROOT if dropped else FIRST_ORDER_ROOT
     )
-    if certified:
-        companion = [CERTIFIED_REFERENCE_ROOT] if reference and not fallback else []
-        return [bound_root, CERTIFIED_ROOT, *companion, KEY_LENGTH_ROOT]
+    if enclosed_bound:
+        companion = (
+            [ENCLOSED_BOUND_REFERENCE_ROOT] if reference and not fallback else []
+        )
+        return [bound_root, ENCLOSED_BOUND_ROOT, *companion, KEY_LENGTH_ROOT]
     if key_length_reported:
         return [bound_root, KEY_LENGTH_ROOT]
     if bound_reported:
@@ -1093,20 +1099,20 @@ def solve_general(
     companion at the search's points and at those of the polish, a short
     search on the companion's own program
     (``frank-wolfe/req:bracket-on-reference`` (i)): where some point
-    contributes, that bound is the run's first-order number and the key
+    contributes, that bound is the run's ``h_lb`` and the key
     length is formed from it (item (iii)); otherwise the run falls back to
     the bound on ``d`` with ``reference_bracket_withdrawn`` (item (iv)). Both
     are recorded in ``reference_bracket``, the polish under its ``polish``.
 
     THE CERTIFIED EVALUATION (``frank-wolfe/req:certified-evaluation``) runs
     after that bracket and before the key length, on the declaration the
-    first-order number is formed on and at its points, as the request's
+    bound ``h_lb`` is formed on and at its points, as the request's
     ``certified_evaluation`` says (``on`` by default, ``off``, ``strict``).
     Where it certifies a point and ``certification_withheld`` (item (vii)'s
     reasons, which the run tier finds upstream of the declaration) is empty,
     the key length is that of ``cor:certified-keylength``, computed exactly,
-    and the tier is ``certified``; otherwise every number is the first-order
-    run's, with the reasons, and ``strict`` refuses
+    and the tier is ``enclosed_bound``; otherwise every number is the
+    ``float_bound`` run's, with the reasons, and ``strict`` refuses
     (:class:`~certiqs_key.meat_core.errors.CertificationRefusedError`).
 
     Where the companion's bracket counts but its evaluation certifies no
@@ -1114,14 +1120,14 @@ def solve_general(
     :func:`_certify`), unless ``strict_snaps`` -- the run option of
     ``foundations/req:snap-reference`` (iv), which the run tier passes -- is
     set: a number certified there carries the key length, on ``d``, and the
-    companion's first-order number stays ``h_lb``; the run tier then names
+    companion's bound stays ``h_lb``; the run tier then names
     the blocks the companion carried as resting on A-SNAP
     (``runs/direct_route.py``). Where the evaluation finds a block's two
     enclosures inconsistent (item (iv)(c)), the companion's bracket is
-    withdrawn with that cause and the run's first-order number is formed on
+    withdrawn with that cause and the run's ``h_lb`` is formed on
     ``d`` again (``req:bracket-on-reference`` (iv)), before any key length.
 
-    A run that forms no first-order number (its bound withdrawn) has no
+    A run that forms no ``h_lb`` (its bound withdrawn) has no
     certified evaluation, so ``strict`` does not refuse it: it reports the
     estimate and no key length.
     """
@@ -1241,15 +1247,15 @@ def solve_general(
         # THE BRACKET WITHDRAWN AFTER IT COUNTED (req:bracket-on-reference
         # (iv), its second cause; req:certified-evaluation (iv)(c)): a block's
         # two enclosures are inconsistent, a defect of a carrier, and the
-        # companion's first-order number read its entrywise enclosure, which
-        # may be the defective one. The run's first-order number is formed on
+        # companion's h_lb read its entrywise enclosure, which may be the
+        # defective one. The run's h_lb is formed on
         # d again, before any key length; the evaluation already ran there.
         reference = reference.withdrawn(
             certification.bracket_withdrawn,
             "the certified evaluation found the two enclosures of a block the "
             "companion carries inconsistent (req:certified-evaluation (iv)(c)): "
             "an engine defect in the carriers of the factor enclosures, to be "
-            "reported; the run's first-order number is the bound on the "
+            "reported; the run's h_lb is the bound on the "
             "searched declaration",
         )
         counted = False
@@ -1298,9 +1304,9 @@ def solve_general(
                 k_auth=k_auth,
             )
             first_order_length = length
-            code = FIRST_ORDER_REASON
+            code = FLOAT_BOUND_REASON
             reason = (
-                f"{FIRST_ORDER_REASON}: computed from max{{0, h_lb}} by "
+                f"{FLOAT_BOUND_REASON}: computed from max{{0, h_lb}} by "
                 "cor:keylength-bound (eq:keylength-h), instantiated at h = h_lb "
                 "by frank-wolfe/cor:fo-keylength"
                 + (
@@ -1341,9 +1347,9 @@ def solve_general(
                     eps_auth=eps_auth,
                     k_auth=k_auth,
                 )
-                code = CERTIFIED_REASON
+                code = ENCLOSED_BOUND_REASON
                 reason = (
-                    f"{CERTIFIED_REASON}: {CERTIFIED_REASON_TEXT}"
+                    f"{ENCLOSED_BOUND_REASON}: {ENCLOSED_BOUND_REASON_TEXT}"
                     + (FALLBACK_REASON_TEXT if certification.fallback else "")
                     + (". THE CLAMP APPLIED: h_cert was negative" if clamped else "")
                 )
@@ -1351,11 +1357,12 @@ def solve_general(
             code = ALPHA_OUTSIDE_KEY_LENGTH_DOMAIN_REASON
             reason = str(failure)
     # req:certified-evaluation (viii): strict refuses where the run is not
-    # reported at the certified tier, naming the reasons; no key length.
+    # reported at the enclosed_bound tier, naming the reasons; no key length.
     if option == "strict" and certification is not None and not certification.reported:
         raise CertificationRefusedError(
             "frank-wolfe/req:certified-evaluation (viii): certified_evaluation is "
-            f"strict and the run is not certified ({certification.status}: "
+            "strict and the run is not reported at the enclosed_bound tier "
+            f"(evaluation {certification.status}: "
             + ", ".join(certification.reasons)
             + f"; per point on the {certification.declaration} declaration: "
             + "; ".join(
@@ -1386,9 +1393,9 @@ def solve_general(
     tier = (
         Assurance.ESTIMATE
         if length is None
-        else Assurance.CERTIFIED
-        if code == CERTIFIED_REASON
-        else Assurance.FIRST_ORDER
+        else Assurance.ENCLOSED_BOUND
+        if code == ENCLOSED_BOUND_REASON
+        else Assurance.FLOAT_BOUND
     )
     # THE KEY LENGTH THE SNAPPED BOUND WOULD GIVE (req:bracket-on-reference
     # (iii): recorded beside it as a diagnostic, and no key length is formed
@@ -1470,7 +1477,7 @@ def solve_general(
             **dict(run.solver_report),
             "warm_start": None if warm is None else warm.as_payload(),
         },
-        "assurance_reason": run.withdrawal or FIRST_ORDER_REASON,
+        "assurance_reason": run.withdrawal or FLOAT_BOUND_REASON,
         # READ FROM THE GENERATED TABLE (certiqs_key.domain.claim_closure),
         # which harness/generate_claim_closure.py writes from each module.yaml:
         # no hand-kept mirror of an accepted version. The roots are that
@@ -1486,9 +1493,9 @@ def solve_general(
             dropped=bool(run.dropped_set),
             key_length_reported=length is not None,
             reference=counted,
-            certified=tier is Assurance.CERTIFIED,
+            enclosed_bound=tier is Assurance.ENCLOSED_BOUND,
             fallback=(
-                tier is Assurance.CERTIFIED
+                tier is Assurance.ENCLOSED_BOUND
                 and certification is not None
                 and certification.fallback
             ),
@@ -1594,7 +1601,7 @@ def solve_general(
             None
             if certification is None
             else certification.as_record(
-                # Item (ix): the first-order number on the declaration the
+                # Item (ix): h_lb on the declaration the
                 # points were evaluated on, the searched one's in the fallback.
                 first_order=snapped_bound if certification.fallback else bound,
                 first_order_key_length=first_order_length,
@@ -1637,7 +1644,7 @@ def _certify(
     * the companion's evaluation found a block's two enclosures inconsistent
       (item (iv)(c)): ``bracket_withdrawn`` names the cause, and the caller
       withdraws the companion's bracket (``req:bracket-on-reference`` (iv)).
-      This runs under ``strict_snaps`` too: the run's first-order number is
+      This runs under ``strict_snaps`` too: the run's ``h_lb`` is
       then formed on the searched declaration, as on any run without a
       companion, and the run tier's strict option refuses after the solve.
 

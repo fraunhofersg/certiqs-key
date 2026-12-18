@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from tests.support.report_records import (
-    as_first_order,
+    as_float_bound,
     refused_record,
     snapped_record,
     synthetic_table,
@@ -22,7 +22,7 @@ from tests.support.report_records import (
 from certiqs_key.runs.report import build_report, default_contract_link, render_markdown
 from certiqs_key.runs.report.build import _mentions, _Table
 from certiqs_key.runs.report.explain import FO_ARITHMETIC_CLAIM
-from certiqs_key.runs.report.glossary import terms
+from certiqs_key.runs.report.glossary import terms, tier_label
 from certiqs_key.runs.report.model import EmissionSnap, KeyRateReport
 from certiqs_key.runs.report.setup import _paths, build_setup
 from certiqs_key.runs.report.snaps import resting_sectors
@@ -41,9 +41,9 @@ def bbm92() -> KeyRateReport:
     return build_report(record())
 
 
-def bbm92_first_order() -> KeyRateReport:
-    """Return the bbm92 example read as a first-order run (``as_first_order``)."""
-    return build_report(as_first_order(record()))
+def bbm92_float_bound() -> KeyRateReport:
+    """Return the bbm92 example read as a float_bound run (``as_float_bound``)."""
+    return build_report(as_float_bound(record()))
 
 
 def md(report: KeyRateReport) -> str:
@@ -61,9 +61,9 @@ def between(text: str, start: str, end: str) -> str:
 
 def test_at_a_glance_names_the_number_and_what_it_is_conditional_on() -> None:
     """The box: terse fragments, the key part in bold; the nuances beneath it."""
-    # On a first-order run (the committed example certifies), read off
-    # ``as_first_order``.
-    report = bbm92_first_order()
+    # On a float_bound run (the committed example certifies), read off
+    # ``as_float_bound``.
+    report = bbm92_float_bound()
     summary = report["sections"]["summary"]
     items = summary["at_a_glance"]
     result = report["sections"]["result"]
@@ -111,7 +111,8 @@ def test_at_a_glance_names_the_number_and_what_it_is_conditional_on() -> None:
         "What is idealised: the run's device values")
     assert "([[A-EXACT]])" in lines[-1]["text"]
     assert lines[-2]["text"] == (
-        "The key length is a first-order number: its bound is computed in "
+        "The key length is computed from "
+        f"{tier_label('float_bound', article=True)}: the bound is evaluated in "
         "floating point with no bound on its numerical error, which no premise "
         "covers."
     )
@@ -141,7 +142,7 @@ def test_a_refused_run_says_no_key_at_a_glance() -> None:
     (item,) = report["sections"]["summary"]["at_a_glance"]
     assert item["lead"] == "No key"
     assert item["text"].startswith(": the run was refused at its ")
-    assert item["text"].endswith(", so nothing is certified")
+    assert item["text"].endswith(", so no key length is claimed")
 
 
 def test_the_status_legend_has_an_anchor_the_draft_word_links_to() -> None:

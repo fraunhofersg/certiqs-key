@@ -68,7 +68,7 @@ def _at(table: dict[float, tuple[int, float, float, float, float]]) -> Any:
             h_lb=h_lb,
             h_low=h_low,
             h_lb_searched=searched,
-            reason="certified_reported",
+            reason="enclosed_bound_reported",
         )
 
     return evaluate
@@ -161,7 +161,7 @@ def test_the_runner_returns_the_largest_estimate_with_the_no_key_status(
             key_length=0, h_lb=h_lb, h_low=h_low,
             reference_bracket={"counted": True, "snapped": {"h_lb": searched}},
             rounds=point.rounds, alpha=point.alpha,
-            key_length_reason_code="certified_reported",
+            key_length_reason_code="enclosed_bound_reported",
         )
         child = StageChild(
             name="alpha", status="chosen",
@@ -213,7 +213,7 @@ REASON = (
 def _no_key_record() -> dict[str, Any]:
     evaluations = [
         {"alpha": alpha, "phase": "coarse", "key_length": 0, "h_lb": h_lb,
-         "score": score, "reason": "certified_reported", "seconds": 1.0,
+         "score": score, "reason": "enclosed_bound_reported", "seconds": 1.0,
          "h_low": h_low, "relative_gap": None, "set_aside": None}
         for alpha, (_, h_lb, h_low, _, score) in ZERO.items()
     ]

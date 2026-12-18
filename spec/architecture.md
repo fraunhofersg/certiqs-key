@@ -297,16 +297,21 @@ acceptance side, its oracle, the objective and the gradient — may be computed 
 rounding unbudgeted, save in a rigorously enclosed computation, each of whose operations bounds its own
 rounding; the certified evaluation is the one (`foundations/req:exact-island`).
 
-**The tiers** (`foundations/def:tiers`, `foundations/req:tiers`). Three tiers, `estimate` (an
-upper estimate, `meat-core/frank-wolfe/rem:fo-interface`), `first-order` and `certified`; every run
-reports the estimate, the `first-order` number wherever its hypotheses held, the `certified` number
-wherever the solver's certified evaluation reports it, and a `reported_tier` field naming the strongest
-tier reached, whose number is the headline key rate and gives the key length. A tier is reached, never
-requested. A negative `first-order` or `certified` bound is reported as `max{0, h}` and flagged; a negative `estimate` objective is a typed refusal and is never clamped
+**The tiers** (`foundations/def:tiers`, `foundations/req:tiers`). Three disjoint tiers, the
+estimate (`estimate`; an upper estimate, `meat-core/frank-wolfe/rem:fo-interface`), the floating-point
+bound (`float_bound`) and the reliable bound (`enclosed_bound`), each label saying how its number was
+computed. The floating-point bound is the first-order bound of `meat-core/frank-wolfe/thm:firstorder`
+as a run evaluates it in binary64, its rounding bounded by no claim; the reliable bound is that bound
+formed again with every step exact or rigorously enclosed, a second number, so neither tier contains
+the other. Every run reports the estimate, the floating-point bound wherever its hypotheses held, the
+reliable bound wherever the solver's certified evaluation reports it, and a `reported_tier` field
+naming the strongest tier reached, whose number is the headline key rate and gives the key length. A
+tier is reached, never requested. A negative floating-point or reliable bound is reported as
+`max{0, h}` and flagged; a negative `estimate` objective is a typed refusal and is never clamped
 (`meat-core/frank-wolfe/req:first-order-clamp`, `meat-core/frank-wolfe/req:negative-estimate-refused`,
 `meat-core/cor:keylength-bound`).
 
-**What the `first-order` tier must not do.** Its hypotheses are named in
+**What the first-order bound must not do.** Its hypotheses are named in
 `meat-core/frank-wolfe/thm:firstorder` and never assumed: the face discipline
 (`meat-core/frank-wolfe/lem:fo-face`), no gradient perturbation (`meat-core/frank-wolfe/rem:fo-nopert`),
 and lower bounds on the two linear minima over the exact sets (`meat-core/frank-wolfe/thm:firstorder` (iv)):
@@ -323,13 +328,13 @@ never receives a stronger label than the checks support (`foundations/req:tiers`
 return nor its status enters or withdraws a bracket: a solve that stopped short, or failed, loosens the
 feasible-side bound and cannot raise it (`meat-core/frank-wolfe/req:first-order-withdrawal`;
 `meat-core/frank-wolfe/rem:fo-interface`).
-Where a reference companion is admitted and some point evaluated on it contributes, the `first-order`
-number is the bound formed on it, the bound on the searched declaration a recorded diagnostic, and the evaluation of the companion at its enclosure's
+Where a reference companion is admitted and some point evaluated on it contributes, the
+floating-point bound is the bound formed on it, the bound on the searched declaration a recorded diagnostic, and the evaluation of the companion at its enclosure's
 centres is unbudgeted, a displacement of the measured family of the size of the radius
 (`meat-core/frank-wolfe/req:bracket-on-reference`, `meat-core/frank-wolfe/rem:fo-arithmetic`).
 
-**What the `certified` tier adds** (`PRINCIPLES.md` §10). The first-order bound formed again at the run's
-final points, on the declaration the first-order number is formed on, from that declaration's exact data,
+**What the reliable bound adds** (`PRINCIPLES.md` §10). The first-order bound formed again at the run's
+final points, on the declaration the floating-point bound is formed on, from that declaration's exact data,
 every step exact or rigorously enclosed (`meat-core/frank-wolfe/req:certified-evaluation`). The objective's
 homogeneity makes a bracket the sum of its two lower bounds, so only the gradient is enclosed
 (`meat-core/frank-wolfe/lem:certified-bracket`); the branch maps are built from exact factors, or,
@@ -342,12 +347,12 @@ reductions and the compiler carry to the companion (`receiver/thm:factor-blocks`
 the key length is computed exactly, its one logarithm enclosed until the integer part is decided. The search stays in binary64.
 A run whose companion certifies no point is certified on its searched declaration, resting on A-SNAP
 for the blocks the companion carried (unless `strict_snaps` is declared); a run that certifies no point
-keeps its `first-order` number with the reasons, and a run whose
+keeps its floating-point bound with the reasons, and a run whose
 declaration reads a receiver weight evaluated in floating point, or that invokes an assumption of the
-category numerical-trust, is not reported certified. The ball-arithmetic library is implementation and
+category numerical-trust, is not reported at the reliable bound. The ball-arithmetic library is implementation and
 no premise (`meat-core/frank-wolfe/rem:certified-scope`). The option `certified_evaluation` is `on` by
-default, `off`, or `strict`, which refuses a run not reported certified and accepts one certified
-through the fallback.
+default, `off`, or `strict`, which refuses a run not reported at the reliable bound and accepts one
+certified through the fallback.
 
 **What is not a switch.** There is no lenient mode, no exact-rational mode, no per-run floating-point
 budget and no compile memo; `certified_evaluation` decides whether the certified evaluation runs and
@@ -475,7 +480,7 @@ exactness and keeps the blocks of the shipped \(\pi/8\) defaults exact. A block 
 lattice family and passes exact admissibility and the lattice condition, decided last, is **kept** and
 rests on nothing; every other block is **moved** by the procedure further below, on the centres of its
 exact reference where it has one and on the data otherwise, and rests on A-SNAP unless the run's
-first-order number is the bound formed on a reference companion that carries the block's reference
+floating-point bound is the bound formed on a reference companion that carries the block's reference
 (§2.8, "Where a reference is held, the snap steers the search").
 
 **The reference is handed beside the snap** (`foundations/def:exact-reference`,
@@ -725,7 +730,7 @@ pinching lowers the trace power, and the two published results on pinched trace 
 imports — the round model with its attack sets and the round homogeneity that the modules' round
 assumptions assert of their own families, and the claims that state the number model, exact
 admissibility, the declared tolerance and the snap, the exact island, the enclosure bounds of the
-certified tier, the three tiers and the emission rules, at which §2.8 and §2.9 point. Its code is the package `foundations/` (§2.9, §3.5), the floor of
+reliable bound, the three tiers and the emission rules, at which §2.8 and §2.9 point. Its code is the package `foundations/` (§2.9, §3.5), the floor of
 the import graph; the pinching and trace-power code its preliminaries carry with `implements` stays in
 `meat-core`'s objective package, which reads that module's declared thresholds. It has no
 `interface.yaml`.
@@ -1174,7 +1179,7 @@ the companion's maps and entries, with a fresh oracle call each, and a short
 search on the companion's own program, the polish, continues from the best of
 them within a share of the budget set aside for it before the search, its
 points assessed by the same boundary; the bound so formed over both sets is
-the run's `first-order` number, and the search's own bound is recorded beside
+the run's floating-point bound, and the search's own bound is recorded beside
 it (`frank-wolfe/req:bracket-on-reference`). The polish is the only search on
 the companion, and it reports no estimate.
 
@@ -1197,8 +1202,8 @@ oracle calls and never by silent eigenvalue clipping; **refuses a support change
 direction or oracle return that would enlarge the working support, jump to an incomparable subface or
 leave the declared sector layout; queries the `LinearOracle` for the Choi linear-minimisation step;
 records the **first-order bound** using arithmetic chosen and documented in code; and returns **the
-estimate and the first-order number** from the loop itself, with the field naming the claim; the certified
-evaluation runs after the loop, at its final points (§2.8, "What the `certified` tier adds"). There is no promotion step, and a
+estimate and the floating-point bound** from the loop itself, with the field naming the claim; the certified
+evaluation runs after the loop, at its final points (§2.8, "What the reliable bound adds"). There is no promotion step, and a
 backend status changes no number, the feasible side of every bracket being verified from the oracle's
 dual. The lower-bound accumulation rule is a
 recorded design choice: a bound obtained by copying whichever expression happened to be in scope
@@ -1326,7 +1331,7 @@ completeness and fine/coarse consistency; CPTP and TNI map checks; protocol-chan
 gauge-equivalent receiver factors yielding identical POVMs; squashing outcome equivalence and attack-set
 inclusion; convexity and boundary behaviour on toy instances. Also the monotonicity and refusal
 properties: increasing leakage or decreasing security errors cannot increase the key length; the final
-integer length rounds downward; a recorded repair can never produce the `first-order` number, and an
+integer length rounds downward; a recorded repair can never produce the floating-point bound, and an
 undeclared one can never occur at all.
 
 **Integration tests** — the whole pipeline of §6 on a fixture instance, including that every typed

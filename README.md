@@ -17,10 +17,11 @@ requirements on the code), one file each, rendered as a PDF. The
 [project site](https://fraunhofersg.github.io/certiqs-key/latest/) serves the
 contracts so that a claim link opens the contract at the claim.
 
-**Status.** An early research release. The contracts and the code were
+**Status.** An experimental prototype. The contracts and the code were
 drafted, reviewed and implemented by AI agents under human direction; human
-review is partial. Do not use its key
-lengths for security-critical deployment. A claim's status `accepted` records
+review has been very limited, and nothing has been formally verified. Every
+guarantee of its output holds only if the contracts and the code are correct.
+Do not use its key lengths for security-critical deployment. A claim's status `accepted` records
 the maintainers' acceptance of its batch after independent review by an AI
 verifier, not a human check of every proof. Most batches of this release
 were drafted and reviewed by models of one provider; the whitepaper (§5.1)
@@ -65,7 +66,7 @@ python runs/mcp/launch.py --print-config all
 
 You need Python 3.12 or later and `git`; the package is installed from the
 clone. This installs the engine with its linear oracle (the conic solver QICS)
-and the certified tier's ball arithmetic, runs the bundled `bb84` instance
+and the ball arithmetic of the certified evaluation, runs the bundled `bb84` instance
 (ideal qubit BB84) at its defaults, prints the key length and writes the
 key-rate report. The commands are for a POSIX shell (on Windows, Git Bash).
 
@@ -100,7 +101,7 @@ It prints
 
 ```text
 key length: 1814 bits from 10000 rounds
-tier: certified | solver: relative_gap_met
+tier: enclosed_bound | solver: relative_gap_met
 ```
 
 **Read the key-rate report**, `build/first-run/report.md` (`--format html`
@@ -136,11 +137,12 @@ and `surface = load(Path("my_protocol.yaml"))`, then use
 >   with dark-click probabilities near 1e-6 can be refused with
 >   `negative_objective`; the refusal reports no key length rather than an
 >   overstated one.
-> - **Read the tier and the premises.** `certified` means that every
->   arithmetic step of the bound was exact or rigorously enclosed; it is not
->   certification by an evaluation body. A `first-order` number is proved in
->   exact real arithmetic but evaluated in floating point, and an `estimate`
->   backs no key length. Whatever the tier, the key length holds only for the
+> - **Read the tier and the premises.** A *reliable bound* (`enclosed_bound`)
+>   is one whose every arithmetic step was exact or rigorously enclosed, so it
+>   holds however good or poor the optimiser's point was. A *floating-point
+>   bound* (`float_bound`) is a bound proved in exact real arithmetic but
+>   evaluated in floating point, with no bound on its rounding, and an
+>   *estimate* backs no key length. Whatever the tier, the key length holds only for the
 >   devices exactly as declared and only if every premise the report lists
 >   under "What you vouch for" holds.
 
@@ -200,10 +202,11 @@ requests only after contacting us in an issue.
 
 Cite the whitepaper:
 
-> E. X. Huber, B. Verghese, M. Croci, I. George, M. Kasper and M. Tomamichel,
-> *CERTIQS-KEY: Towards certifiable QKD key rates with AI-developed security
-> proofs*, whitepaper (2026),
-> <https://fraunhofersg.github.io/certiqs-key/v0.1.0/whitepaper/certiqs-key-whitepaper.pdf>.
+> E. X. Huber, B. Verghese, M. Croci, M. Kasper, M. Tomamichel, E. Y.-Z. Tan
+> and I. George, *Towards evaluation-ready QKD key rates: Lessons and open
+> questions from an AI-developed QKD security proof and numerical key rate
+> engine*, whitepaper (2026),
+> <https://fraunhofersg.github.io/certiqs-key/v0.2.0/whitepaper/certiqs-key-whitepaper.pdf>.
 
 A release also carries a `CITATION.cff`, which GitHub's "Cite this repository"
 reads.
@@ -214,8 +217,8 @@ CERTIQS-KEY is free software under the GNU Affero General Public License,
 version 3 only (`AGPL-3.0-only`; the full text is [LICENSE](LICENSE)). You may
 run, study and change it for any purpose, commercial in-house use included. If
 you distribute it, or let others use a changed version over a network, you pass
-on its source under the same licence. Third-party material in the tree and its
-terms are listed in [NOTICE](NOTICE).
+on its source under the same licence. The whitepaper PDF is under CC BY-SA 4.0;
+it and the third-party material in the tree are listed in [NOTICE](NOTICE).
 
 Copyright (C) 2026 Fraunhofer Singapore Research Ltd. To use CERTIQS-KEY under
 other terms, for example inside a closed product, contact

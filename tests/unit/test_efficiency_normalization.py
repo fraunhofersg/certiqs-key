@@ -584,40 +584,6 @@ def test_the_report_names_the_factor_and_the_efficiencies() -> None:
     assert _normalization_note(near_payload) is None
 
 
-def test_the_report_reads_a_0_39_0_normalization() -> None:
-    """A normalization of record schema 0.39.0 renders as it did.
-
-    0.39.0 recorded a declared one as ``declared_one`` (not applied) and a
-    default one as applied at ``t = 1`` with no reason; the report still reads
-    those records (``SUPPORTED_RECORD_SCHEMA_VERSIONS``), the first as the
-    off line and the second as nothing.
-    """
-    ports = [
-        {"port": label, "declared_efficiency": "3/5", "compiled_efficiency": "3/5"}
-        for label in PORTS
-    ]
-    declared_one = {
-        "factored_loss": "1",
-        "factor_declared": True,
-        "applied": False,
-        "reason": "declared_one",
-        "ports": ports,
-        "measurement": None,
-    }
-    assert _normalization_note(declared_one) == (
-        "Efficiency normalization: off (factor 1 declared); the detectors are "
-        "analysed at their declared efficiencies."
-    )
-    default_one = {
-        **declared_one,
-        "factor_declared": False,
-        "applied": True,
-        "reason": None,
-        "ports": [{**port, "declared_efficiency": "99/100"} for port in ports],
-    }
-    assert _normalization_note(default_one) is None
-
-
 @pytest.mark.contract
 @pytest.mark.parametrize(
     ("instance", "device"),

@@ -29,6 +29,9 @@ allow:
   - path: harness/README.md
     category: pointers
     reason: the tool table says which folders each tool reads, writes or never touches
+  - path: tests/unit/test_tier_terms.py
+    category: pointers
+    reason: the deprecated-label sweep names the history folders it never reads, as relabel.py does
   - path: harness/dashboard.py
     category: pointers
     reason: the tool generates state/DASHBOARD.md from state/open-items/
@@ -73,9 +76,6 @@ allow:
     category: predecessor
     match: 'migration fixtures'
     reason: schema-migration fixtures of a data format, not the repository's history
-  - path: tests/oracles/data/*/PROVENANCE.md
-    category: dates
-    reason: the capture or commit date of a dataset is a fact about the data
   - path: tests/harness/test_no_predecessor_process_in_the_tree.py
     category: predecessor
     match: '^\s*"[A-Z_]+\.(md|yaml)",\s*$'
@@ -118,9 +118,6 @@ pending:
       - tests/oracles/registry_instances_decoy_bb84.py
     category: pointers
     reason: frozen registries cite the working reports their values were derived in; they take id-only edits
-  - path: tests/unit/test_report_key_order.py
-    category: dates
-    reason: the dated name of a report a test reads (a path constant, so behaviour)
 
   # --- The predecessor: its Slice 2, its governance documents, the move.
   - path:

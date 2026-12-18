@@ -198,9 +198,9 @@
 \newcommand{\hqkd}{h^{\uparrow,\mathrm{QKD}}_{\alpha}}     % single-round QKD rate
 \newcommand{\hlow}{\underline{h}_{\alpha}}                 % lower bound on \hqkd
 % --- spec/notation.md 3.5 and 4.5 -------------------------------------------
-% \hlb  is the first-order linearization lower bound on \hlow: the headline
-%       key rate (the `first-order` tier of foundations/def:tiers). NOT \hlow
-%       itself.
+% \hlb  is the first-order linearization lower bound on \hlow; as a run
+%       evaluates it in binary64 it is the floating-point bound of
+%       foundations/def:tiers. NOT \hlow itself.
 % \tnum is the instance's one declared numerical tolerance. Its
 %       near-collision with the declared marginal \tau_A is disclosed in
 %       spec/notation.md 3.5; bare \tau is reserved and denotes neither.
@@ -213,6 +213,29 @@
 %  defined so that a text written with them compiles, used in no new contract: \Lop,
 %  \testE, \Pdeph, \pass, \ecLeak (spec/notation.md section 3.9).
 % =============================================================================
+
+% --- foundations ---------------------------------------------------------------
+% The labels of the tiers of a reported key rate (foundations/def:tiers), in
+% text, for every module's prose: write \tref{\tierfloat}, never the label in
+% words. Each is named by the tier's stable identifier (estimate, float_bound,
+% enclosed_bound), so a renamed label edits only the expansions here. They copy
+% the term list src/certiqs_key/runs/report/glossary.yaml (tiers), and
+% tests/unit/test_tier_terms.py checks each expansion against it: the label,
+% capitalised (\T...), with its indefinite article (\a...), both (\A...).
+% The harness reads \term and \tref phrases through them
+% (harness/check_claims.py, expand_tier_macros).
+\newcommand{\tierestimate}{estimate}
+\newcommand{\tierfloat}{floating-point bound}
+\newcommand{\tierenclosed}{reliable bound}
+\newcommand{\Tierestimate}{Estimate}
+\newcommand{\Tierfloat}{Floating-point bound}
+\newcommand{\Tierenclosed}{Reliable bound}
+\newcommand{\atierestimate}{an estimate}
+\newcommand{\atierfloat}{a floating-point bound}
+\newcommand{\atierenclosed}{a reliable bound}
+\newcommand{\Atierestimate}{An estimate}
+\newcommand{\Atierfloat}{A floating-point bound}
+\newcommand{\Atierenclosed}{A reliable bound}
 
 % --- meat-core -----------------------------------------------------------------
 \newcommand{\SecSet}{\mathbb{S}}            % sector index set of Q

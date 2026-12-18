@@ -46,6 +46,8 @@ from toy_declarations import (
 )
 from toy_evaluation import acceptance_point, objective_at, statistics
 
+from certiqs_key.runs.report.glossary import tier_label
+
 ALPHAS = (1.05, 1.25, 1.5, 1.75, 1.9)
 
 
@@ -247,7 +249,7 @@ def test_the_constrained_value_is_the_one_the_gate_protects() -> None:
 @pytest.mark.contract
 @pytest.mark.oracle
 def test_every_registry_entry_is_estimate_tier() -> None:
-    """O-ASSURANCE-ESTIMATE: no entry claims the certified tier for itself.
+    """O-ASSURANCE-ESTIMATE: no entry claims the enclosed_bound tier for itself.
 
     RE-DERIVED AT contract_version 0.4.0. Through 0.3.0 the reason was that C13
     was ``open`` and no code path could label anything ``certified``. C13 is now
@@ -283,10 +285,10 @@ def test_every_registry_entry_is_estimate_tier() -> None:
     assert ASSURANCE == "estimate"
     for record in ORACLES:
         assert record.assurance == "estimate", record.oracle_id
-    naming_certified = {
+    naming_enclosed_bound = {
         record.oracle_id for record in ORACLES if record.value == "certified"
     }
-    assert naming_certified == {"O-ASSURANCE-CERTIFIED-GATE"}
+    assert naming_enclosed_bound == {"O-ASSURANCE-CERTIFIED-GATE"}
     gate = oracle("O-ASSURANCE-CERTIFIED-GATE")
     assert gate.kind == "fail-closed"
     assert gate.assurance == "estimate"
@@ -392,7 +394,7 @@ def test_the_source_replacement_licence_gate() -> None:
 
 
 @pytest.mark.contract
-def test_no_toy_declares_a_certified_assurance_or_a_draft_spec_version() -> None:
+def test_no_toy_declares_an_enclosed_bound_assurance_or_a_draft_spec_version() -> None:
     """Contract Section 2.5: no artifact may claim a draft contract version."""
     from dummy_bundles import SPEC_VERSION
 
@@ -400,4 +402,6 @@ def test_no_toy_declares_a_certified_assurance_or_a_draft_spec_version() -> None
     assert "-draft" not in SPEC_VERSION
     assert ALL_TOYS  # the serializable subset is unchanged at 0.3.0
     for toy in ALL_TOYS_0_3_0:
-        assert "certified" not in toy.summary.lower()
+        # The top tier's identifier and label, and its deprecated label.
+        for word in ("certified", "enclosed_bound", tier_label("enclosed_bound")):
+            assert word not in toy.summary.lower()

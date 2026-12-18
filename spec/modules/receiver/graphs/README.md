@@ -613,7 +613,7 @@ Arrows point **from a claim to its prerequisite**. Solid = `uses`; dashed amber 
 
 - 14.5 [`receiver/req:evaluation-label`](../claims/req-evaluation-label.tex): The evaluation label on every artifact ([PDF](../contract.pdf#nameddest=claim-receiver/req:evaluation-label))
 
-  **Non-normative summary.** Every receiver artifact says whether its weights were all evaluated rigorously or not, and no path produces another label\. A run whose declaration reads a per\-setting weight evaluated in floating point, directly or through a uniform weight, reports at most a first\-order tier\.
+  **Non-normative summary.** Every receiver artifact says whether its weights were all evaluated rigorously or not, and no path produces another label\. A run whose declaration reads a per\-setting weight evaluated in floating point, directly or through a uniform weight, reports at most a floating\-point bound\.
 
 - 14.6 [`receiver/req:exact-route-decision`](../claims/req-exact-route-decision.tex): Deciding the exact route and enclosing the port Grams ([PDF](../contract.pdf#nameddest=claim-receiver/req:exact-route-decision))
 

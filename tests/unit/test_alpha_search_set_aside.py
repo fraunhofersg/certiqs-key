@@ -410,7 +410,7 @@ def test_a_counted_record_judges_the_snapped_gap_scores_the_reported() -> None:
         "key_length": 0,
         "h_lb": 0.0241700,
         "h_low": 0.0242179,
-        "key_length_reason_code": "first_order_reported",
+        "key_length_reason_code": "float_bound_reported",
         "reference_bracket": {
             "counted": True,
             "snapped": {"h_lb": 0.0242169, "key_length": 0},

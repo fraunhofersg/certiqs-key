@@ -10,7 +10,7 @@ reference companion ``D^ref`` (evaluation-only, that is with no run of its
 own: ``meat-core/req:companion-admission``) at the points of two sets: a few
 of the search's, and those of the POLISH, a short search continued on
 ``D^ref``'s own program from the best of them. Where some point contributes,
-that bracket is the run's first-order number: no number the key length is
+that bracket is the run's first-order bound: no number the key length is
 computed from reads the snapped family on a block the companion carries the
 reference on (``foundations/def:evaluated-off-snap`` (ii)).
 
@@ -72,7 +72,7 @@ ITEM (iv)'S SECOND CAUSE is decided later, by the certified evaluation: where
 it finds the two enclosures of a block the companion carries inconsistent
 (``req:certified-evaluation`` (iv)(c)), the caller withdraws a bracket that
 counted with :meth:`ReferenceBracket.withdrawn` and forms the run's
-first-order number again on ``D``
+first-order bound again on ``D``
 (:func:`~certiqs_key.solvers.frank_wolfe.general_keyrate.solve_general`).
 
 A FAILURE TO GENERATE THE COMPANION'S MAPS WITHDRAWS THE COMPANION, it never
@@ -178,14 +178,14 @@ NO_START_POINT: Final[str] = "no_start_point"
 
 #: The one string the reference companion adds to the withdrawal vocabulary
 #: (frank-wolfe ``the_reference_companion_adds_one_string``): no evaluated
-#: point contributed on the companion, so the run's first-order number is the
+#: point contributed on the companion, so the run's h_lb is the
 #: bound on ``D`` (item (iv)). A record of which number counts; it withdraws no
-#: first-order number.
+#: first-order bound.
 REFERENCE_BRACKET_WITHDRAWN: Final[str] = "reference_bracket_withdrawn"
 
 
 class ReferenceStatus(StrEnum):
-    """Which number the run's first-order number is, and why."""
+    """Which number the run's first-order bound is, and why."""
 
     #: Some evaluated point contributed: the number is ``h_lb[D^ref]`` (iii).
     COUNTED = "counted"
@@ -385,7 +385,7 @@ class ReferenceBracket:
 
     @property
     def counted(self) -> bool:
-        """Whether the run's first-order number is the bound on the companion."""
+        """Whether the run's h_lb is the bound on the companion."""
         return self.status is ReferenceStatus.COUNTED
 
     def certification_points(self) -> tuple[EvaluatedPoint, ...]:
@@ -416,7 +416,7 @@ class ReferenceBracket:
 
         Decided after the companion's number was formed, by the certified
         evaluation (``req:certified-evaluation`` (iv)(c)); the run forms its
-        first-order number again on the searched declaration. The companion's
+        first-order bound again on the searched declaration. The companion's
         number and its points stay in the record as formed, with the reason
         ``reference_bracket_withdrawn`` and the cause.
         """
@@ -997,7 +997,7 @@ def bracket_on_reference(
             tuple(points),
             detail=(
                 "no evaluated point contributed on the reference companion; the "
-                "run's first-order number is the bound on the searched declaration"
+                "run's h_lb is the bound on the searched declaration"
             ),
             seconds=seconds,
             polish=polish.record,

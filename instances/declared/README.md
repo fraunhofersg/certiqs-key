@@ -412,7 +412,8 @@ run_defaults:
   rounds: 100000000
   endpoint_rule: bernstein
   completeness_budget: 1/1000000
-  declared_tolerance: 1e-10                # binary64 fields: the value the literal denotes
+  declared_tolerance: 1e-10                # binary64 fields: the value the literal denotes, rounded to nearest;
+                                           # eps_pa and eps_ev are rounded down and eps_auth up
   parameters: {alpha: 1.05, eps_pa: 2^-30, eps_ev: 2^-30, lambda_ec: 0}
   solver: {max_iterations: 2000}
   device: {acceptance_map: announcement-resolved}   # overrides a table default

@@ -122,7 +122,12 @@ type RecordedOutcome = SliceResult | Preparation
 #: schema beside it (``record.schema.json``) is what a consumer generates types
 #: from: both are strings a reader files on, so moving one silently would move
 #: a consumer's meaning without moving its version.
-RECORD_SCHEMA_VERSION = "0.46.0"
+#:
+#: 0.47.0 renamed the tier values (``reported_tier``, ``bound_tier``,
+#: ``model_pass_exponent_tier``: ``float_bound`` and ``enclosed_bound``, the
+#: identifiers of ``foundations/def:tiers``' term list) and the reason codes
+#: ``float_bound_reported`` and ``enclosed_bound_reported``.
+RECORD_SCHEMA_VERSION = "0.47.0"
 
 
 def jsonable(value: object) -> Any:
@@ -1138,7 +1143,7 @@ def _key_rate_payload(result: SliceResult) -> dict[str, Any]:
     certificate merged in. BOTH LIVE TIERS, ON EVERY RUN, WITH A FIELD NAMING
     THE CLAIM (spec/architecture.md 2.8): ``h_low`` is the ``estimate``, a
     diagnostic that bounds the true ``h_low`` from ABOVE; ``h_lb`` (or
-    ``h_lb_dropped`` beside its dropped set) is the ``first-order`` rung's
+    ``h_lb_dropped`` beside its dropped set) is the ``float_bound`` rung's
     lower bound, absent where no bracket was reported; ``first_order_clamped``
     says whether ``max{0, h_lb}`` clamped; ``reported_tier`` NAMES THE CLAIM
     the headline ``key_length`` carries. ``h_lb <= h_low`` is a consequence of
@@ -1154,7 +1159,7 @@ def _key_rate_payload(result: SliceResult) -> dict[str, Any]:
     payload["solver_options"] = _solver_options_payload(result)
     payload["solver_request"] = _solver_request_payload(result)
     payload.update(dict(rate.certificate))
-    # THE CERTIFIED NUMBER'S PREMISE AT THE SNAP (0.35.0;
+    # THE PREMISE OF h_cert AT THE SNAP (0.35.0;
     # frank-wolfe/req:certified-evaluation (ix)): only the run holds the snap
     # records that name the moved blocks, so the run writes them here.
     premises = certified_premises(result)

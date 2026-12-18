@@ -111,18 +111,20 @@ def test_a_0_21_0_record_without_its_document_key_is_refused() -> None:
     assert refused.value.reason == "not_a_run_record"
 
 
-def test_a_0_20_0_record_still_builds_a_report() -> None:
-    """The frontend keeps the reports of the records it has."""
-    jsonschema = pytest.importorskip("jsonschema")
+def test_a_record_before_the_tier_rename_is_refused() -> None:
+    """Records before 0.47.0 are retired, not read (foundations/tier-rename).
+
+    0.47.0 renamed the tier values a record carries; an older record is
+    refused with ``record_schema_version`` and is re-run, never mapped.
+    """
+    from certiqs_key.runs.report import ReportInputError
+
     record = completed_record()
-    record["schema_version"] = "0.20.0"
-    record["payload"].pop("protocol_document", None)
-    report = build_report(record, table=synthetic_table())
-    jsonschema.validate(report, report_schema())
-    assert report["record_schema_version"] == "0.20.0"
-    assert report["sections"]["protocol"]["document"] is None
-    assert report["sections"]["result"]["user_declared"] == []
-    assert report["sections"]["assumptions"]["user_declared"] == []
+    record["schema_version"] = "0.46.0"
+    with pytest.raises(ReportInputError) as refused:
+        build_report(record, table=synthetic_table())
+    assert refused.value.reason == "record_schema_version"
+    assert "Re-run" in str(refused.value)
 
 
 def test_the_sweep_lists_each_item_once_with_its_points() -> None:

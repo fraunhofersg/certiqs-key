@@ -38,6 +38,8 @@ import registry_protocol_compiler as core
 import registry_transmitter as transmitter
 import yaml
 
+from certiqs_key.runs.report.glossary import tier_label
+
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "spec" / "modules" / "protocol-compiler"
 CLAIMS = SPEC / "claims"
@@ -469,7 +471,9 @@ def test_the_conventions_are_named_and_the_dropped_tier_is_in_none_of_them() -> 
     ):
         assert name in conventions, name
     rendered = yaml.safe_dump(conventions)
-    assert "certified" not in rendered
+    # The top tier's identifier and label, and its deprecated label.
+    for word in ("certified", "enclosed_bound", tier_label("enclosed_bound")):
+        assert word not in rendered
 
 
 @pytest.mark.contract

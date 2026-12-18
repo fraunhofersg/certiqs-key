@@ -3,10 +3,11 @@
 % kind: def
 % title: "Ambient program, pairings, acceptance support and linear minimisation"
 % summary: >-
-%   The first-order argument runs on the Choi program, the state form being
-%   primary in untrusted-source mode. Acceptance vectors are paired over the
-%   acceptance support and operators by the trace, and the acceptance-side and
-%   feasible-side linear-minimisation inequalities are named.
+%   The first-order argument runs on the Choi program, the state form
+%   primary in untrusted-source mode. Acceptance vectors pair over the
+%   acceptance support, operators by the trace; the linear-minimisation
+%   inequalities and the first-order bound, the best of finitely many
+%   linearisations, are named.
 % prominence: standard
 % status: implemented
 % uses: [meat-core/thm:choi, meat-core/def:untrusted-choi]
@@ -15,6 +16,7 @@
 % refs: []
 % provenance: newly-derived
 % implements: certiqs_key.meat_core.objective.support:acceptance_support
+% notes: "The first-order bound is named here because a defined term stands only in a definition; thm:firstorder states the same expression as h_lb, eq:hlb in (ii) and with real numbers in place of the pairings in (iv), and proves when it bounds h_low. The linear forms are general here, as in eq:lmo; the theorem asks by (H-NOPERT) that they be the gradient at the point itself, so a bracket formed at a perturbed gradient is a first-order bound in this sense that no claim bounds by h_low. The name is that of the linearisation bound, whatever arithmetic evaluates it; the tiers of a reported number, the floating-point bound and the reliable bound among them, are foundations/def:tiers."
 % lean:
 % ---
 
@@ -76,4 +78,28 @@ when the second holds:
 \end{equation}
 the second minimum being taken over the exact $\Feas^{J}$ of
 \eqref{eq:choi-feas}.
+
+Let $\Itset$ be a finite non-empty index set and, for each $t\in\Itset$,
+let $x_t=(\mathbf q_t,J_t)$ be a point with $\mathbf q_t\in\acSet$ and
+$J_t$ a tuple of positive semidefinite operators of the block shape of
+$\Feas^{J}$ at which $O^{J}_{\alpha}$ is finite, let
+$(\lmoq_t,\lmoJ_t)$ be linear forms as above, and let $a_t$ be either the
+pairing $\langle\lmoq_t,v_t\rangle$ at a vector $v_t\in\mathbb{R}^{\Chacc}$
+or a real number $b^{\mathrm A}_t$, and $f_t$ either the pairing
+$\langle\lmoJ_t,S_t\rangle$ at a tuple $S_t$ of the block shape of
+$\Feas^{J}$ or a real number $b^{\mathrm F}_t$. The
+\term[The largest, over finitely many points, of the affine function the objective's value and two linear forms define at the point, read at a pair or at real numbers standing in for its two linear minima; the linearisation of the objective where the forms are its gradient, which the first-order theorem asks for.]{first-order bound}
+of these data is the number
+\[
+  \max_{t\in\Itset}\Big[
+  O^{J}_{\alpha}(x_t)
+  +a_t-\langle\lmoq_t,\mathbf q_t\rangle
+  +f_t-\langle\lmoJ_t,J_t\rangle\Big],
+\]
+the largest over the points of the affine function
+$(\mathbf q,J)\mapsto O^{J}_{\alpha}(x_t)+\langle\lmoq_t,\mathbf q-\mathbf q_t\rangle
++\langle\lmoJ_t,J-J_t\rangle$, the linearisation of the objective at $x_t$
+where $(\lmoq_t,\lmoJ_t)$ is its gradient there, read at the pair
+$(v_t,S_t)$, with $b^{\mathrm A}_t$ or $b^{\mathrm F}_t$ in place of a
+pairing where $a_t$ or $f_t$ is that number.
 \end{definition}

@@ -16,7 +16,7 @@ blocks and compiles a companion carrying it:
 * the bracket withdrawn on ``factor_enclosure_inconsistent``: both rest with
   that cause, whose fix reads as an engine defect;
 * the certified record's ``premises`` and ``resting_blocks`` follow the
-  declaration the certified number is formed on, also where the key length
+  declaration h_cert is formed on, also where the key length
   is not formed from it;
 * a station the companion does not replace (no companion formed for it)
   rests as without one, reference bracket not evaluated, whatever became
@@ -139,7 +139,7 @@ def test_a_fallback_that_certifies_nothing_leaves_the_key_on_the_companion(
 
     The certified record's own premises and resting blocks describe the
     declaration it names, whatever the status (``req:certified-evaluation``
-    (ix)): in a fallback not reported at the certified tier they name A-SNAP
+    (ix)): in a fallback not reported at the enclosed_bound tier they name A-SNAP
     and the blocks with ``companion_not_certified``.
     """
     result = _result("counted", certified={"status": status, "declaration": "searched"})

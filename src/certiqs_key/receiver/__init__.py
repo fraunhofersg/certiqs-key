@@ -32,7 +32,7 @@ Four more things no code path here can do:
   quantity is computed for arbitrary ``{A_k}``; the rank-one criterion of
   Theorem ``thm:representation-independence`` (iv) is REPORTED and never
   consumed (Remark ``rem:rankone``, Requirement ``req:one-mode-per-port``);
-* produce a ``certified`` label. Requirement ``req:evaluation-label`` and
+* produce an ``enclosed_bound`` label. Requirement ``req:evaluation-label`` and
   Theorem ``thm:exact-and-evaluated`` (iii): no path in this module produces
   a label stronger than the floating-point one, and every artifact carries
   ``bound_evaluation: floating_point``;

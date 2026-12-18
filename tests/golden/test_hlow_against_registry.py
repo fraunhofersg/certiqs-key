@@ -76,10 +76,10 @@ def test_o_hlow_fully_dephased(alpha: float, count: int, expected: float) -> Non
     assert result.h_low == pytest.approx(expected, abs=SOLVER)
     # The run carries no compiled token, so its key length is withheld and it
     # reports the estimate; the achieved tier is first-order whatever the
-    # certified evaluation found, the certified tier being achieved only where
+    # certified evaluation found, the enclosed_bound tier being achieved only where
     # the run is reported at it (the frank-wolfe interface's
     # optimizer_certificate row).
-    assert result.assurance is Assurance.FIRST_ORDER
+    assert result.assurance is Assurance.FLOAT_BOUND
 
 
 @pytest.mark.contract

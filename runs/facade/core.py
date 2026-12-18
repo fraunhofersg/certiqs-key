@@ -1319,10 +1319,15 @@ def report_summary(report: Mapping[str, Any]) -> dict[str, Any]:
     EVERY assumption the result rests on with its ``user_statement`` -- the
     plain reading by which a user decides whether it holds for their device.
     Each part is readable in full through :func:`report_part` by the path
-    given (``assumptions/A-ENS``, ``inputs/rounds``, ``checks``, ...).
+    given (``assumptions/A-ENS``, ``inputs/rounds``, ``checks``, ...). The
+    tier is given by its identifier and by its label from the term list
+    (``reported_tier_label``), the words the report uses.
     """
+    from certiqs_key.runs.report.glossary import tier_label
+
     sections = report["sections"]
     result = sections["result"]
+    tier = result.get("reported_tier")
     protocol = sections["protocol"]
     assumptions = sections["assumptions"]
     vouch = [
@@ -1371,7 +1376,8 @@ def report_summary(report: Mapping[str, Any]) -> dict[str, Any]:
             # the Renyi order and what chose it: the outer search, the
             # configuration or the declaration (report 0.6.0)
             "alpha": result.get("alpha"),
-            "reported_tier": result.get("reported_tier"),
+            "reported_tier": tier,
+            "reported_tier_label": None if tier is None else tier_label(tier),
             "key_length_reason_code": result.get("key_length_reason_code"),
             "key_length_reason": result.get("key_length_reason"),
             "reason_text": result.get("reason_text"),

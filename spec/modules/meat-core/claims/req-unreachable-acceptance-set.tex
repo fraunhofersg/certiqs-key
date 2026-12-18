@@ -5,7 +5,8 @@
 % summary: >-
 %   On a checked run the engine bounds the penalty-only value once, before any
 %   order is evaluated, and records the cap on the probability that devices
-%   as declared pass the acceptance test, proven where b is certified. A run
+%   as declared pass the acceptance test, proven where b is a certified bound.
+%   A run
 %   whose cap is at most a threshold, one half by default, is refused.
 % user_statement: >-
 %   If you supply the honest statistics or declare a constraint, the engine
@@ -15,7 +16,7 @@
 %   mismatch from below; a short solve can leave a mismatch unproven. From a
 %   positive bound it forms a cap on the probability that devices behaving
 %   as the declaration says pass your acceptance test, proven where the bound
-%   is certified, and the record and report show that cap as a probability.
+%   is a certified bound, and the record and report show that cap as a probability.
 %   Where the cap is at most one half (adjustable), the model's own devices
 %   would fail the test at least as often as pass it, and the run is refused
 %   with no key length. The record says
@@ -29,7 +30,7 @@
 % provenance: newly-derived
 % implements: certiqs_key.meat_core.finitekey.consistency:decide_pass_cap
 % lean:
-% notes: "Which runs are checked is a property of where the honest statistics and the constraint entries came from, which the run tier knows and this module does not. A run whose honest law the engine computes and whose constraint entries the compiler or a reduction derived is not checked: no claim proves its law reached, and checking it costs one more evaluation. The refusal reads the cap of prop:model-pass-bound (ii), the completeness statement under the declared model, proven where b is certified and of the first-order tier otherwise, and not the share of the key length the mismatch accounts for, which is a heuristic with no probabilistic reading. A positive bound is no reason to refuse by itself: the rule refuses only where x >= log2(1/tau), and no rounding floor on b is needed, because a certified b is a lower bound whatever its size (a certified b > 0 implies D_min > 0, prop:minimal-divergence (iv)), so a refusal on it rests on a proven cap of at most tau, while a b at rounding level gives a cap near one and refuses nothing for tau < 1; a first-order b carries its tier into the decision, and a refusal only withholds a key. At the default one half the model's own devices would fail the test at least as often as pass it. The cap is one number per run, so the rule is per run, and it is decided before any order is evaluated, which also spares a refused run its evaluations. An undecided comparison refuses, because a refusal only withholds a key. The bound is formed on the declaration the run searches, also where a reference companion is admitted, because the search under a dropped set runs there; the two declarations differ only in the measured families of the factors the companion replaces and in the entries of the links it replaced, and no claim relates the cap to the companion's feasible set."
+% notes: "Which runs are checked is a property of where the honest statistics and the constraint entries came from, which the run tier knows and this module does not. A run whose honest law the engine computes and whose constraint entries the compiler or a reduction derived is not checked: no claim proves its law reached, and checking it costs one more evaluation. The refusal reads the cap of prop:model-pass-bound (ii), the completeness statement under the declared model, proven where b is a certified bound and of the floating-point bound tier otherwise, and not the share of the key length the mismatch accounts for, which is a heuristic with no probabilistic reading. A positive bound is no reason to refuse by itself: the rule refuses only where x >= log2(1/tau), and no rounding floor on b is needed, because a certified bound b is a lower bound whatever its size (such a b > 0 implies D_min > 0, prop:minimal-divergence (iv)), so a refusal on it rests on a proven cap of at most tau, while a b at rounding level gives a cap near one and refuses nothing for tau < 1; a b that is a floating-point bound carries its tier into the decision, and a refusal only withholds a key. At the default one half the model's own devices would fail the test at least as often as pass it. The cap is one number per run, so the rule is per run, and it is decided before any order is evaluated, which also spares a refused run its evaluations. An undecided comparison refuses, because a refusal only withholds a key. The bound is formed on the declaration the run searches, also where a reference companion is admitted, because the search under a dropped set runs there; the two declarations differ only in the measured families of the factors the companion replaces and in the entries of the links it replaced, and no claim relates the cap to the companion's feasible set."
 % ---
 
 The engine's own honest models are built to match the declared Alice
@@ -51,15 +52,15 @@ Proposition~\ref{prop:model-pass-bound} bounds the probability of that
 event: a run whose rounds follow statistics of feasible states passes the
 test with probability at most $2^{-n\sfD_{\min}}$. That cap is the
 completeness statement of the model the declaration states, proven where
-the bound it is formed from is certified and of the first-order tier
-otherwise. Where it is at most one half, devices behaving as the
+the bound it is formed from is a certified bound and of the
+\tref{\tierfloat} tier otherwise. Where it is at most one half, devices behaving as the
 declaration says would fail the acceptance test at least as often as pass
 it: a protocol whose own model
 expects to abort is not the protocol the caller means to run, and a key
 length formed under it is withheld. The infinite value is
 the extreme case of the same mismatch
 (Requirement~\ref{req:infinite-value}). The penalty-only program is the
-\tref{dropped program} with every pair dropped, which the first-order bound
+\tref{dropped program} with every pair dropped, which the \tref{first-order bound}
 (Corollary~\ref{cor:fo-dropped}) and its certified evaluation
 (Lemma~\ref{lem:certified-bracket}\,(iv),
 Requirement~\ref{req:certified-evaluation}) already cover, so no other
@@ -69,7 +70,7 @@ reads only that bound; so the solve is made once, at
 an order fixed before any is evaluated and below none the run evaluates, the
 lowest the run evaluates where its order search fixes that order in advance
 and otherwise the lower end of the search's declared domain, with a bounded
-share of the wall budget of one evaluation of the run: a first-order number
+share of the wall budget of one evaluation of the run: the first-order bound
 bounds the value from below at any effort, so the share bears on the size of
 the bound only, never on its soundness. Nor does the
 sign of the solve's estimate bear on the bound: the first-order bound holds
@@ -125,19 +126,19 @@ the run at any R\'enyi order and before it reports a key length.
   that (iv) may leave unrefused a run that a longer solve would have
   refused, and the
   cap of (iv) looser; no bound is made unsound by it.
-\item \emph{The bound.} From that solve it forms the first-order number of
+\item \emph{The bound.} From that solve it forms the \tref{\tierfloat} of
   the dropped program and, unless the run sets \iface{certified_evaluation}
-  to \iface{off}, the certified evaluation of that number, on the
+  to \iface{off}, the certified evaluation of that bound, on the
   declaration the run searches and at that solve's points, by parts
   (ii)--(v) of Requirement~\ref{req:certified-evaluation}, whatever
   declaration the run's key length is formed on. The number $b$ is the
-  certified number where a point is certified and the first-order number
+  certified bound where a point is certified and the \tierfloat{}
   otherwise, with its \tref{tier}. The solve is not refused on the sign of
   its estimate $O_0$ of (v), which is no \tref{estimate} of the run and
   which Requirement~\ref{req:negative-estimate-refused} does not read: $b$
   is formed from the solve's points whatever that sign, and a negative
   $O_0$ is recorded as a diagnostic and refuses nothing. Where no bound is
-  formed (the first-order number withdrawn, the solve not completed, or the
+  formed (the \tierfloat{} withdrawn, the solve not completed, or the
   solve refused at an order outside $(1,\infty)$), the run proceeds with
   the reason recorded.
 \item \emph{The proven part.} Where $b>0$, for every order $\alpha'$ the run
@@ -168,8 +169,8 @@ the run at any R\'enyi order and before it reports a key length.
   $[\lambda_-,\lambda_+]\ni\log_2\frac1\tau$ and refuses where
   $x\ge\lambda_+$, refuses nothing where $x<\lambda_-$, and refuses where
   $\lambda_-\le x<\lambda_+$, the comparison being undecided there. The
-  decision carries the tier of $b$: where $b$ is a first-order number not
-  certified, the refusal or its absence is of the first-order tier. Where
+  decision carries the tier of $b$: where $b$ is \atierfloat{}, the
+  refusal or its absence is of the \tierfloat{} tier. Where
   $b\le0$ or no bound was formed there is no cap, and this item refuses
   nothing. With $\tau=1$ every run with $b>0$ is refused. Where a reference
   companion carries the key length, the cap is still that of the

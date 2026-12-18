@@ -557,12 +557,12 @@ def rule_requested_assurance(
     """Row 2: ``requested_assurance_unknown``.
 
     The fail-closed table: "The requested assurance is one of the three tiers
-    of foundations/def:tiers, ``estimate``, ``first-order`` or ``certified``",
+    of foundations/def:tiers, ``estimate``, ``float_bound`` or ``enclosed_bound``",
     REFUSED RATHER THAN DEMOTED, "a silent demotion being a caller receiving a
     weaker claim than it asked for without being told".
 
     THE LADDER IS THE ONE OF ``foundations/def:tiers``, ALL OF IT. Its third
-    rung, ``certified``, is an a-posteriori verification
+    rung, ``enclosed_bound``, is an a-posteriori verification
     of the first-order bound (PRINCIPLES.md section 10); the row admits a request naming
     it, and such a request neither guarantees nor refuses that tier (the interface's
     ``requested_assurance`` row: it is reached only by the run's certified

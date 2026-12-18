@@ -1,4 +1,4 @@
-"""BBM92 at photon cutoff 2 and 3 with ``key_bases = ZX`` reaches first order.
+"""BBM92 at photon cutoff 2 and 3 with ``key_bases = ZX`` reaches ``enclosed_bound``.
 
 The regression of the one-ruler rule of ``frank-wolfe/rem:fo-one-ruler``. Without it
 every such run ended at iteration 1 with ``solver_status: hypothesis-withdrawn``,
@@ -49,7 +49,7 @@ SCHEMA = json.loads(
         ),
     ],
 )
-def test_bbm92_zx_above_cutoff_one_reaches_first_order(
+def test_bbm92_zx_above_cutoff_one_reaches_enclosed_bound(
     cutoff: int,
     window: int,
     dark: Fraction,
@@ -75,7 +75,7 @@ def test_bbm92_zx_above_cutoff_one_reaches_first_order(
     rate = outcome.key_rate
     certificate = rate.certificate
     assert certificate["solver_status"] != "hypothesis-withdrawn"
-    assert certificate["assurance_reason"] == "first_order_reported"
+    assert certificate["assurance_reason"] == "float_bound_reported"
     assert rate.h_lb is not None
     # THE TIER. Both stations' blocks are known through enclosures here, and for several
     # replaced factors (meat-core/prop:reference-companion,
@@ -87,12 +87,12 @@ def test_bbm92_zx_above_cutoff_one_reaches_first_order(
     # req:certified-evaluation (iii)(a)), the exact dependence between their exact
     # factors is reduced exactly, and the floor of N is certified. A grouping per
     # element leaves C with dependent rows here, and the floor of N fails.
-    assert str(rate.reported_tier) == "certified"
+    assert str(rate.reported_tier) == "enclosed_bound"
     assert rate.certified is not None
     assert rate.certified["declaration"] == "reference_companion"
     assert not rate.certified.get("companion_points")
     # On the companion the bracket is formed through elements of two boxed blocks in
-    # key-live classes: its value stays at the first-order number's (measured -6.2e-6
+    # key-live classes: its value stays at the first-order bound's (measured -6.2e-6
     # at N = 2 and -2.5e-5 at N = 3 without dark counts, +3.5e-7 and -2.6e-7 with).
     gap = rate.certified["certified_minus_first_order"]
     assert gap is not None and abs(gap) <= 1e-4 * max(1.0, abs(rate.h_lb))

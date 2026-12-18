@@ -1,6 +1,6 @@
 # Record excerpts
 
-Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id cc3c5893770dfd1689d32386a03fc87279ccea4b0f658292f07a5aaac4201d49. [Back to the report](report.md)
+Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id 58738871ecbbe8fa62d8cfe3a071e72ff2789a908f828fff7fe4a5f6dace26df. [Back to the report](report.md)
 
 ## <a id="p-.payload.config"></a>/payload/config
 

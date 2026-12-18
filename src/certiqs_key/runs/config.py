@@ -146,7 +146,7 @@ the reason :mod:`certiqs_key.meat_core.docking` gives for refusing them: substit
 one would be this tier deciding a value a contract owns. ``alpha`` defaults to
 ``None`` meaning "the declared default", which is a deferral rather than a
 decision, and the two remaining defaults reproduce ``meat-core``'s own
-(``first-order``, which is that module's own default at 1.0.0 and the headline
+(``float_bound``, which is that module's own default at 1.0.0 and the headline
 tier of spec/architecture.md 2.8) and ``statistics``'s own (all
 outcomes constrained).
 """
@@ -1065,6 +1065,8 @@ class RunConfig:
         spelling the absence rather than omitting the key: a payload can say
         "this run declared no tolerance", and reading it back says so too.
         """
+        from certiqs_key.runs.inputs import error_bound_binary64, exact_input
+
         _refuse_retired_parameters(payload)
         parameters = payload["parameters"]
         solver = payload.get("solver")
@@ -1079,11 +1081,13 @@ class RunConfig:
             ),
             parameters=KeyLengthParameters(
                 alpha=float(parameters["alpha"]),
-                eps_pa=float(parameters["eps_pa"]),
-                eps_ev=float(parameters["eps_ev"]),
+                eps_pa=error_bound_binary64(exact_input(parameters["eps_pa"])),
+                eps_ev=error_bound_binary64(exact_input(parameters["eps_ev"])),
                 lambda_ec=parameters["lambda_ec"],
             ),
-            eps_auth=float(parameters.get("eps_auth", 0.0)),
+            eps_auth=error_bound_binary64(
+                exact_input(parameters.get("eps_auth", 0.0)), up=True
+            ),
             k_auth=parameters.get("k_auth", 0),
             reference_enclosure=parameters.get("reference_enclosure", True),
             strict_snaps=parameters.get("strict_snaps", False),

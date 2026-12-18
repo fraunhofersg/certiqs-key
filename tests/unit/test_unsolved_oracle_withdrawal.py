@@ -653,7 +653,7 @@ def test_the_runner_returns_the_chosen_run_when_the_first_alpha_raised(
             reference_bracket=None,
             rounds=point.rounds,
             alpha=point.alpha,
-            key_length_reason_code="first_order_reported",
+            key_length_reason_code="float_bound_reported",
         )
         return _Ran(key_rate=rate, bundle=bundle)
 

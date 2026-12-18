@@ -16,7 +16,7 @@ from typing import Any
 
 import pytest
 from tests.support.report_records import (
-    as_first_order,
+    as_float_bound,
     completed_record,
     refused_record,
     snapped_record,
@@ -39,6 +39,7 @@ from certiqs_key.runs.report.explain import (
     roles_absent,
     roles_box,
 )
+from certiqs_key.runs.report.glossary import tier_label
 from certiqs_key.runs.report.model import AssumptionEntry, KeyRateReport
 from certiqs_key.runs.report.render_markdown import escape_markdown
 from certiqs_key.runs.roles import PublicChoice, Roles, StationRoles
@@ -59,10 +60,10 @@ def decoy() -> KeyRateReport:
         return build_report(json.load(handle))
 
 
-def bbm92_first_order() -> KeyRateReport:
-    """Return the bbm92 example read as a first-order run (``as_first_order``)."""
+def bbm92_float_bound() -> KeyRateReport:
+    """Return the bbm92 example read as a float_bound run (``as_float_bound``)."""
     with gzip.open(BBM92, "rt", encoding="utf-8") as handle:
-        return build_report(as_first_order(json.load(handle)))
+        return build_report(as_float_bound(json.load(handle)))
 
 
 def md(report: KeyRateReport) -> str:
@@ -133,12 +134,12 @@ def test_the_result_weaves_the_values_into_one_paragraph() -> None:
     ]
 
 
-def test_a_refusal_says_why_and_that_nothing_is_certified() -> None:
+def test_a_refusal_says_why_and_that_no_key_length_is_claimed() -> None:
     report = build_report(refused_record(eps_pa=0.5, eps_ev=0.5),
                           table=synthetic_table())
     summary = report["sections"]["summary"]
     assert summary["result"].startswith("The run was refused at its solve stage")
-    assert "nothing is certified" in summary["result"]
+    assert "no key length was computed and none is claimed" in summary["result"]
     assert summary["guarantee"] is None
     assert "no security guarantee applies" in md(report)
 
@@ -322,8 +323,7 @@ PM_ROLES = Roles(
 
 
 def _entry(short_id: str, category: str | None,
-           rows: list[tuple[str, int | None, str | None]],
-           machine_key: str = "") -> AssumptionEntry:
+           rows: list[tuple[str, int | None, str | None]]) -> AssumptionEntry:
     report = build_report(completed_record(), table=synthetic_table())
     (found,) = [entry for group in report["sections"]["assumptions"]["groups"]
                 for family in group["families"]
@@ -331,10 +331,10 @@ def _entry(short_id: str, category: str | None,
                 if entry["short_id"] == "A-TRUST"]
     entry = dict(found)
     entry["short_id"], entry["category"] = short_id, category
-    entry["machine_key"] = machine_key
+    entry["machine_key"] = ""
     entry["emitted_by"] = [
         {"module": module, "station": station, "party": party,
-         "machine_key": machine_key, "inherited_from": None}
+         "machine_key": "", "inherited_from": None}
         for module, station, party in rows
     ]
     return entry  # type: ignore[return-value]
@@ -383,13 +383,6 @@ def test_about_names_the_object(
 ) -> None:
     entry = _entry("A-X", category, rows)
     assert about(entry, roles) == expected
-
-
-def test_an_older_records_laboratory_premise_names_its_party() -> None:
-    """Record 0.29.0's A-LAB-BOB carried no party; its machine key names it."""
-    entry = _entry("A-LAB-BOB", "receiver", [("meat-core", None, None)],
-                   machine_key="bob_laboratory_sealed")
-    assert about(entry, EB_ROLES) == "Bob's laboratory (station bob_station)"
 
 
 #: BBM92's roles with Bob's test coin (the document-bbm92_choice_at_bob shape).
@@ -738,15 +731,20 @@ def test_the_sweep_page_has_the_same_layers_and_links_shown_point_excerpts(
 def test_no_page_calls_the_first_order_bound_certified() -> None:
     """h_lb is a first-order bound, weaker than a certificate.
 
-    With the certified tier a page
+    With the enclosed_bound tier a page
     names a certified lower bound where the run is reported at that tier, and
     it is h_cert: a first-order page names none, and no line calls h_lb one.
     """
     from runs.report_examples.generate import EXAMPLES, read_record, record_paths
 
-    first_order = md(bbm92_first_order()).lower()
-    assert "certified lower bound" not in first_order
-    pages = [first_order] + [
+    float_bound = md(bbm92_float_bound()).lower()
+    assert "certified lower bound" not in float_bound
+    # Nor the top tier's label (foundations/tier-rename), outside the glossary,
+    # whose tier entries name every tier in their order.
+    body = float_bound.split('<a id="glossary"></a>')[0]
+    assert body != float_bound
+    assert tier_label("enclosed_bound").lower() not in body
+    pages = [float_bound] + [
         md(build_report(read_record(path))).lower()
         for example in EXAMPLES for path in record_paths(example)
     ]
@@ -789,13 +787,13 @@ def test_the_reduction_s_resting_emission_is_in_the_plain_layer() -> None:
                for sentence in snaps["plain"])
 
 
-def test_the_guarantee_names_the_floating_point_gap_on_a_first_order_run() -> None:
+def test_the_guarantee_names_the_floating_point_gap_on_a_float_bound_run() -> None:
     """No premise covers the floating-point h_lb.
 
     The reading of cor:composed-security names it; with a closure table whose
     reading does not, the page adds the sentence itself.
     """
-    text = md(bbm92_first_order())
+    text = md(bbm92_float_bound())
     part = between(text, 'id="guarantee"', 'id="vouch"')
     assert r"computed h_lb ≤ h_low, which no premise covers" in part
     assert "On this run it also needs" not in part
@@ -1198,7 +1196,7 @@ def test_every_route_theorem_below_accepted_is_named_in_the_review_status() -> N
     key-length roots and says the device and route premises carry their own
     status; the route theorems of the receiver, reductions, statistics and
     transmitter modules, the assumption manifest's roots, are named there only
-    where one is below accepted (report schema 0.21.0: while the certified
+    where one is below accepted (report schema 0.21.0: while the enclosed_bound
     tier's receiver amendments are verified and not yet accepted). So every
     route theorem below accepted is in ``route_claims_below_accepted`` and in
     the paragraph's words, and nothing accepted is.
@@ -1231,18 +1229,18 @@ def test_every_route_theorem_below_accepted_is_named_in_the_review_status() -> N
                 assert f"[[{claim_id}]]" in words, (path, claim_id)
 
 
-def test_the_first_order_gap_links_to_a_section_the_page_renders() -> None:
+def test_the_float_bound_gap_links_to_a_section_the_page_renders() -> None:
     """No dangling "The engine's numerics".
 
-    A first-order run whose receiver weights are all enclosed engages no
+    A float_bound run whose receiver weights are all enclosed engages no
     numerical-trust premise, so the page renders no such section; the gap then
     links to Not counted, which names it. A certified page names no gap.
     """
-    first_order = md(bbm92_first_order())
-    vouch = between(first_order, 'id="vouch"', 'id="not-counted"')
+    float_bound = md(bbm92_float_bound())
+    vouch = between(float_bound, 'id="vouch"', 'id="not-counted"')
     assert "None of them covers the floating-point arithmetic" in vouch
-    assert "#category-numerical-trust" not in first_order
+    assert "#category-numerical-trust" not in float_bound
     assert "(#not-counted)" in vouch
-    certified = md(bbm92())
-    assert "None of them covers the floating-point arithmetic" not in certified
-    assert "#category-numerical-trust" not in certified
+    enclosed_bound = md(bbm92())
+    assert "None of them covers the floating-point arithmetic" not in enclosed_bound
+    assert "#category-numerical-trust" not in enclosed_bound

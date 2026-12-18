@@ -1,11 +1,11 @@
-"""In the fallback the key length is the fallback's certified number's alone.
+"""In the fallback the key length is the fallback's h_cert's alone.
 
 ``meat-core/frank-wolfe/req:certified-evaluation`` (vi): in the fallback "no
 number is formed from the two together: the key length is that of the
-fallback's certified number alone, whether the companion's first-order number
+fallback's h_cert alone, whether the companion's first-order bound
 gives a larger key length or a smaller one". In the fallback tests elsewhere
 the two key lengths are equal, so a key length taken as the larger of the two
-would pass them. Here the fallback's certified number is lowered by 1/20 bit
+would pass them. Here the fallback's h_cert is lowered by 1/20 bit
 per round, standing in for a searched declaration that certifies less than the
 companion's first-order bound, and the key length must follow it down.
 
@@ -75,7 +75,7 @@ def test_the_fallback_key_length_is_the_certified_numbers_alone(
         record = record_run(runner(config, 0), config, created_by="t").as_dict()
     key_rate = record["payload"]["stages"]["key_rate"]
     certified_record = key_rate["certified"]
-    assert key_rate["reported_tier"] == "certified"
+    assert key_rate["reported_tier"] == "enclosed_bound"
     assert certified_record["declaration"] == "searched"
     assert "companion_points" in certified_record
     ((_, fallback_length),) = lengths

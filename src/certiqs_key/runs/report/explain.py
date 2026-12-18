@@ -25,7 +25,9 @@ from collections.abc import Collection, Mapping, Sequence
 from fractions import Fraction
 from typing import Any, Final, NamedTuple
 
+from certiqs_key.foundations.assurance import Assurance
 from certiqs_key.runs.errors import RunRefusalReason
+from certiqs_key.runs.report.glossary import tier_label
 from certiqs_key.runs.report.inputs import (
     analysed_words,
     exact_with_decimal,
@@ -79,7 +81,6 @@ __all__ = [
     "LEVERS_SNAP",
     "PARAPHRASES",
     "PER_EXECUTION_CLAIM",
-    "RETIRED_LABORATORY_KEYS",
     "ROLES_ABSENT_LEAD",
     "STATUS_LEGEND",
     "VOUCH_GROUPS",
@@ -144,10 +145,20 @@ KEYLENGTH_BOUND_CLAIM: Final[str] = "meat-core/cor:keylength-bound"
 FO_ARITHMETIC_CLAIM: Final[str] = "meat-core/frank-wolfe/rem:fo-arithmetic"
 #: The one-bit penalty the record deducts for a merely two-universal hash.
 HASH_PENALTY_CLAIM: Final[str] = "meat-core/req:hash-penalty"
-#: The certified tier's key length and what it still rests on.
+#: The ``enclosed_bound`` tier's key length and what it still rests on.
 CERTIFIED_CLAIM: Final[str] = "meat-core/frank-wolfe/cor:certified-keylength"
 CERTIFIED_SCOPE_CLAIM: Final[str] = "meat-core/frank-wolfe/rem:certified-scope"
-#: Where a certified number is formed, its fallback and its record.
+#: What a number at the ``enclosed_bound`` tier rests on, in the words of
+#: CERTIFIED_SCOPE_CLAIM: the claims, the modelling premises of its
+#: declaration, and the code computing what the claims state, which review
+#: and tests hold and no assumption states. The body's sentences and the
+#: glossary's tier entry say it alike, so neither claims more than the remark.
+ENCLOSED_BOUND_RESTS_ON: Final[str] = (
+    "the claims, the declaration's modelling premises and the correctness of "
+    "the code, its interval-arithmetic library included, checked by review "
+    "and tests, not stated as a premise"
+)
+#: Where ``h_cert`` is formed, its fallback and its record.
 CERTIFIED_EVALUATION_CLAIM: Final[str] = (
     "meat-core/frank-wolfe/req:certified-evaluation"
 )
@@ -198,15 +209,6 @@ ABOUT: Final[Mapping[str, str]] = {
     "honest-model": "The honest model (what an honest run is expected to show)",
     "supplied-artefact": "An artefact supplied to the engine",
     "numerical-trust": "The engine's numerics",
-}
-
-#: THE PER-PARTY LABORATORY PREMISES OF AN OLDER RECORD (before record 0.30.0,
-#: which merged them into A-LAB), by machine key: the
-#: formal party whose laboratory each is about, so that an older record's
-#: premise reads "Bob's laboratory" and not "Your receivers".
-RETIRED_LABORATORY_KEYS: Final[Mapping[str, str]] = {
-    "alice_laboratory_sealed": "A",
-    "bob_laboratory_sealed": "B",
 }
 
 #: "At stake", by the property an assumption ``affects``.
@@ -279,7 +281,7 @@ PARAPHRASES: Final[Mapping[str, tuple[str, ...]]] = {
     "diagnostic.h_low": (FIRSTORDER_CLAIM,),
     "diagnostic.first_order_minus_estimate": (FIRSTORDER_CLAIM,),
     "diagnostic.h_lb": (FIRSTORDER_CLAIM, KEYLENGTH_BOUND_CLAIM),
-    "diagnostic.certified": (
+    "diagnostic.enclosed_bound": (
         CERTIFIED_CLAIM,
         CERTIFIED_SCOPE_CLAIM,
         FIRSTORDER_CLAIM,
@@ -304,7 +306,7 @@ PARAPHRASES: Final[Mapping[str, tuple[str, ...]]] = {
         OFF_SNAP_CLAIM,
         REFERENCE_BOUND_CLAIM,
     ),
-    "at_a_glance.certified": (CERTIFIED_CLAIM, CERTIFIED_SCOPE_CLAIM),
+    "at_a_glance.enclosed_bound": (CERTIFIED_CLAIM, CERTIFIED_SCOPE_CLAIM),
     "tier_note": (FO_ARITHMETIC_CLAIM, CERTIFIED_CLAIM, CERTIFIED_SCOPE_CLAIM),
     "at_a_glance.contradiction": (VALUE_RANGE_CLAIM,),
     "at_a_glance.unreachable": (
@@ -314,7 +316,7 @@ PARAPHRASES: Final[Mapping[str, tuple[str, ...]]] = {
         UNREACHABLE_CLAIM, MINIMAL_DIVERGENCE_CLAIM, "statistics/ass:reach",
         MODEL_PASS_CLAIM,
     ),
-    "result_sentence.certified": (CERTIFIED_CLAIM, CERTIFIED_SCOPE_CLAIM),
+    "result_sentence.enclosed_bound": (CERTIFIED_CLAIM, CERTIFIED_SCOPE_CLAIM),
     "costs": (KEYLENGTH_CLAIM, HASH_PENALTY_CLAIM, PLUS_ONE_CLAIM),
     "certified_basis": (
         CERTIFIED_EVALUATION_CLAIM, CERTIFIED_SCOPE_CLAIM, SNAP_CLAIM,
@@ -322,7 +324,7 @@ PARAPHRASES: Final[Mapping[str, tuple[str, ...]]] = {
     ),
     "binding_words.tau": ("receiver/def:modes",),
     "binding_words.invoked_at": ("receiver/ass:eig",),
-    "not_counted.first_order": (FIRSTORDER_CLAIM, FO_ARITHMETIC_CLAIM),
+    "not_counted.float_bound": (FIRSTORDER_CLAIM, FO_ARITHMETIC_CLAIM),
     "setup_brief.untrusted": (
         "meat-core/thm:accumulated-entropy", "meat-core/ass:lab", "receiver/ass:modes",
     ),
@@ -416,11 +418,9 @@ def about(
     THE ROW'S SCOPE FIRST, read off its emitting rows through the
     role vector (:mod:`certiqs_key.runs.roles`):
 
-    * a premise emitted once per party (A-LAB, ``meat-core/ass:lab``; record
-      0.30.0; or an older record's per-party laboratory premise,
-      :data:`RETIRED_LABORATORY_KEYS`) names each party's laboratory and that
-      party's stations, "Alice's laboratory (station alice_station)", never "Your
-      receivers";
+    * a premise emitted once per party (A-LAB, ``meat-core/ass:lab``) names
+      each party's laboratory and that party's stations, "Alice's laboratory
+      (station alice_station)", never "Your receivers";
     * a premise every row of which is at a station (:func:`row_station`) is
       named by its stations, "Alice's station", whatever its category;
     * a premise emitted at stations and also for the run names its stations
@@ -429,8 +429,8 @@ def about(
     * a receiver premise of a run with one station names that station.
 
     Otherwise the category's object (:data:`ABOUT`); ``category`` overrides
-    the entry's own where the report groups it elsewhere (an older record's
-    source premise on an untrusted run, ``build.py``).
+    the entry's own where the report groups it elsewhere (a source premise
+    on an untrusted run, ``build.py``).
     """
     category = entry["category"] if category is None else category
     parties, stations = scope(entry, roles, category)
@@ -468,9 +468,6 @@ def scope(
         str(emission["party"]) for emission in emissions
         if emission.get("party") is not None
     )))
-    retired = RETIRED_LABORATORY_KEYS.get(entry["machine_key"])
-    if not named and retired is not None:
-        named = [retired]
     if named:
         return named, []
     located = [_located(roles, emission) for emission in emissions]
@@ -1338,7 +1335,8 @@ def zero_key(
     """Return why a completed run's key length is 0, or ``None`` where it is not.
 
     ``entropy`` is the number the key length is computed from with its
-    symbol (h_cert on a certified run, h_lb on a first-order one). ``None``
+    symbol (h_cert on a run at ``enclosed_bound``, h_lb on one at
+    ``float_bound``). ``None``
     on a refusal, a run with no key length or a positive one, and where the
     outer alpha search already says no alpha gave a key.
     """
@@ -1556,8 +1554,8 @@ def at_a_glance(
     ``moved_blocks``; [[foundations/def:evaluated-off-snap]],
     [[meat-core/frank-wolfe/cor:fo-reference]]); A-SNAP with its effective
     status where the run rests on it (``snap_status``); the tier the key
-    length is reported at, a first-order one with the arithmetic no premise
-    covers ([[meat-core/frank-wolfe/rem:fo-arithmetic]]); a refusal's
+    length is reported at, a ``float_bound`` one with the arithmetic no
+    premise covers ([[meat-core/frank-wolfe/rem:fo-arithmetic]]); a refusal's
     explanation. No grade is given beyond what those claims say; the
     qualifiers and claims stand in the section each line links. A completed
     run whose key length is 0 (``zero``, :func:`zero_key`) opens the box with
@@ -1576,8 +1574,8 @@ def at_a_glance(
         stage = refusal["stage"] or "unknown"
         box: list[GlanceItem] = [{
             "lead": "No key",
-            "text": f": the run was refused at its {stage} stage, so nothing is "
-                    "certified",
+            "text": f": the run was refused at its {stage} stage, so no key "
+                    "length is claimed",
             "anchor": "result",
         }]
         if refusal["reason"] == UNREACHABLE_REFUSAL:
@@ -1606,7 +1604,7 @@ def at_a_glance(
     if result["key_length"] is None:
         return [{
             "lead": "No key length",
-            "text": ": the run completed but reports none, so nothing is certified",
+            "text": ": the run completed but reports none, so no key length is claimed",
             "anchor": "result",
         }], []
     rounds = result["rounds"]
@@ -1687,13 +1685,14 @@ def at_a_glance(
     box += [{
         "lead": "One premise" if premises == 1 else f"{premises} premises",
         # Sufficiency, as the guarantee states it: a failed premise voids the
-        # guarantee without by itself making the key insecure. A first-order
-        # run also needs its computed h_lb <= h_low, which no premise covers
-        # (cor:composed-security), so the line names it there.
+        # guarantee without by itself making the key insecure. A run at the
+        # float_bound tier also needs its computed h_lb <= h_low, which no
+        # premise covers (cor:composed-security), so the line names it there.
         "text": " for you to vouch for: the key length and \u03b5 are guaranteed "
                 + ("when it holds" if premises == 1 else "when all of them hold")
                 + (" and the computed h_lb lies below h_low, which no premise "
-                   "covers" if result["reported_tier"] == "first-order" else ""),
+                   "covers" if result["reported_tier"] == Assurance.FLOAT_BOUND
+                   else ""),
         "anchor": "vouch",
     }, {
         "lead": "Model-based",
@@ -1741,23 +1740,25 @@ def at_a_glance(
                     "measurement there.",
             "pointer": None, "anchor": "measurement-snaps",
         })
-    if result["reported_tier"] == "first-order":
+    if result["reported_tier"] == Assurance.FLOAT_BOUND:
         considerations.append({
-            "text": "The key length is a first-order number: its bound is computed "
-                    "in floating point with no bound on its numerical error, "
-                    "which no premise "
-                    "covers.",
+            "text": "The key length is computed from "
+                    f"{tier_label(Assurance.FLOAT_BOUND, article=True)}: the "
+                    "bound is evaluated in floating point with no bound on its "
+                    "numerical error, which no premise covers.",
             "pointer": None, "anchor": "how-computed",
         })
-    if result["reported_tier"] == "certified":
+    if result["reported_tier"] == Assurance.ENCLOSED_BOUND:
         on = result["certified_on"]
         considerations.append({
             # "No premise about numerics" stood beside a count row naming
             # A-LINK and A-RECV under "artefacts ... and its numerics": the
             # certified evaluation adds none; the run's
             # own premises stay (meat-core/frank-wolfe/cor:certified-keylength).
-            "text": "The key length is certified: its bound was formed again with "
-                    "every arithmetic step exact or rigorously enclosed, so the "
+            "text": "The key length is computed from "
+                    f"{tier_label(Assurance.ENCLOSED_BOUND, article=True)}: the bound "
+                    "was formed again with every arithmetic step exact or "
+                    "rigorously enclosed, so the "
                     "certified evaluation adds no premise about numerics; the "
                     "premises the run lists remain"
                     + ("" if not engine_premises else
@@ -1789,11 +1790,11 @@ def large_gap_sentence(
 
     Where the solver stopped at its step limit and its estimate of h_low
     lies at least :data:`LARGE_GAP` (relative) above its first-order bound
-    h_lb: more steps may raise the bound and so lengthen the key. On a
-    certified run (``tier``) stopping early does not invalidate the key
-    length: it makes the bound looser, not invalid
-    ([[meat-core/frank-wolfe/thm:firstorder]]). On a first-order run nothing
-    more is said than that the guarantee's first-order clause still applies:
+    h_lb: more steps may raise the bound and so lengthen the key. On a run at
+    the ``enclosed_bound`` tier (``tier``) stopping early does not invalidate
+    the key length: it makes the bound looser, not invalid
+    ([[meat-core/frank-wolfe/thm:firstorder]]). On a run at ``float_bound``
+    nothing more is said than that the guarantee's clause on h_lb still applies:
     there the computed h_lb is not proved to lie below h_low
     ([[meat-core/frank-wolfe/rem:fo-arithmetic]]). The estimate claims no
     bound, so nothing is said of how much the key would grow.
@@ -1816,11 +1817,11 @@ def large_gap_sentence(
         "((h_low - h_lb) / |h_low|): more steps may raise the bound and lengthen "
         "the key."
     )
-    if tier == "certified":
+    if tier == Assurance.ENCLOSED_BOUND:
         text += (" Stopping early does not invalidate the key length: it makes "
                  f"the bound looser, not invalid ([[{FIRSTORDER_CLAIM}]]).")
-    elif tier == "first-order":
-        text += (" The guarantee's first-order clause still applies: the computed "
+    elif tier == Assurance.FLOAT_BOUND:
+        text += (" The guarantee's clause on h_lb still applies: the computed "
                  f"h_lb is not proved to lie below h_low ([[{FO_ARITHMETIC_CLAIM}]]).")
     return text
 
@@ -1888,34 +1889,38 @@ def tier_note(result: ResultSection, evaluated_off: int = 0) -> str:
     """Return the tier's full sentence, said under "How the number was computed".
 
     The Key rate considerations hold its short form (:func:`at_a_glance`).
-    On a first-order run, the arithmetic no premise covers
+    On a run at ``float_bound``, the arithmetic no premise covers
     ([[meat-core/frank-wolfe/rem:fo-arithmetic]]) and, where some block was
     evaluated off its snap (``evaluated_off``), that the bound is evaluated at
-    the centres of the model's rigorous intervals; on a certified run, the
+    the centres of the model's rigorous intervals; on one at ``enclosed_bound``, the
     re-formed bound and the declaration it is formed on
     (:func:`certified_basis`). Empty where the run reports no key length or
     names no such tier.
     """
     if result["refusal"] is not None or result["key_length"] is None:
         return ""
-    if result["reported_tier"] == "first-order":
+    if result["reported_tier"] == Assurance.FLOAT_BOUND:
         return (
-            "The key length is computed from the first-order bound in floating "
-            "point with no bound on its numerical error, which no premise covers: "
-            "it is not a key "
-            "length from verified numerics, the first-order tier being weaker "
-            "than a verified numerical certificate"
+            "The key length is computed from "
+            f"{tier_label(Assurance.FLOAT_BOUND, article=True)}, the first-order "
+            "bound evaluated in floating point with no bound on its numerical "
+            "error, which no premise covers: it is not a key length from "
+            "verified numerics, that tier being weaker than a verified "
+            "numerical certificate"
             + (", and where your model is known only through rigorous intervals "
                "the bound is evaluated at their centres" if evaluated_off else "")
             + f" ([[{FO_ARITHMETIC_CLAIM}]])."
         )
-    if result["reported_tier"] == "certified":
+    if result["reported_tier"] == Assurance.ENCLOSED_BOUND:
         return (
-            "The key length is certified: the first-order bound was formed again "
+            "The key length is computed from "
+            f"{tier_label(Assurance.ENCLOSED_BOUND, article=True)}: the first-order "
+            "bound formed again "
             "at the solver's final points from the data of the declaration it is "
             "formed on, every arithmetic step exact or rigorously enclosed, so no "
-            "premise about how a number was computed is added; the premises of "
-            f"the run remain ([[{CERTIFIED_CLAIM}]], [[{CERTIFIED_SCOPE_CLAIM}]])."
+            "premise about how a number was computed is added; it rests on "
+            f"{ENCLOSED_BOUND_RESTS_ON} "
+            f"([[{CERTIFIED_CLAIM}]], [[{CERTIFIED_SCOPE_CLAIM}]])."
             + certified_basis(result)
         )
     return ""
@@ -1950,9 +1955,9 @@ def refused_numbers(result: ResultSection) -> str:
                        f", beside the solver's estimate h_low = {h_low:.6g}"))
     check = result["statistics_check"]
     if check is not None and check["bound"] is not None:
-        held.append(f"the check's {check['bound_tier'] or ''} lower bound on the "
-                    f"mismatch of the accepted statistics, {check['bound']:.3g}"
-                    .replace("  ", " "))
+        held.append("the check's lower bound on the mismatch of the accepted "
+                    f"statistics, {check['bound']:.3g}"
+                    + _b_aside(check["bound_tier"]))
     if stage == str(SliceStage.SOLVE):
         text += (" The record holds " + _and(held) + "." if held
                  else " The record holds no bound.")
@@ -2051,6 +2056,26 @@ def _decimal_up(value: Fraction) -> str:
     return f"{hundredths // 100}.{hundredths % 100:02d} \u00d7 10^-{power}"
 
 
+def _b_aside(tier: str | None, lead: str = " (", end: str = ")") -> str:
+    """Return what the statistics check's ``b`` is, as an aside, or ``""``.
+
+    ``lead`` + its name + ``end``. ``b`` is the certified bound where a point
+    is certified and the ``float_bound`` number otherwise, with its tier
+    ([[meat-core/req:unreachable-acceptance-set]] (ii)): a certified ``b``
+    is named by its method, "the certified bound", and never by the label of
+    ``enclosed_bound``, a tier a run reports only for its key length
+    ([[meat-core/frank-wolfe/req:certified-evaluation]] (vi), (vii)); any
+    other tier by its label, with its article, from the term list
+    (:func:`~certiqs_key.runs.report.glossary.tier_label`). ``""`` where the
+    record names no tier.
+    """
+    if tier is None:
+        return ""
+    if tier == Assurance.ENCLOSED_BOUND:
+        return f"{lead}the certified bound{end}"
+    return f"{lead}{tier_label(tier, article=True)}{end}"
+
+
 def cap_text(exponent: float) -> str:
     """Return the cap as a probability: ``2^-x ≈ d``, both rounded upward."""
     shown = pass_exponent_text(exponent)
@@ -2121,7 +2146,9 @@ def pass_cap_sentence(result: ResultSection) -> str:
     return (
         f" Devices that behave as your declared model says{searched} pass this "
         "acceptance test with probability at most "
-        f"{cap_text(exponent)} (both rounded upward; {tier} bound; "
+        f"{cap_text(exponent)} (both rounded upward"
+        + _b_aside(tier, ", from ", "")
+        + "; "
         f"[[{MODEL_PASS_CLAIM}]]), where in every round the acceptance value, "
         "given the earlier rounds, follows the statistics of a state the model "
         "admits." + verdict + " This is about the model, not your real "
@@ -2223,20 +2250,22 @@ def statistics_sentence(result: ResultSection) -> str:
     if check["bound"] <= 0 or check["model_pass_exponent_bits"] is None:
         return (
             "The accepted statistics were checked against your declared model "
-            f"({claim}): no mismatch is proven (the {check['bound_tier']} lower "
-            "bound on it is not positive), so there is no cap on how often "
+            f"({claim}): no mismatch is proven (the lower bound on it"
+            + _b_aside(check["bound_tier"], ", ", ",")
+            + " is not positive), so there is no cap on how often "
             "devices as declared pass the test, and the check refuses nothing."
         )
     return (
         "The accepted statistics were checked against your declared model "
         f"({claim}, [[{MINIMAL_DIVERGENCE_CLAIM}]]): no state your declared "
-        "devices admit has per-round statistics the test accepts "
-        f"({check['bound_tier']} bound)." + pass_cap_sentence(result)
+        "devices admit has per-round statistics the test accepts"
+        + _b_aside(check["bound_tier"], " (shown by ") + "."
+        + pass_cap_sentence(result)
     )
 
 
 def certified_basis(result: ResultSection) -> str:
-    """Return which declaration a certified number is formed on, and its premise.
+    """Return which declaration ``h_cert`` is formed on, and its premise.
 
     ``meat-core/frank-wolfe/req:certified-evaluation`` (i), (vi), (ix), from
     the record (report 0.22.0): on the reference companion, built from the
@@ -2308,7 +2337,7 @@ def result_sentence(
         text = (
             f"The run was refused at its {refusal['stage'] or 'unknown'} stage"
             + ("" if refusal["reason"] is None else f" ({refusal['reason']})")
-            + ", so no key length was computed and nothing is certified."
+            + ", so no key length was computed and none is claimed."
         )
         if refusal["detail"]:
             text += f" Why: {refusal['detail']}"
@@ -2390,7 +2419,7 @@ def _key_sentence(
 def _tier_sentence(result: ResultSection) -> str:
     """Return what the key length rests on, by its reported tier, or ``""``."""
     text = ""
-    if result["reported_tier"] == "first-order":
+    if result["reported_tier"] == Assurance.FLOAT_BOUND:
         text += (
             " The key length rests on the solver's first-order bound h_lb, a "
             "lower bound on h_low, the attacker's worst-case uncertainty per "
@@ -2402,16 +2431,18 @@ def _tier_sentence(result: ResultSection) -> str:
             "proved to lie below h_low ([[" + FIRSTORDER_CLAIM + "]], [["
             + FO_ARITHMETIC_CLAIM + "]])."
         )
-    if result["reported_tier"] == "certified":
-        # Three short sentences in place of one (the stage-9 readers' "long
-        # certified sentences"); nothing is dropped.
+    if result["reported_tier"] == Assurance.ENCLOSED_BOUND:
+        # Three short sentences in place of one (the stage-9 readers' long
+        # sentences on a run at the top tier); nothing is dropped.
         text += (
-            " The key length rests on a certified lower bound, h_cert, on the "
-            "attacker's worst-case uncertainty per round about the raw key. "
+            " The key length rests on the certified bound h_cert, reported as "
+            f"{tier_label(Assurance.ENCLOSED_BOUND, article=True)}: a lower bound on "
+            "the attacker's worst-case uncertainty per round about the raw key. "
             "h_cert is the solver's first-order bound formed again at its final "
             "points, from the data of the declaration it is formed on, with "
-            "every arithmetic step exact or rigorously enclosed. It lies below "
-            "that declaration's value by the claims alone, and the key length "
+            "every arithmetic step exact or rigorously enclosed. That it lies "
+            "below that declaration's value rests on " + ENCLOSED_BOUND_RESTS_ON
+            + "; no premise is about how a number was computed. The key length "
             "is computed from it exactly ([[" + CERTIFIED_CLAIM
             + "]], [[" + CERTIFIED_SCOPE_CLAIM + "]])."
             + certified_basis(result)
@@ -2469,7 +2500,8 @@ def costs(
 
     The list adds up (``meat-core/thm:keylength``, Eq. ``eq:keylength``):
     the accumulated entropy n·h, ``entropy`` being the number the key length
-    is computed from with its symbol (h_lb, or h_cert on a certified run);
+    is computed from with its symbol (h_lb, or h_cert on a run at
+    ``enclosed_bound``);
     less the record's deductions, term by term, each named before its symbol
     (the lambda_EC bits of error correction, the verification hash, the
     finite-size term of privacy amplification, ``meat-core/req:hash-penalty``
@@ -2489,7 +2521,7 @@ def costs(
     if entropy is not None and rounds is not None:
         symbol, value = entropy
         total = rounds * max(value, 0.0)
-        # A lower bound on the entropy, not the entropy; a first-order h_lb is
+        # A lower bound on the entropy, not the entropy; h_lb at float_bound is
         # the computed number, not proved to lie below h_low, so it is not
         # called a bound on the entropy.
         first_order = symbol == "h_lb"
@@ -2502,7 +2534,11 @@ def costs(
             + ("not proved to lie below n·h_low; " if first_order else "")
             + f"n = {_number(rounds)} rounds, "
             f"{symbol} = {value:.6g} bits per round"
-            + (", clamped at 0" if value < 0 else "") + ")."
+            + (", clamped at 0" if value < 0 else "")
+            + "). It leaves out a term for how unlikely the acceptance test is "
+            "to pass, \u03b1/(\u03b1\u22121)·log₂(1/p) at pass probability p, which "
+            "cancels in the key length because the security parameter weighs an attack "
+            "by its pass probability."
         )
     # A record before the deductions gives the key length and the net key only.
     lines += [] if found is None else _deduction_lines(found)
@@ -2545,7 +2581,7 @@ def guarantee_terms(result: ResultSection) -> list[GuaranteeTerm]:
                     "and independent of the attacker"},
         {"symbol": "ε_EV", "value": value("eps_ev"),
          "meaning": "a bound on the chance that both parties accept with "
-                    "different keys"},
+                    "different keys while authentication holds"},
         {"symbol": "ε_auth", "value": value("eps_auth"),
          "meaning": "authentication error, counted twice in ε, including, for a "
                     "key from an earlier run, its distance from an ideal key"},
@@ -2832,7 +2868,7 @@ def not_counted(
     First what a lab asks first: that a measured value's
     error bar is not covered (A-EXACT or A-IDEAL, A-ENS, A-WCP, where the run
     rests on them), and on a
-    first-order run that the bound's numerical error is unbounded. Then the
+    run at ``float_bound`` that the bound's numerical error is unbounded. Then the
     zero-default flags with their own texts; each limitation's summary (the
     claim's own text) with its link, except those the guarantee quotes,
     which one line points to (E5); and the snap's warnings.
@@ -2850,7 +2886,7 @@ def not_counted(
                     + ", ".join(f"[[{short_id}]]" for short_id in exact) + ").",
             "pointer": None, "anchor": None,
         })
-    if result["reported_tier"] == "first-order":
+    if result["reported_tier"] == Assurance.FLOAT_BOUND:
         items.append({
             "text": "The first-order bound's objective and gradient are "
                     "computed in floating point with no bound on their numerical "
@@ -3214,19 +3250,21 @@ _DIAGNOSTIC_TEXT: Final[Mapping[str, tuple[str, str]]] = {
 }
 
 
-#: THE READINGS THAT CHANGE ON A RUN REPORTED AT THE CERTIFIED TIER: the key length is
-#: computed from the certified number h_cert
+#: THE READINGS THAT CHANGE ON A RUN REPORTED AT THE ``enclosed_bound`` TIER: the key
+#: length is computed from h_cert
 #: (``meat-core/frank-wolfe/cor:certified-keylength``), and h_lb is recorded beside it
 #: (``foundations/req:tiers``: "a number at a weaker tier is recorded beside it").
 #: ``h_cert`` is the record's ``certified.certified_bound``.
-_CERTIFIED_DIAGNOSTIC_TEXT: Final[Mapping[str, tuple[str, str]]] = {
+_ENCLOSED_BOUND_DIAGNOSTIC_TEXT: Final[Mapping[str, tuple[str, str]]] = {
     "h_cert": (
-        "Certified lower bound h_cert",
-        "The certified lower bound, from which the key length is computed, "
-        "exactly, through max{0, h_cert}: the first-order bound formed again at "
-        "the solver's final points from the data of the declaration it is "
-        "formed on, every arithmetic step exact or rigorously enclosed, so it "
-        "lies below that declaration's value by the claims alone "
+        "Certified bound h_cert",
+        "The certified bound, reported as "
+        f"{tier_label(Assurance.ENCLOSED_BOUND, article=True)}, from which the key "
+        "length is computed, exactly, through max{0, h_cert}: the first-order bound "
+        "formed again at the solver's final points from the data of the "
+        "declaration it is formed on, every arithmetic step exact or "
+        "rigorously enclosed; that it lies below that declaration's value "
+        f"rests on {ENCLOSED_BOUND_RESTS_ON} "
         f"([[{CERTIFIED_CLAIM}]], [[{CERTIFIED_SCOPE_CLAIM}]]).",
     ),
     "h_lb": (
@@ -3243,8 +3281,8 @@ _CERTIFIED_DIAGNOSTIC_TEXT: Final[Mapping[str, tuple[str, str]]] = {
         "The first-order lower bound where the run gave up the entropy deficits "
         "of a dropped set (every variable, statistic and constraint kept); it "
         "bounds the dropped value, which lies below h_low, and is recorded "
-        "beside the certified bound h_cert, from which this run's key length is "
-        "computed.",
+        "beside the certified bound h_cert, from which this run's key length "
+        "is computed.",
     ),
     "first_order_clamped": (
         "Bound clamped at zero",
@@ -3252,14 +3290,14 @@ _CERTIFIED_DIAGNOSTIC_TEXT: Final[Mapping[str, tuple[str, str]]] = {
     ),
 }
 
-#: ``h_cert`` on a run NOT reported at the certified tier (a point certified,
+#: ``h_cert`` on a run NOT reported at the ``enclosed_bound`` tier (a point certified,
 #: the tier withheld or the key length withheld by a gate): recorded, unused.
 _RECORDED_CERTIFIED_TEXT: Final[tuple[str, str]] = (
-    "Certified lower bound h_cert (recorded)",
+    "Certified bound h_cert (recorded)",
     "The first-order bound formed again at the solver's final points from the "
     "data of the declaration it is formed on, every arithmetic step exact or "
-    "rigorously enclosed. This run "
-    "is not reported at the certified tier, so it is recorded only and no key "
+    "rigorously enclosed. This run reports no "
+    f"{tier_label(Assurance.ENCLOSED_BOUND)}, so h_cert is recorded only and no key "
     "length is computed from it; the reasons of the run's certified evaluation, "
     "or its key-length reason where a gate withheld the length, say why "
     f"([[{CERTIFIED_CLAIM}]]).",
@@ -3277,14 +3315,15 @@ def diagnostic_rows(
     """Return every diagnostic with its readable name and its one-line reading.
 
     ``reported_tier`` chooses the readings of h_cert, h_lb and the clamp on a
-    run reported at the certified tier (:data:`_CERTIFIED_DIAGNOSTIC_TEXT`).
+    run reported at the ``enclosed_bound`` tier
+    (:data:`_ENCLOSED_BOUND_DIAGNOSTIC_TEXT`).
     """
-    certified = reported_tier == "certified"
+    enclosed_bound = reported_tier == Assurance.ENCLOSED_BOUND
     rows: list[DiagnosticRow] = []
     for name, value in diagnostics.items():
         label, text = (
-            _CERTIFIED_DIAGNOSTIC_TEXT[name]
-            if certified and name in _CERTIFIED_DIAGNOSTIC_TEXT
+            _ENCLOSED_BOUND_DIAGNOSTIC_TEXT[name]
+            if enclosed_bound and name in _ENCLOSED_BOUND_DIAGNOSTIC_TEXT
             else _RECORDED_CERTIFIED_TEXT
             if name == "h_cert"
             else _DIAGNOSTIC_TEXT.get(name, (name, ""))

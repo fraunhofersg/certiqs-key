@@ -31,6 +31,7 @@ from instances.common.honest.depolarized_bell_pair import (
     visibility,
 )
 from registry_instances_bb84 import BB84_CASES, BB84Case
+from tests.support.bell_states import PHI_PLUS
 
 from certiqs_key.foundations.errors import MalformedInputError
 from certiqs_key.foundations.exact import is_binary64
@@ -193,7 +194,7 @@ def test_the_honest_state_carries_the_declared_trusted_marginal() -> None:
     declaration = compiled(F(3, 4), F(1, 4), F(7, 8), F(1, 8))
     assert declaration.alice_marginal is not None
     for qber in (F(0), F(1, 50), F(2, 5)):
-        marginal = partial_trace_second(depolarized_state(qber), 2, 2)
+        marginal = partial_trace_second(depolarized_state(PHI_PLUS, qber), 2, 2)
         assert equal(marginal, declaration.alice_marginal)
 
 

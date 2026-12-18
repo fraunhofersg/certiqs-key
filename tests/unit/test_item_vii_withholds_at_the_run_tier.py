@@ -1,7 +1,7 @@
 """Item (vii) of the certified evaluation as the run tier decides it.
 
 ``frank-wolfe/req:certified-evaluation`` (vii): a run is not reported at the
-certified tier where (a) A-EIG is invoked (``receiver/req:eig-ledger-row``) or
+enclosed_bound tier where (a) A-EIG is invoked (``receiver/req:eig-ledger-row``) or
 (b) a floating-point receiver weight enters a routed weight
 (``receiver/req:evaluation-label``). The run tier decides both in
 ``runs/pipeline.py`` :func:`~certiqs_key.runs.pipeline.certification_withheld`.
@@ -10,7 +10,7 @@ These tests call ``certification_withheld`` directly, so deleting either
 reason fails the suite (a test that handed the string ``withheld`` to
 ``evaluate`` would not notice). The solver's half of (vii), the tier and the length on a
 withheld evaluation, is ``tests/integration/test_key_rate_pipeline.py::
-test_a_withheld_certification_keeps_the_first_order_number``.
+test_a_withheld_certification_keeps_the_float_bound_number``.
 """
 
 from __future__ import annotations

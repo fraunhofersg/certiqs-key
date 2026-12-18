@@ -253,7 +253,7 @@ def _one_alpha(
         rate = SimpleNamespace(
             key_length=key_length, h_lb=0.4, h_low=0.4, reference_bracket=None,
             rounds=point.rounds, alpha=point.alpha,
-            key_length_reason_code="first_order_reported",
+            key_length_reason_code="float_bound_reported",
         )
         child = StageChild(
             name="alpha", status="chosen",

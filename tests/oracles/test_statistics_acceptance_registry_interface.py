@@ -54,7 +54,7 @@ BOX_INTERFACE = MODULE / "binomial-box" / "interface.yaml"
 #: interface records (statistics/module.yaml's `version:` line), written by
 #: hand when it moves.
 FROZEN_CONTRACT_VERSION = "0.1.2"
-ACCEPTED_VERSION = "statistics@0.10.0"
+ACCEPTED_VERSION = "statistics@0.11.0"
 
 #: The oracle's nine section ids against this repository's claim labels,
 #: each relative to ``spec/modules/statistics/``, read from
@@ -136,7 +136,7 @@ def test_interface_yaml_exists_and_names_the_accepted_contract() -> None:
     assert box["parent_module"] == "statistics"
     assert core["artifact_bindings"]["mathematical_spec_version"] == ACCEPTED_VERSION
     assert box["artifact_bindings"]["mathematical_spec_version"] == ACCEPTED_VERSION
-    assert core["max_attainable_tier"] == "first-order"
+    assert core["max_attainable_tier"] == "float_bound"
     # THE FREEZE'S OWN VERSION IS NAMED, not silently dropped: the registry was
     # bound to it, and the interface records it as the version the registry's
     # cases were derived from.

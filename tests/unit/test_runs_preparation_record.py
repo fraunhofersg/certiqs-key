@@ -264,7 +264,7 @@ def test_the_shape_is_pinned_to_the_record_schema_version() -> None:
     # adds the verified feasible side per bracket to the RUN record's
     # key_rate and drops A-LMO's row and the oracle-return residuals; a
     # preparation carries none of them, so this record's key set did not move.
-    # 0.33.0 adds stages.key_rate.certified, the certified tier, the solver
+    # 0.33.0 adds stages.key_rate.certified, the enclosed_bound tier, the solver
     # option and the receiver's per-setting evaluation; a preparation carries
     # none of them, so this record's key set did not move.
     # 0.34.0 adds the alpha search's set-aside fields to a searched RUN
@@ -302,7 +302,9 @@ def test_the_shape_is_pinned_to_the_record_schema_version() -> None:
     # 0.45.0 adds the pass cap's exponent inside statistics_consistency,
     # which a preparation does not carry. 0.46.0 reshapes that block (the
     # refusal on the cap); a preparation carries none.
-    assert RECORD_SCHEMA_VERSION == "0.46.0"
+    # 0.47.0 renames the tier values and their reason codes; this record's
+    # top-level key set did not move.
+    assert RECORD_SCHEMA_VERSION == "0.47.0"
     assert set(preparation_record(direct_route())) == {
         "refused",
         "acceptance_alphabet",

@@ -46,12 +46,20 @@ def prepare_config_inputs(
     prepared = dict(inputs)
     records = list(prepared.get("input_preparation", ()))
 
-    def number(value: Any, site: str, *, binary64: bool = False) -> Any:
+    def number(
+        value: Any, site: str, *, binary64: bool = False, error: bool = False
+    ) -> Any:
         exact = exact_input(value)
         try:
             # float() of a Fraction beyond binary64 raises rather than
             # returning an infinity; both are the same refusal.
-            result = float(exact) if binary64 else exact
+            result = (
+                error_bound_binary64(exact, up=True)
+                if error
+                else float(exact)
+                if binary64
+                else exact
+            )
         except OverflowError:
             result = math.inf
         if binary64 and not math.isfinite(result):
@@ -115,8 +123,11 @@ def prepare_config_inputs(
         )
     if "eps_auth" in prepared:
         # A-AUTH's error bound is a binary64 datum of the engine, as eps_pa and
-        # eps_ev are; an exact or integer input is converted and recorded.
-        prepared["eps_auth"] = number(prepared["eps_auth"], "eps_auth", binary64=True)
+        # eps_ev are; an exact or integer input is converted, never below the
+        # bound declared, and recorded.
+        prepared["eps_auth"] = number(
+            prepared["eps_auth"], "eps_auth", binary64=True, error=True
+        )
     prepared["input_preparation"] = tuple(records)
     return prepared
 
@@ -205,6 +216,26 @@ def attach_protocol_document[T: Preparation | SliceResult | SliceRefusal](
     from dataclasses import replace
 
     return replace(outcome, protocol_document=dict(record))
+
+
+def error_bound_binary64(value: Fraction, *, up: bool = False) -> float:
+    """Return the binary64 number an exact error bound is run at, rounded safely.
+
+    An error BUDGET (``eps_PA``, ``eps_EV``) is a promise the key must keep, so
+    it is rounded DOWN: a run at the smaller budget keeps the budget written.
+    Rounded to nearest, ``2^-30 - 2^-100`` would become ``2^-30`` and the run
+    would deduct a 30-bit hash where the budget written needs 31 bits. An error
+    the user DECLARES of a device or scheme (``eps_auth``) is rounded ``up``,
+    so that the run never assumes less error than was declared. A value that
+    is a binary64 number is returned as it is.
+
+    Raises:
+        OverflowError: on a value beyond the binary64 range.
+    """
+    nearest = float(value)
+    if up:
+        return nearest if Fraction(nearest) >= value else math.nextafter(nearest, 1.0)
+    return nearest if Fraction(nearest) <= value else math.nextafter(nearest, 0.0)
 
 
 def exact_input(value: NumericInput) -> Fraction:

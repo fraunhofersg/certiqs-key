@@ -98,6 +98,13 @@ def test_a_route_taken_before_the_refusal_still_reads_passed() -> None:
 # --------------------------------------------------------------------------
 
 
+#: The error-correction step at ``lambda_EC = 0``: there is no transcript.
+NO_TRANSCRIPT = (
+    "The analysed protocol sends no error-correction message (λ_EC = 0): an "
+    "implementation that sends one must declare its length as λ_EC."
+)
+
+
 def test_a_step_the_refusal_preceded_says_it_was_not_reached() -> None:
     found = steps(built(compilation_refusal()))
     unreached = ("Not reached: the run was refused at its compilation stage, "
@@ -105,9 +112,13 @@ def test_a_step_the_refusal_preceded_says_it_was_not_reached() -> None:
     for title in ("Source", "Measurement", "Public choice", "Announcements",
                   "Sifting and key map", "Acceptance test"):
         assert found[title] == unreached, title
+    assert found["Error correction"] == NO_TRANSCRIPT
     # No key length deducts the leakage on a refused run.
-    assert found["Error correction"] == (
-        "One-way error correction; its transcript leaks λ_EC = 0 bits."
+    record = compilation_refusal()
+    record["payload"]["config"]["parameters"]["lambda_ec"] = 100
+    assert steps(built(record))["Error correction"] == (
+        "One-way error correction; its transcript leaks λ_EC = 100 bits. A "
+        "shorter transcript is padded to exactly that length."
     )
 
 
@@ -123,9 +134,13 @@ def test_a_compiled_run_without_a_choice_still_says_so() -> None:
         "The record holds no public choice (no test coin and no basis choice "
         "announced separately)."
     )
-    assert found["Error correction"] == (
-        "One-way error correction; its transcript leaks λ_EC = 0 bits, which "
-        "the key length deducts."
+    assert found["Error correction"] == NO_TRANSCRIPT
+    record = completed_record()
+    record["payload"]["config"]["parameters"]["lambda_ec"] = 100
+    assert steps(built(record))["Error correction"] == (
+        "One-way error correction; its transcript leaks λ_EC = 100 bits, which "
+        "the key length deducts. A shorter transcript is padded to exactly that "
+        "length."
     )
 
 

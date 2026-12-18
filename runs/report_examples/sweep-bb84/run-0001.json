@@ -335,7 +335,7 @@
           "status": "accepted",
           "summary": "The implementation applies the acceptance test and the verification abort, sends no message beyond the model's, outputs the model's key or nothing, uses no key before the execution ends and aborts on an authentication failure. It ties the analysed protocol to the one that runs.",
           "title": "The implementation runs the analysed post-processing",
-          "user_statement": "Your implementation runs exactly the analysed post-processing. It aborts unless the acceptance statistics lie in the declared acceptance set; after the rounds it sends no public message other than the error-correction transcript of at most \u03bb_EC bits and its seed, the verification seed, hash and result, the privacy-amplification hash choice and the closing accept or abort decisions; it aborts when verification fails or a message fails authentication (an auth-abort); it outputs the analysed \u2113-bit key, or nothing. No part of the key is used before the execution has ended: the key holder, having sent its final decision, waits until the partner has received it or an auth-abort in its place, and the partner until one of these has arrived. Interactive error correction, a resent syndrome or early key use violate this. Tightening 2\u03b5_auth to \u03b5_auth under this timing is an open question.",
+          "user_statement": "Your implementation runs exactly the analysed post-processing. It aborts unless the acceptance statistics lie in the declared acceptance set; after the rounds its only public messages are the error-correction transcript, padded to exactly \u03bb_EC bits in every run, its seed, the verification seed, hash and result, the privacy-amplification hash choice and the closing accept/abort decisions; it aborts when verification fails, and a party that receives an auth-abort aborts; it outputs the analysed \u2113-bit key, or nothing. No part of the key is used before the execution has ended: the key holder, having sent its final decision, waits until the partner has received it or an auth-abort in its place, and the partner until one of these has arrived. Interactive error correction, a resent syndrome or early key use violate this. Tightening 2\u03b5_auth to \u03b5_auth under this timing is open.",
           "verification": "never",
           "verification_sentence": "The engine does not verify this assumption; a run that rests on it records it as unverified."
         },
@@ -2173,7 +2173,7 @@
       "module_versions": {
         "meat-core": "meat-core@1.28.0",
         "protocol-compiler": "protocol-compiler@0.23.0",
-        "statistics": "statistics@0.10.0",
+        "statistics": "statistics@0.11.0",
         "transmitter": "transmitter@0.13.0"
       },
       "not_engaged": [
@@ -2199,7 +2199,7 @@
           "short_id": "A-LINK"
         }
       ],
-      "reported_tier": "certified",
+      "reported_tier": "enclosed_bound",
       "roots": {
         "meat-core": [
           "meat-core/frank-wolfe/thm:firstorder",
@@ -3325,7 +3325,7 @@
           "stage": "compilation",
           "station": null,
           "status": "executed",
-          "wall_time_s": 0.003979299915954471
+          "wall_time_s": 0.006393999996362254
         },
         {
           "children": [],
@@ -3358,7 +3358,7 @@
           "stage": "honest_model",
           "station": null,
           "status": "executed",
-          "wall_time_s": 0.004931699950248003
+          "wall_time_s": 0.006118800003605429
         },
         {
           "children": [],
@@ -3397,7 +3397,7 @@
           "stage": "acceptance_construction",
           "station": null,
           "status": "executed",
-          "wall_time_s": 1.2198868000414222
+          "wall_time_s": 1.5737140999990515
         },
         {
           "children": [],
@@ -3421,8 +3421,8 @@
           },
           "emits": [
             {
-              "digest": "1859039e9e2e12ec8adb1ad3a0f6849ad4f01dd84616dc61527d2a5805606805",
-              "id": "docked_declaration:1859039e9e2e",
+              "digest": "f4b814b490000b032e2c2d5d259a6216bbc8edb29057329c22ac3d9ae859587b",
+              "id": "docked_declaration:f4b814b49000",
               "kind": "docked_declaration",
               "record_key": null
             }
@@ -3433,7 +3433,7 @@
           "stage": "docking",
           "station": null,
           "status": "executed",
-          "wall_time_s": 0.0014084000140428543
+          "wall_time_s": 0.0031713999997009523
         },
         {
           "children": [],
@@ -3444,7 +3444,7 @@
             ],
             "artefacts": [
               "declaration:0bba6be1b6ce",
-              "docked_declaration:1859039e9e2e"
+              "docked_declaration:f4b814b49000"
             ],
             "config": []
           },
@@ -3454,8 +3454,8 @@
           },
           "emits": [
             {
-              "digest": "1859039e9e2e12ec8adb1ad3a0f6849ad4f01dd84616dc61527d2a5805606805",
-              "id": "bundle:1859039e9e2e",
+              "digest": "f4b814b490000b032e2c2d5d259a6216bbc8edb29057329c22ac3d9ae859587b",
+              "id": "bundle:f4b814b49000",
               "kind": "bundle",
               "record_key": "payload.stages.bundle"
             }
@@ -3466,7 +3466,7 @@
           "stage": "bundle_write",
           "station": null,
           "status": "executed",
-          "wall_time_s": 0.005121599999256432
+          "wall_time_s": 0.020333099993877113
         },
         {
           "children": [],
@@ -3475,7 +3475,7 @@
               "bundle"
             ],
             "artefacts": [
-              "bundle:1859039e9e2e"
+              "bundle:f4b814b49000"
             ],
             "config": []
           },
@@ -3485,8 +3485,8 @@
           },
           "emits": [
             {
-              "digest": "1859039e9e2e12ec8adb1ad3a0f6849ad4f01dd84616dc61527d2a5805606805",
-              "id": "bundle:1859039e9e2e",
+              "digest": "f4b814b490000b032e2c2d5d259a6216bbc8edb29057329c22ac3d9ae859587b",
+              "id": "bundle:f4b814b49000",
               "kind": "bundle",
               "record_key": "payload.stages.bundle"
             }
@@ -3497,7 +3497,7 @@
           "stage": "bundle_read",
           "station": null,
           "status": "executed",
-          "wall_time_s": 0.0003572999266907573
+          "wall_time_s": 0.0005880999960936606
         },
         {
           "children": [
@@ -3587,8 +3587,8 @@
                   "privacy_amplification": 90.0,
                   "two_universal_hash_penalty": 0.0
                 },
-                "reason": "certified_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; the first-order number and its key length are recorded beside it",
-                "reported_tier": "certified",
+                "reason": "enclosed_bound_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; h_lb and its key length are recorded beside it",
+                "reported_tier": "enclosed_bound",
                 "security_gates": {
                   "accumulation_branch": "thm:accumulated-entropy",
                   "attack_set_license": null,
@@ -3818,7 +3818,7 @@
               "bundle"
             ],
             "artefacts": [
-              "bundle:1859039e9e2e"
+              "bundle:f4b814b49000"
             ],
             "config": [
               "alpha",
@@ -3828,7 +3828,7 @@
           },
           "detail": {
             "key_length": 935,
-            "key_length_reason": "certified_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; the first-order number and its key length are recorded beside it",
+            "key_length_reason": "enclosed_bound_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; h_lb and its key length are recorded beside it",
             "plausibility": {
               "bound": 0.10547210529373943,
               "bound_name": "h_cert",
@@ -3854,16 +3854,16 @@
                 "rule": "O_alpha(q, w) = alpha/(alpha-1) D(q || Phi[w]) + sum_{c key-live} q(c) e_c(w), e_c = log2(P_c / K_c)/(alpha - 1) (meat-core/prop:value-range (i)); a diagnostic that decides nothing"
               },
               "relative_slack": 0.0,
-              "rule": "bound <= log2(key_value_count + 1) * max_{q in acceptance set} q(key-live values) (meat-core/prop:value-range (i)-(ii)); compared exactly where the key length is formed from the certified number (its lower end against the ceiling rounded up, no slack), otherwise the binary64 bound against the ceiling rounded up plus relative_slack times it",
+              "rule": "bound <= log2(key_value_count + 1) * max_{q in acceptance set} q(key-live values) (meat-core/prop:value-range (i)-(ii)); compared exactly where the key length is formed from h_cert (its lower end against the ceiling rounded up, no slack), otherwise the binary64 bound against the ceiling rounded up plus relative_slack times it",
               "slack": 0.0,
               "threshold": 0.4319022814465151
             },
-            "reported_tier": "certified"
+            "reported_tier": "enclosed_bound"
           },
           "emits": [
             {
-              "digest": "fd6c71b90f4ded7c4aba902083c71cf4bec9913548796c7be670813c3ad4466e",
-              "id": "key_rate_result:fd6c71b90f4d",
+              "digest": "32ad5a0ff0af2146cf07c1a37257a2483a9cea92e7c939e43286c30dd3d26c4a",
+              "id": "key_rate_result:32ad5a0ff0af",
               "kind": "key_rate_result",
               "record_key": "payload.stages.key_rate"
             }
@@ -3874,7 +3874,7 @@
           "stage": "solve",
           "station": null,
           "status": "executed",
-          "wall_time_s": 0.10925330000463873
+          "wall_time_s": 0.13588400000298861
         }
       ]
     },
@@ -3916,7 +3916,7 @@
     "contracts": {
       "meat-core": "meat-core@1.28.0",
       "protocol-compiler": "protocol-compiler@0.23.0",
-      "statistics": "statistics@0.10.0",
+      "statistics": "statistics@0.11.0",
       "transmitter": "transmitter@0.13.0"
     },
     "honest_model_note": {
@@ -5028,8 +5028,8 @@
     },
     "provenance": {
       "engine": {
-        "distribution_version": "0.1.0",
-        "git_commit": "da9eda22e78a438c7bc0dfa7fb8909b0065a132f",
+        "distribution_version": "0.0.1.dev0",
+        "git_commit": "2edfc77cd6d961126952313a1a10fed3970696e1",
         "git_dirty": false
       }
     },
@@ -5152,9 +5152,9 @@
           "round_homogeneity_declaration",
           "sequential_round_model"
         ],
-        "assurance_reason": "first_order_reported",
+        "assurance_reason": "float_bound_reported",
         "backend": {
-          "numpy": "2.5.4",
+          "numpy": "2.5.3",
           "oracle": {
             "capabilities": [
               "choi_form",
@@ -5244,7 +5244,7 @@
           "premises": [],
           "reasons": [],
           "resting_blocks": [],
-          "seconds": 0.009833000018261373,
+          "seconds": 0.021228800003882498,
           "status": "certified",
           "working_precision_bits": 128
         },
@@ -5400,8 +5400,8 @@
           "warm_start": null
         },
         "key_length": 935,
-        "key_length_reason": "certified_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; the first-order number and its key length are recorded beside it",
-        "key_length_reason_code": "certified_reported",
+        "key_length_reason": "enclosed_bound_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; h_lb and its key length are recorded beside it",
+        "key_length_reason_code": "enclosed_bound_reported",
         "map_validation_report": {
           "alice_sectors": [
             "t0"
@@ -5424,8 +5424,8 @@
         },
         "mathematical_spec_version": "meat-core@1.28.0",
         "module_versions": {
-          "meat-core": "1.32.0",
-          "meat-core/frank-wolfe": "0.19.0"
+          "meat-core": "1.33.0",
+          "meat-core/frank-wolfe": "0.20.0"
         },
         "net_key_length": 935,
         "optimized_q": {
@@ -5436,9 +5436,9 @@
         },
         "optimizer_certificate": {
           "accumulation_rule": "maximum over the CONTRIBUTING iterates of the first-order linearization O^J_alpha(x_t) + <g_t, v_t - q_t> + b^F_t - <G_t, J_t> of Eq. eq:hlb with the lower bounds of Theorem thm:firstorder (iv): v_t the exact acceptance-side minimiser and b^F_t the feasible-side bound of Lemma lem:feasible-side-dual, verified exactly from the oracle's dual (req:verified-feasible-side) and rounded toward -inf, over every iterate the loop formed at which (H-POS), (H-SUPP) and (H-NOPERT) held and the point was established to lie in AcceptSet x Feas^J(epsilon). Under those hypotheses each bracket is a lower bound on h_low IN EXACT REAL ARITHMETIC (Theorem thm:firstorder (iiib), (iv)), and the maximum of lower bounds is a lower bound. An iterate failing any of them CONTRIBUTES NO BRACKET; the oracle's return and status withdraw none",
-          "assurance_reason": "first_order_reported",
+          "assurance_reason": "float_bound_reported",
           "backend": {
-            "numpy": "2.5.4",
+            "numpy": "2.5.3",
             "oracle": {
               "capabilities": [
                 "choi_form",
@@ -5592,8 +5592,8 @@
             "warm_start": null
           },
           "module_versions": {
-            "meat-core": "1.32.0",
-            "meat-core/frank-wolfe": "0.19.0"
+            "meat-core": "1.33.0",
+            "meat-core/frank-wolfe": "0.20.0"
           },
           "oracle_diagnostics": [
             {
@@ -5793,7 +5793,7 @@
             "assessment_history": [
               {
                 "contributes": true,
-                "elapsed_seconds": 0.008700500009581447,
+                "elapsed_seconds": 0.006011500001477543,
                 "objective": 0.4573871520648,
                 "raw_bracket": -0.4199157022997793,
                 "raw_gap": 0.8773028543404577,
@@ -5801,7 +5801,7 @@
               },
               {
                 "contributes": true,
-                "elapsed_seconds": 0.025484399986453354,
+                "elapsed_seconds": 0.021525000003748573,
                 "objective": 0.1054721527864198,
                 "raw_bracket": 0.10547210529373802,
                 "raw_gap": 4.7465670949264904e-08,
@@ -5809,7 +5809,7 @@
               },
               {
                 "contributes": true,
-                "elapsed_seconds": 0.042311200057156384,
+                "elapsed_seconds": 0.037624000004143454,
                 "objective": 0.1054721527864198,
                 "raw_bracket": 0.10547210529373802,
                 "raw_gap": 4.7465670949264904e-08,
@@ -5817,7 +5817,7 @@
               },
               {
                 "contributes": true,
-                "elapsed_seconds": 0.05870549997780472,
+                "elapsed_seconds": 0.06630910000239965,
                 "objective": 0.1054721527864198,
                 "raw_bracket": 0.10547210529373802,
                 "raw_gap": 4.7465670949264904e-08,
@@ -5825,7 +5825,7 @@
               },
               {
                 "contributes": true,
-                "elapsed_seconds": 0.07475500006694347,
+                "elapsed_seconds": 0.0813384000066435,
                 "objective": 0.1054721527864198,
                 "raw_bracket": 0.10547210529373802,
                 "raw_gap": 4.7465670949264904e-08,
@@ -5942,8 +5942,8 @@
             "max_iterations": 5,
             "method": "fw",
             "policy": "explicit-v1",
-            "preparation_seconds": 0.004717999836429954,
-            "solver_seconds": 0.08656740002334118,
+            "preparation_seconds": 0.005787699999928009,
+            "solver_seconds": 0.0924594000025536,
             "termination": "budget_exhausted"
           },
           "security_gates": {
@@ -6176,13 +6176,13 @@
               "oracle": 5
             },
             "seconds": {
-              "accepted_point_objective": 0.0012337998487055302,
+              "accepted_point_objective": 0.0017650000008870848,
               "accepted_point_rejected": 0.0,
-              "feasible_side": 0.002304899739101529,
-              "gradient": 0.0019039999460801482,
-              "line_search": 0.05463840009178966,
+              "feasible_side": 0.002744200006418396,
+              "gradient": 0.0018363999988650903,
+              "line_search": 0.06113540000660578,
               "objective_evaluations": 0.0,
-              "oracle": 0.024330199928954244
+              "oracle": 0.02241159999539377
             }
           },
           "tolerances": {
@@ -6393,15 +6393,15 @@
           "ok": 0.21933273104238948
         },
         "rate_per_round": 0.0935,
-        "reason_text": "the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; the first-order number and its key length are recorded beside it",
+        "reason_text": "the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; h_lb and its key length are recorded beside it",
         "reference_bracket": null,
-        "reported_tier": "certified",
+        "reported_tier": "enclosed_bound",
         "rounds": 10000,
         "search": {
           "assessment_history": [
             {
               "contributes": true,
-              "elapsed_seconds": 0.008700500009581447,
+              "elapsed_seconds": 0.006011500001477543,
               "objective": 0.4573871520648,
               "raw_bracket": -0.4199157022997793,
               "raw_gap": 0.8773028543404577,
@@ -6409,7 +6409,7 @@
             },
             {
               "contributes": true,
-              "elapsed_seconds": 0.025484399986453354,
+              "elapsed_seconds": 0.021525000003748573,
               "objective": 0.1054721527864198,
               "raw_bracket": 0.10547210529373802,
               "raw_gap": 4.7465670949264904e-08,
@@ -6417,7 +6417,7 @@
             },
             {
               "contributes": true,
-              "elapsed_seconds": 0.042311200057156384,
+              "elapsed_seconds": 0.037624000004143454,
               "objective": 0.1054721527864198,
               "raw_bracket": 0.10547210529373802,
               "raw_gap": 4.7465670949264904e-08,
@@ -6425,7 +6425,7 @@
             },
             {
               "contributes": true,
-              "elapsed_seconds": 0.05870549997780472,
+              "elapsed_seconds": 0.06630910000239965,
               "objective": 0.1054721527864198,
               "raw_bracket": 0.10547210529373802,
               "raw_gap": 4.7465670949264904e-08,
@@ -6433,7 +6433,7 @@
             },
             {
               "contributes": true,
-              "elapsed_seconds": 0.07475500006694347,
+              "elapsed_seconds": 0.0813384000066435,
               "objective": 0.1054721527864198,
               "raw_bracket": 0.10547210529373802,
               "raw_gap": 4.7465670949264904e-08,
@@ -6550,15 +6550,15 @@
           "max_iterations": 5,
           "method": "fw",
           "policy": "explicit-v1",
-          "preparation_seconds": 0.004717999836429954,
-          "solver_seconds": 0.08656740002334118,
+          "preparation_seconds": 0.005787699999928009,
+          "solver_seconds": 0.0924594000025536,
           "termination": "budget_exhausted"
         },
         "search_report": {
           "assessment_history": [
             {
               "contributes": true,
-              "elapsed_seconds": 0.008700500009581447,
+              "elapsed_seconds": 0.006011500001477543,
               "objective": 0.4573871520648,
               "raw_bracket": -0.4199157022997793,
               "raw_gap": 0.8773028543404577,
@@ -6566,7 +6566,7 @@
             },
             {
               "contributes": true,
-              "elapsed_seconds": 0.025484399986453354,
+              "elapsed_seconds": 0.021525000003748573,
               "objective": 0.1054721527864198,
               "raw_bracket": 0.10547210529373802,
               "raw_gap": 4.7465670949264904e-08,
@@ -6574,7 +6574,7 @@
             },
             {
               "contributes": true,
-              "elapsed_seconds": 0.042311200057156384,
+              "elapsed_seconds": 0.037624000004143454,
               "objective": 0.1054721527864198,
               "raw_bracket": 0.10547210529373802,
               "raw_gap": 4.7465670949264904e-08,
@@ -6582,7 +6582,7 @@
             },
             {
               "contributes": true,
-              "elapsed_seconds": 0.05870549997780472,
+              "elapsed_seconds": 0.06630910000239965,
               "objective": 0.1054721527864198,
               "raw_bracket": 0.10547210529373802,
               "raw_gap": 4.7465670949264904e-08,
@@ -6590,7 +6590,7 @@
             },
             {
               "contributes": true,
-              "elapsed_seconds": 0.07475500006694347,
+              "elapsed_seconds": 0.0813384000066435,
               "objective": 0.1054721527864198,
               "raw_bracket": 0.10547210529373802,
               "raw_gap": 4.7465670949264904e-08,
@@ -6707,8 +6707,8 @@
           "max_iterations": 5,
           "method": "fw",
           "policy": "explicit-v1",
-          "preparation_seconds": 0.004717999836429954,
-          "solver_seconds": 0.08656740002334118,
+          "preparation_seconds": 0.005787699999928009,
+          "solver_seconds": 0.0924594000025536,
           "termination": "budget_exhausted"
         },
         "sector_report": {
@@ -6983,13 +6983,13 @@
             "oracle": 5
           },
           "seconds": {
-            "accepted_point_objective": 0.0012337998487055302,
+            "accepted_point_objective": 0.0017650000008870848,
             "accepted_point_rejected": 0.0,
-            "feasible_side": 0.002304899739101529,
-            "gradient": 0.0019039999460801482,
-            "line_search": 0.05463840009178966,
+            "feasible_side": 0.002744200006418396,
+            "gradient": 0.0018363999988650903,
+            "line_search": 0.06113540000660578,
             "objective_evaluations": 0.0,
-            "oracle": 0.024330199928954244
+            "oracle": 0.02241159999539377
           }
         },
         "tolerances": {
@@ -7138,5 +7138,5 @@
       "unchecked_reason": "out_of_scope"
     }
   },
-  "schema_version": "0.46.0"
+  "schema_version": "0.47.0"
 }

@@ -833,10 +833,10 @@ def test_the_preserved_blocks_of_the_emitted_target_are_the_post_processed_ones(
 @pytest.mark.contract
 def test_requested_assurance_is_read_never_defaulted_and_never_upgraded() -> None:
     """Section 2.1 `requested_assurance`; Section 1.4; Section 2.5 fail_closed."""
-    # foundations/def:tiers lists `certified` and the reductions interface's
+    # foundations/def:tiers lists `enclosed_bound` and the reductions interface's
     # `requested_assurance` row admits the three tiers and refuses only an
     # unknown value, which receives the machine-readable reason
-    # ``requested_assurance_unknown``; `certified` is not a refused request.
+    # ``requested_assurance_unknown``; `enclosed_bound` is not a refused request.
     for asked in ("garbage",):
         outcome = reduce(
             rc2_artifact(),
@@ -982,14 +982,14 @@ def test_a_declaration_reaching_total_weight_one_is_refused_end_to_end() -> None
 def test_both_live_rungs_reach_the_verification_report() -> None:
     """The ladder has TWO live rungs and the record carries whichever was asked.
 
-    ``estimate`` is not the only value: ``first-order`` is the headline rung
+    ``estimate`` is not the only value: ``float_bound`` is the headline rung
     (PRINCIPLES.md section 2.1) and the requested-assurance row admits it, so a
     record that could only be ``estimate`` would have decided a tier the
     request declares. NEITHER CHANGES ANYTHING EMITTED: the artifact is the
     same object at both and the emitted ``status`` is ``exact``, which is what
     makes the record a record of the REQUEST and not of a result tier.
     """
-    for rung in ("estimate", "first-order", "certified"):
+    for rung in ("estimate", "float_bound", "enclosed_bound"):
         outcome = reduce(
             rc2_artifact(), rc2_declaration(), rc2_request(requested_assurance=rung)
         )
@@ -997,7 +997,7 @@ def test_both_live_rungs_reach_the_verification_report() -> None:
         assert outcome.artifact.verification_report.requested_assurance == rung
         assert str(outcome.artifact.status) == "exact"
     # And a rung the ladder does not have is REFUSED rather than demoted
-    # (`certified` is a rung; def:tiers).
+    # (`enclosed_bound` is a rung; def:tiers).
     refused = reduce(
         rc2_artifact(), rc2_declaration(), rc2_request(requested_assurance="garbage")
     )
@@ -1018,11 +1018,11 @@ def test_both_live_rungs_reach_the_verification_report() -> None:
     assert str(off_ladder.refusal.reason) == "requested_assurance_unknown"
     detail = off_ladder.refusal.detail.lower()
     assert "shelv" not in detail
-    # `certified` is a live rung (def:tiers), so the detail,
+    # `enclosed_bound` is a live rung (def:tiers), so the detail,
     # which lists the live rungs, names it.
     assert "spec/architecture.md 2.8" in off_ladder.refusal.detail
-    assert "'estimate'" in detail and "'first-order'" in detail
-    assert "'certified'" in detail
+    assert "'estimate'" in detail and "'float_bound'" in detail
+    assert "'enclosed_bound'" in detail
 
 
 @pytest.mark.contract

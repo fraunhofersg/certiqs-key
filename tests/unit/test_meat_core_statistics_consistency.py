@@ -65,11 +65,11 @@ def _bound(b: F | None, *, estimate: float | None = 0.25) -> DivergenceBound:
             estimate=estimate,
         )
     return DivergenceBound(
-        alpha_0=ALPHA_0, bound=b, tier="certified", estimate=estimate
+        alpha_0=ALPHA_0, bound=b, tier="enclosed_bound", estimate=estimate
     )
 
 
-def _decide(x: F, tau: F, tier: str = "certified"):  # noqa: ANN202
+def _decide(x: F, tau: F, tier: str = "enclosed_bound"):  # noqa: ANN202
     """Decide item (iv) at the exponent ``x``: n = 3 and alpha_0 = 3/2, so b = x.
 
     (alpha_0-1)/alpha_0 = 1/3, so x = 3 * (1/3) * b = b.
@@ -167,7 +167,7 @@ def test_tau_one_half_refuses_from_x_equal_to_one_exactly() -> None:
     assert at is not None and at.refused is True and at.decision is CapDecision.EXACT
     above = _decide(1 + TINY, F(1, 2))
     assert above is not None and above.refused is True
-    assert at.exponent == 1 and at.tau == F(1, 2) and at.tier == "certified"
+    assert at.exponent == 1 and at.tau == F(1, 2) and at.tier == "enclosed_bound"
 
 
 def test_tau_one_third_is_decided_against_an_enclosure_of_log2_3() -> None:
@@ -229,8 +229,8 @@ def test_a_threshold_outside_the_half_open_unit_interval_is_refused() -> None:
 
 
 def test_the_decision_carries_the_tier_of_the_bound() -> None:
-    cap = _decide(F(2), F(1, 2), tier="first-order")
-    assert cap is not None and cap.tier == "first-order" and cap.refused
+    cap = _decide(F(2), F(1, 2), tier="float_bound")
+    assert cap is not None and cap.tier == "float_bound" and cap.refused
 
 
 # ===========================================================================
@@ -282,7 +282,7 @@ def test_the_record_carries_the_cap_its_decision_and_the_refusal() -> None:
     assert record["min_model_pass_probability"] == "1/2"
     assert "contradiction_share" not in record and "refused_as_whole" not in record
     assert record["model_pass_exponent_bits"] == 100.0
-    assert record["model_pass_exponent_tier"] == "certified"
+    assert record["model_pass_exponent_tier"] == "enclosed_bound"
     assert record["model_pass_decision"] == "exact"
     assert record["refused"] is True and record["no_cap_reason"] is None
     solve = record["solve"]
@@ -343,7 +343,7 @@ def test_the_record_carries_the_budget_share_the_sign_and_the_alpha_0_rule() -> 
     bound = DivergenceBound(
         alpha_0=ALPHA_0,
         bound=F(1, 10),
-        tier="first-order",
+        tier="float_bound",
         estimate=-1e-9,
         budget_share=STATISTICS_CHECK_BUDGET_SHARE,
         budget_seconds=30.0,
@@ -354,7 +354,7 @@ def test_the_record_carries_the_budget_share_the_sign_and_the_alpha_0_rule() -> 
     assert solve["budget_share"] == "1/4" and solve["budget_seconds"] == 30.0
     assert solve["estimate_negative"] is True and solve["bound"] is not None
     assert record["alpha_0_rule"] == "fixed_order"
-    assert record["model_pass_exponent_tier"] == "first-order"
+    assert record["model_pass_exponent_tier"] == "float_bound"
     positive = _bound(F(1, 10), estimate=0.2)
     assert positive.estimate_negative is False
     assert _bound(F(1, 10), estimate=None).estimate_negative is None

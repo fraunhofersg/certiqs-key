@@ -96,7 +96,8 @@ Inputs, outputs, parameters, tolerance conventions and refusal reasons are in
    The consequence is stated plainly rather than hidden: an artifact carries
    `bound_evaluation: rigorous` only where every weight was so evaluated and
    `floating_point` otherwise, and a run whose declaration carries a
-   floating-point weight reports at most `first-order`. What this evaluation
+   floating-point weight reports at most the floating-point bound
+   (`float_bound`). What this evaluation
    model (`def:evaluation-model`) costs where the Grams are not enclosed is
    any label stronger than floating-point evaluation, and that cost is paid
    by withholding the label, never assumed away. The model is a definition

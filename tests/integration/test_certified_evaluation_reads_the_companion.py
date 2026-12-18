@@ -2,7 +2,7 @@
 
 ``meat-core/frank-wolfe/req:certified-evaluation`` (i), (ii) and
 ``cor:certified-keylength-reference``: where the reference companion's bracket
-counts, the certified number is formed on the companion's declaration with the
+counts, h_cert is formed on the companion's declaration with the
 companion's enclosures, never on the searched (snapped) declaration.
 
 The first test fails on two mutants: one that evaluates on the searched maps
@@ -76,7 +76,7 @@ def test_on_the_reference_route_the_certified_evaluation_reads_the_companion(
     record = _example_record("optical_bb84", monkeypatch, seen)
     key_rate = record["payload"]["stages"]["key_rate"]
     assert key_rate["reference_bracket"]["status"] == "counted"
-    assert key_rate["reported_tier"] == "certified"
+    assert key_rate["reported_tier"] == "enclosed_bound"
     assert seen["evaluated"] is not seen["searched"], (
         "evaluated on the searched declaration"
     )
@@ -211,7 +211,7 @@ def test_a_companion_that_certifies_no_point_falls_back_to_the_searched(
     assert on_companion is not None and on_searched is None
     assert companion is not seen["searched"] and searched is seen["searched"]
     assert key_rate["reference_bracket"]["status"] == "counted"
-    assert key_rate["reported_tier"] == "certified"
+    assert key_rate["reported_tier"] == "enclosed_bound"
     certified = key_rate["certified"]
     assert certified["declaration"] == "searched"
     assert certified["premises"] == ["A-SNAP"]
@@ -245,7 +245,7 @@ def test_a_companion_that_certifies_no_point_falls_back_to_the_searched(
     assert certified["certified_minus_first_order"] == pytest.approx(
         float(result.certified_bound) - snapped, abs=1e-15
     )
-    # The companion's first-order number stays the run's, with its key length.
+    # The companion's first-order bound stays the run's, with its key length.
     assert key_rate["h_lb"] == key_rate["reference_bracket"]["h_lb_reference"]
 
 
@@ -258,7 +258,7 @@ def test_strict_accepts_a_run_certified_through_the_fallback(
     payload = record["payload"]
     assert payload["refused"] is False
     key_rate = payload["stages"]["key_rate"]
-    assert key_rate["reported_tier"] == "certified"
+    assert key_rate["reported_tier"] == "enclosed_bound"
     assert key_rate["certified"]["premises"] == ["A-SNAP"]
 
 
@@ -267,7 +267,7 @@ def test_under_strict_snaps_the_fallback_does_not_run(
 ) -> None:
     """Item (i) and ``foundations/req:snap-reference`` (iv).
 
-    The run keeps the companion's first-order number on the device model, its
+    The run keeps the companion's first-order bound on the device model, its
     blocks evaluated off their snap, with no A-SNAP; it does not refuse.
     """
     pytest.importorskip("qics")
@@ -277,7 +277,7 @@ def test_under_strict_snaps_the_fallback_does_not_run(
     assert payload["refused"] is False, payload.get("reason")
     assert len(seen["evaluated"]) == 1
     key_rate = payload["stages"]["key_rate"]
-    assert key_rate["reported_tier"] == "first-order"
+    assert key_rate["reported_tier"] == "float_bound"
     certified = key_rate["certified"]
     assert certified["status"] == "not_certified"
     assert certified["declaration"] == "reference_companion"
@@ -313,7 +313,7 @@ def test_an_inconsistent_carrier_withdraws_the_bracket(
 ) -> None:
     """The bracket is withdrawn after it counted, and every number moves to ``D``.
 
-    The run's first-order number is formed again on the searched declaration,
+    The run's first-order bound is formed again on the searched declaration,
     the evaluation runs there as on any run without a companion, the moved
     blocks rest on A-SNAP with the cause ``factor_enclosure_inconsistent``, and
     the roots name ``thm:firstorder``, not ``cor:fo-reference``.
@@ -330,8 +330,8 @@ def test_an_inconsistent_carrier_withdraws_the_bracket(
     assert bracket["cause"] == "factor_enclosure_inconsistent"
     assert key_rate["h_lb"] == bracket["snapped"]["h_lb"]
     certified = key_rate["certified"]
-    # The first-order number formed again on D carries the first-order key
-    # length recorded beside the certified one, and the diagnostic.
+    # The first-order bound formed again on D carries the key length from
+    # h_lb recorded beside the certified one, and the diagnostic.
     assert certified["first_order_key_length"] == bracket["snapped"]["key_length"]
     result = seen["result"]
     assert result.certified_bound is not None
@@ -398,7 +398,7 @@ def test_the_lossy_two_photon_device_certifies_through_the_fallback(
     payload = record["payload"]
     assert payload["refused"] is False
     certified = payload["stages"]["key_rate"]["certified"]
-    assert payload["stages"]["key_rate"]["reported_tier"] == "certified"
+    assert payload["stages"]["key_rate"]["reported_tier"] == "enclosed_bound"
     assert certified["declaration"] == "searched"
     assert certified["premises"] == ["A-SNAP"]
     assert {tuple(p["reasons"]) for p in certified["companion_points"]} == {

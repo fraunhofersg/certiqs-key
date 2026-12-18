@@ -80,10 +80,10 @@ they open the committed PDFs from a checkout.
 
 Each record names its engine in `payload.provenance.engine`
 (`git_commit`, `git_dirty`). The records are one full generation at record
-schema 0.46.0, run on a clean checkout of
-`da9eda22e78a438c7bc0dfa7fb8909b0065a132f` on Windows (Python 3.14), so they
+schema 0.47.0, run on a clean checkout of
+`2edfc77cd6d961126952313a1a10fed3970696e1` on Windows (Python 3.14), so they
 carry `git_dirty: false`; the reports and excerpts are rendered from them at
-report schema 0.36.0.
+report schema 0.37.0.
 
 The platform matters for the trailing digits. At these few Frank-Wolfe
 iterations the brackets carry last-bit differences of the BLAS, so a

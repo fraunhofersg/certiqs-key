@@ -32,12 +32,13 @@ from certiqs_key.runs.report import (
     render_markdown,
 )
 from certiqs_key.runs.report.explain import cap_probability_text, pass_exponent_text
+from certiqs_key.runs.report.glossary import tier_label
 
 
 def _block(
     exponent: float | None, *, tau: str = "1/2", refused: bool = False,
     decision: str | None = "exact", bound: float | None = 3e-8,
-    tier: str = "certified", no_bound_reason: str | None = None,
+    tier: str = "enclosed_bound", no_bound_reason: str | None = None,
 ) -> dict[str, Any]:
     cap = exponent is not None
     return {
@@ -140,9 +141,17 @@ def test_an_unrefused_run_shows_the_cap_as_a_probability_beside_its_key() -> Non
     assert (
         "Devices that behave as your declared model says pass this acceptance "
         "test with probability at most "
-        "2^-0.5 \u2248 0.708 (both rounded upward; certified bound; "
+        "2^-0.5 \u2248 0.708 (both rounded upward, from the certified bound; "
         "[[meat-core/prop:model-pass-bound]]), " + EVIDENCE
     ) in result
+    # b is named by its method where certified, never by the top tier's label
+    # (meat-core/req:unreachable-acceptance-set (ii)); otherwise by its tier.
+    assert tier_label("enclosed_bound") not in result
+    floating = str(_completed(_block(0.5, tau="1/3", decision="enclosure",
+                                     tier="float_bound"))
+                   ["sections"]["summary"]["result"])
+    assert ("(both rounded upward, from "
+            f"{tier_label('float_bound', article=True)}; ") in floating
     assert ("This is above your threshold min_model_pass_probability = 1/3, so "
             "the check does not refuse the run.") in result
     assert NOT_A_PROOF in result and SAME_RUN in result
@@ -173,7 +182,7 @@ def test_a_refused_run_shows_the_cap_in_place_of_a_key_length() -> None:
         "[[meat-core/prop:minimal-divergence]]). Devices that behave as your "
         "declared model says pass this "
         "acceptance test with probability at most 2^-9.99999 \u2248 9.77 \u00d7 "
-        "10^-4 (both rounded upward; certified bound; "
+        "10^-4 (both rounded upward, from the certified bound; "
         "[[meat-core/prop:model-pass-bound]]), " + EVIDENCE + " This is at most "
         "your threshold min_model_pass_probability = 1/2 (decided on the exact "
         "value, so a displayed value a little above the threshold is the upward "
@@ -197,9 +206,9 @@ def test_an_undecided_refusal_says_so() -> None:
 def test_where_there_is_no_cap_the_report_says_so_and_why() -> None:
     nonpositive = str(_completed(_block(None, bound=-1e-12))
                       ["sections"]["summary"]["result"])
-    assert ("no mismatch is proven (the certified lower bound on it is not "
-            "positive), so there is no cap on how often devices as declared pass "
-            "the test, and the check refuses nothing.") in nonpositive
+    assert ("no mismatch is proven (the lower bound on it, the certified "
+            "bound, is not positive), so there is no cap on how often devices "
+            "as declared pass the test, and the check refuses nothing.") in nonpositive
     assert "pass this acceptance test" not in nonpositive
     unformed = str(_completed(_block(None, bound=None,
                                      no_bound_reason="first_order_withdrawn"))
@@ -208,14 +217,6 @@ def test_where_there_is_no_cap_the_report_says_so_and_why() -> None:
             "[[meat-core/req:unreachable-acceptance-set]]), so a mismatch is "
             "neither proven nor ruled out, there is no cap on how often devices "
             "as declared pass the test, and the check refuses nothing.") in unformed
-
-
-def test_a_record_before_the_cap_rule_has_no_check_in_its_report() -> None:
-    """A 0.45.0 statistics_consistency (contradiction_share, no tau) is not read."""
-    old = {"checked": True, "unchecked_reason": None, "contradiction_share": "1/100",
-           "orders": [], "solve": None, "refused_as_whole": False}
-    report = _completed(old)
-    assert report["sections"]["result"]["statistics_check"] is None
 
 
 def test_a_run_with_a_reference_companion_says_which_model_the_cap_is_of() -> None:

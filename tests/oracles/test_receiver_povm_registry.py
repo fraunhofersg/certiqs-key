@@ -564,8 +564,8 @@ def test_the_interface_key_vocabulary_is_the_frozen_one() -> None:
     document = _interface()
     inputs = tuple(row["name"] for row in document["inputs"])
     outputs = tuple(row["name"] for row in document["outputs"])
-    # `requested_assurance` stays a frozen input key: the certified tier is
-    # dropped but the field still carries `estimate` and `first-order`. The
+    # `requested_assurance` stays a frozen input key: the enclosed_bound tier is
+    # dropped but the field still carries `estimate` and `float_bound`. The
     # 0.7.0 key follows the frozen fifteen (INPUT_KEYS_ADDED_AT_0_7_0).
     assert inputs == INPUT_KEYS_0_3_0 + INPUT_KEYS_ADDED_AT_0_7_0
     assert outputs == OUTPUT_KEYS_0_3_0 == OUTPUT_KEYS
@@ -1366,13 +1366,13 @@ def test_the_0_1_3_residual_verdicts_hold_under_the_now_named_norm() -> None:
 def test_the_tier_rule_is_fail_closed_on_every_route() -> None:
     """Theorem thm:exact-and-evaluated (iii)-(iv): NO path produces a `certified` label."""  # noqa: E501
     assert BOUND_EVALUATION_V1 == "floating_point"
-    certified_requests = [row for row in TIER_CASES if row[2] == "certified"]
-    assert len(certified_requests) == 3
-    routes = {row[1] for row in certified_requests}
+    enclosed_bound_requests = [row for row in TIER_CASES if row[2] == "certified"]
+    assert len(enclosed_bound_requests) == 3
+    routes = {row[1] for row in enclosed_bound_requests}
     assert routes == {
         f"({r}) {k}" for r, k in zip(("i", "ii", "iii"), INPUT_ROUTES, strict=True)
     }
-    for _, _, _, answered, reason in certified_requests:
+    for _, _, _, answered, reason in enclosed_bound_requests:
         assert answered == "estimate"
         assert reason == REFUSAL_REASONS_VERBATIM[0]
     estimate_request = next(row for row in TIER_CASES if row[2] == "estimate")

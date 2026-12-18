@@ -35,10 +35,10 @@ not worked around here. The ``Q = 0`` target is discharged where it can be:
 EXACTLY, as a rational objective value and an integer key length, in
 ``tests/unit/test_bb84_closed_forms.py``.
 
-NO CERTIFIED RUN APPEARS HERE EITHER, and the reason is measured rather than
+NO ENCLOSED_BOUND RUN APPEARS HERE EITHER, and the reason is measured rather than
 assumed: the ambient branch dimension of Eq. ``eq:Wcs`` on this declaration is
 ``1728``, so one term of the enclosure series of Proposition ``prop:budget`` is
-a ``1728 x 1728`` ball-matrix product at 192-bit precision. A certified request
+a ``1728 x 1728`` ball-matrix product at 192-bit precision. An enclosed_bound request
 did not complete in seven minutes. The dimension is pinned in
 ``test_the_certificate_ambient_dimension_on_this_declaration``, the estimate
 path is what runs, and its tier and reason are asserted legible below.
@@ -85,6 +85,7 @@ from instances.common.honest.depolarized_bell_pair import (
     depolarized_state,
     honest_distribution,
 )
+from tests.support.bell_states import PHI_PLUS
 from tests.support.lowered_templates import qubit_run_slice as run_slice
 from tests.support.manifest_spelling import assert_bindings_in_declared_spelling
 from tests.support.tiers import BRACKET_TIER
@@ -311,7 +312,7 @@ def honest_blocks(qber: F) -> dict[str, np.ndarray]:
         "s0": np.array(
             [
                 [complex(float(entry.re), float(entry.im)) for entry in row]
-                for row in depolarized_state(qber)
+                for row in depolarized_state(PHI_PLUS, qber)
             ],
             dtype=np.complex128,
         )
@@ -406,7 +407,7 @@ def test_a_completed_run_records_every_module_boundary_it_crossed() -> None:
     assert stages["bundle"]["schema_version"] == "0.3.0"
     assert stages["key_rate"]["h_low"] == result.key_rate.h_low
     assert stages["key_rate"]["key_length"] == result.key_rate.key_length
-    # The first-order number Frank-Wolfe already computes, and the rule that
+    # The first-order bound Frank-Wolfe already computes, and the rule that
     # accumulated it. The solver returns it and the record carries it, so a run
     # that has paid for the number can be asked what it was. Transcribed, not
     # interpreted -- it is a diagnostic here exactly as it is on the certificate, and
@@ -416,7 +417,7 @@ def test_a_completed_run_records_every_module_boundary_it_crossed() -> None:
     # constant: a version this test merely followed would assert nothing. It is
     # distinct from the BUNDLE schema 0.3.0 above; `runs/general-records.md`
     # describes the record's fields.
-    assert record.schema_version == "0.46.0"
+    assert record.schema_version == "0.47.0"
     # 0.37.0: every run records whether the statistics were checked; this one's
     # are the engine's own model, so it is not (out of scope) and names A-REACH.
     check = record.payload["statistics_consistency"]
@@ -623,9 +624,11 @@ def test_the_achieved_tier_is_reported_with_a_legible_reason() -> None:
     assert result.key_rate.reported_tier is result.key_rate.assurance
     # BOTH NUMBERS ARE ON THE RESULT, WHICHEVER TIER IT REPORTS.
     assert math.isfinite(result.key_rate.h_low)
-    # The certified tier sits above the rung and keeps its reason
+    # The enclosed_bound tier sits above the rung and keeps its reason
     # (frank-wolfe/req:certified-evaluation).
-    if result.key_rate.reported_tier in (Assurance.FIRST_ORDER, Assurance.CERTIFIED):
+    if result.key_rate.reported_tier in (
+        Assurance.FLOAT_BOUND, Assurance.ENCLOSED_BOUND
+    ):
         assert result.key_rate.h_lb is not None
         # THE REASON ON THE RUNG IS NOT A WITHDRAWAL REASON, and
         # `AssuranceReason` is the withdrawal vocabulary alone: a run that
@@ -658,7 +661,7 @@ def test_at_zero_error_the_run_reaches_the_rung_on_a_pinned_coordinate() -> None
     ``q(err) = 0``. So ``Chat_acc = {gen, ok, disc}`` is a PROPER SUBSET of the
     declared ``Chat``, which is the case Assumption A-ACC admits and Theorem
     ``thm:firstorder`` states (H-POS) on ``Chat_acc`` for -- on ``Chat`` the
-    hypothesis "would be UNSATISFIABLE ... so that the `first-order` rung would
+    hypothesis "would be UNSATISFIABLE ... so that the `float_bound` rung would
     be unreachable for a whole class of declarations FOR NO MATHEMATICAL
     REASON". Lemma ``lem:fo-khyp`` (iii), claim C22b, is the weakening, and the
     two gradient sums are restricted to the same set.

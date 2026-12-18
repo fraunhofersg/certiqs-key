@@ -617,15 +617,15 @@ inputs:
     type: enum
     route: null
     domain: >-
-      `estimate`, `first-order` or `certified`, the three tiers of
-      foundations/def:tiers; a request naming any other value is refused as
+      `estimate`, `float_bound` or `enclosed_bound`, the identifiers of
+      the three tiers of foundations/def:tiers; a request naming any other value is refused as
       an unknown tier (foundations/req:tiers). No value changes the artifact:
       a tier is reached where the number is computed and is never decided by
-      a request, the certified tier by a run's certified evaluation
-      (meat-core/frank-wolfe/req:certified-evaluation). A request naming `certified` neither guarantees nor refuses that tier:
+      a request, the reliable bound by a run's certified evaluation
+      (meat-core/frank-wolfe/req:certified-evaluation). A request naming `enclosed_bound` neither guarantees nor refuses that tier:
       the run's `reported_tier` and its reasons say which tier it reached, and
       a run that sets `certified_evaluation: strict` refuses where it is not
-      reported certified.
+      reported at the reliable bound.
     domain_detail: >-
       Thm. thm:exact-and-evaluated (iii) and Req. req:evaluation-label: an
       artifact carries `bound_evaluation: rigorous` exactly where every
@@ -1295,7 +1295,7 @@ outputs:
       A run whose declaration carries a routed weight into which a
       per-setting weight evaluated in floating point enters, the uniform
       weight of a slot entry counting the weight of every setting as entering
-      it, is not reported at the certified tier
+      it, is not reported at the reliable bound
       (meat-core/frank-wolfe/req:certified-evaluation (vii) (b)); the
       reductions pass the label on unchanged (reductions/wpfss, its
       `bound_evaluation`).
@@ -1879,12 +1879,12 @@ refusals:
     emits_artifact: true
     retired: true
     note: >-
-      The string would be a tier fallback with an artifact, answering a
-      `certified` request of this module that depended on compiled Grams with
-      `estimate` and this reason. The certified tier is a run's
+      The string would be a tier fallback with an artifact, answering an
+      `enclosed_bound` request of this module that depended on compiled Grams
+      with `estimate` and this reason. The reliable bound is a run's
       (meat-core/frank-wolfe/req:certified-evaluation), no request names it
       here, so the fallback never fires, and Req. req:evaluation-label states
-      that the label `certified` and this reason are never produced. Where
+      that a tier value as the label and this reason are never produced. Where
       the rigorous evaluation of the weight cannot be formed, the artifact
       says so with the reasons of `bound_evaluation.fallback_reasons`, not
       with this string. The code's reason vocabulary (RefusalReason) is the

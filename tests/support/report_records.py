@@ -378,7 +378,7 @@ def completed_record(
     edit: Callable[[dict[str, Any]], None] | None = None,
     **parameters: Any,
 ) -> dict[str, Any]:
-    """Return a completed first-order run record in the 0.21.0 shape."""
+    """Return a completed float_bound run record in the 0.21.0 shape."""
     config = _config(**parameters)
     config["model"] = {"qber": qber}
     values = config["parameters"]
@@ -416,7 +416,7 @@ def completed_record(
                 ],
                 "discrepancies": [],
                 "module_versions": {"statistics": "1.0.0"},
-                "reported_tier": "first-order",
+                "reported_tier": "float_bound",
             },
             "stages": {
                 "compilation": {"refused": False},
@@ -433,8 +433,8 @@ def completed_record(
                     "key_length": key_length,
                     "net_key_length": net_key_length,
                     "security_parameter": security_parameter,
-                    "reported_tier": "first-order",
-                    "key_length_reason": "first_order_reported: computed from h_lb",
+                    "reported_tier": "float_bound",
+                    "key_length_reason": "float_bound_reported: computed from h_lb",
                     "rate_per_round": None if key_length is None
                     else key_length / 1_000_000_000,
                     "claim_roots": ["meat-core/cor:keylength-bound",
@@ -678,18 +678,18 @@ def snapped_record(
     return completed_record(edit=edit)
 
 
-def as_first_order(record: dict[str, Any]) -> dict[str, Any]:
-    """Return ``record`` read as a first-order run: its certified stage taken out.
+def as_float_bound(record: dict[str, Any]) -> dict[str, Any]:
+    """Return ``record`` read as a float_bound run: its certified stage taken out.
 
-    Every committed key-length example is reported at the certified tier,
+    Every committed key-length example is reported at the enclosed_bound tier,
     so the first-order
     readings of the report are tested on this edit of one: the tier, its
     reason code and the claim roots as a run with the evaluation off records
     them, and no ``certified`` stage. The record is edited in place.
     """
     key_rate = record["payload"]["stages"]["key_rate"]
-    key_rate["reported_tier"] = "first-order"
-    key_rate["key_length_reason_code"] = "first_order_reported"
+    key_rate["reported_tier"] = "float_bound"
+    key_rate["key_length_reason_code"] = "float_bound_reported"
     key_rate.pop("certified", None)
     key_rate["claim_roots"] = [
         root for root in key_rate["claim_roots"] if "certified" not in root

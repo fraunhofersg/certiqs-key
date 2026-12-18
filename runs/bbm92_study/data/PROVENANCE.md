@@ -5,22 +5,24 @@ point of the study `runs/bbm92_study/` declares, with its run record.
 
 ## What was run
 
-- **Engine and study code:** commit `a5a73ec`, a pre-release export of this
-  repository made for the run; it is not in the published history. The
-  published code is that commit's apart from comments, docstrings and
-  messages: the maintainers compared the two trees with
-  `python -m harness.same_code <that tree> <this tree>`, a comparison that
-  needs that tree and so cannot be repeated from the published history. All 313 records name `a5a73ec` in `provenance.engine` with
-  `git_dirty: false`.
+- **Engine and study code:** commit
+  `3a69d47ffb334ff5d82fe409e45bbfe4ee863a5e` of the maintainers' repository; it
+  is not in the published history. All 313 records name it in
+  `provenance.engine` with `git_dirty: false`, at record schema 0.47.0. The
+  engine has changed since in names, texts, error-budget conversion and the
+  two trusted-source honest models. No change reaches these runs: each of the
+  313 key lengths was computed again from its recorded bound and came out the
+  same, and the study's entangled source uses neither of those models.
 - **Blocks:** 3e4, 1e5 and 1e6 expected coincidences for the loss, alpha and
   ladder sweeps, the ladder's n taken where the fully realistic devices
   expect that many coincidences at 0 dB, plus an n = 1e10 reference.
 - **Where:** a clean checkout of that commit with `PYTHONPATH` set to its
   own `src` (harness/PITFALLS.md), on Windows; the first finished record was
   checked for its commit before the run was left alone.
-- **How:** about eight and a half hours on four workers, one pool for every
-  sweep (`../run.sh`; `run-log.txt` is its log, one line per point). 313
-  points, every one `certified_reported`, no errors.
+- **How:** about eight and a quarter hours on four workers, one pool for
+  every sweep (`../run.sh`; `run-log.txt` is its log, one line per point).
+  313 points, every one `enclosed_bound_reported` (its key length taken from
+  the reliable bound), no errors.
 - **Devices:** the realistic set (`sweeps.REALISTIC`, every value cited in
   the parameter table; PBS leaks 1e-3 transmitted and 1e-2 reflected) and
   the perfect set (the ladder's top rung), at the same channel. A round is
@@ -32,10 +34,10 @@ point of the study `runs/bbm92_study/` declares, with its run record.
 
 ## What is known to be wrong in this data
 
-- **Realistic routes did not all converge:** at cutoff 5, encoded (250,011
-  bits) and licensed (166,443) stopped on their 7200 s budget with relative
-  gaps of 11 % and 33 %; licensed N2 (286,337) stopped on its budget and
-  licensed N4 (288,878) stagnated. All of them lie below the 289,376 bits of
+- **Realistic routes did not all converge:** at cutoff 5, encoded (272,070
+  bits) and licensed (197,145) stopped on their 7200 s budget with relative
+  gaps of 8 % and 25 %; licensed N2 (287,100) stopped on its budget and
+  licensed N4 (288,920) stagnated. All of them lie below the 289,376 bits of
   cutoff 1 (the routes sweep's own solve of the headline setup, whose
   headline point gives 289,368 in the other sweeps); the other realistic
   route points meet their gap target. The whitepaper does not use the
@@ -52,7 +54,7 @@ point of the study `runs/bbm92_study/` declares, with its run record.
 
 | Path | Contents |
 | --- | --- |
-| `<sweep>/summary.csv` | one row per point, written by `python -m runs.bbm92_study.summarize` with the study code of `a5a73ec` |
+| `<sweep>/summary.csv` | one row per point, written by `python -m runs.bbm92_study.summarize` with the study code of `3a69d47f` |
 | `<sweep>/<point>/record.json.gz` | the point's run record |
 | `<sweep>/<point>/point.json` | the point as the study declared it |
 | `<sweep>/<point>/lambda-ec.json` | the lambda_EC estimate (f_EC = 1.1) |

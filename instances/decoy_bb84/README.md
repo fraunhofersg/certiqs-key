@@ -16,8 +16,8 @@ passive four-detector receiver as [optical BB84](../optical_bb84/README.md).
 
 ## One round
 
-1. Alice flips her test coin: a test round with probability $\gamma$,
-   otherwise a generation round.
+1. Alice flips her test coin in private: a test round with probability
+   $\gamma$, otherwise a generation round.
 2. **Generation**: signal intensity, $\mathsf Z$ basis, $H$ or $V$ with
    probability $\tfrac12$ each.
    **Test**: intensity signal, weak or vacuum with the declared test
@@ -141,15 +141,17 @@ power $0.4$ and each $\mathsf X$ port $0.2$.
 ## The key-rate result
 
 A run builds an acceptance set from the honest statistics, the round count $n$
-and the completeness budget: with independent honest rounds, the honest
-implementation aborts with probability at most that budget. It then bounds the
+and the completeness budget: with independent honest rounds, an honest run
+fails this acceptance test with probability at most that budget. It can also
+abort later, in error verification or authentication, which the budget does not
+cover (`meat-core/rem:completeness-scope`). The run then bounds the
 key the protocol can extract against any channel attack, given the trusted
 source and receiver above.
 
 | Field | Meaning |
 | --- | --- |
 | key length $\ell$ | final key bits for $n$ rounds. This is the headline. |
-| `h_lb`, tier `first-order` | a lower bound on the entropy per round, the number $\ell$ is computed from |
+| `h_lb`, tier `float_bound` | a lower bound on the entropy per round, the number $\ell$ is computed from |
 | `h_low` | the objective at the solver's last point: an estimate of the minimum entropy per round, shown as a diagnostic, never a bound. The point is feasible only within a window, so the estimate need not lie above the true minimum (`meat-core/frank-wolfe/thm:firstorder` (iiia)) |
 | Frank-Wolfe gap | the solver's convergence measure at its last point: `h_low` minus the gap is the lower bound from that point, and `h_lb` is the best such bound over the run. A large gap means the solver has not converged: `h_lb` is still valid but may lie well below the true minimum, which costs key |
 
@@ -157,11 +159,19 @@ $$\ell=\max\Big\{0,\Big\lfloor n\max\{0,h_{\mathrm{lb}}\}-\lambda_{\mathrm{EC}}
 -\big\lceil\log_2\tfrac{1}{\varepsilon_{\mathrm{EV}}}\big\rceil
 -\tfrac{\alpha}{\alpha-1}\log_2\tfrac{1}{\varepsilon_{\mathrm{PA}}}+1\Big\rfloor\Big\}$$
 
-- `h_lb` is valid when the solver's linear subproblems are solved exactly. That
-  assumption is named in the record and not budgeted.
-- $\lambda_{\mathrm{EC}}$ is the error-correction leakage in bits. At its
-  default of zero, $\ell$ charges nothing for correcting Bob's errors; set it to
-  your reconciliation's leakage for a practical key length.
+- `h_lb` is a lower bound in exact arithmetic where, at each point it reads,
+  the probabilities are positive and the key branches have maximal support
+  (H-POS, H-SUPP; `meat-core/frank-wolfe/thm:firstorder`). The solver is not
+  trusted. At tier `float_bound` the objective, its gradient and the support
+  test are evaluated in floating point with no bound on the rounding, so the
+  computed `h_lb` can exceed the true minimum. At `enclosed_bound` $\ell$ is
+  computed from h_cert instead: the same bound formed again at the final
+  points, with every step exact or enclosed, the support condition included.
+- $\lambda_{\mathrm{EC}}$ is the fixed length in bits of the error-correction
+  transcript for the whole run: no transcript is longer, and a shorter one is
+  padded to it. At its default of zero the analysed protocol sends no
+  error-correction message; set it to your code's transcript length for a
+  practical key length.
 - A negative `h_lb` is reported as zero key and flagged. A run can also end
   in a refusal instead of a number; the record names the stage that refused and
   why.

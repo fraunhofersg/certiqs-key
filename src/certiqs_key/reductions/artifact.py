@@ -762,11 +762,11 @@ class VerificationReport:
     IT ALSO RECORDS WHAT WAS ASKED FOR, AND EVERY TIER REACHES THIS FIELD.
     The ladder is the three tiers of ``foundations/def:tiers``
     (:class:`certiqs_key.foundations.assurance.Assurance`): ``estimate``, the
-    diagnostic, ``first-order``, the headline, and ``certified``, a first-order
-    number whose arithmetic is rigorously enclosed (PRINCIPLES.md sections 2.1
+    diagnostic, ``float_bound``, the headline, and ``enclosed_bound``, the same
+    bound with its arithmetic rigorously enclosed (PRINCIPLES.md sections 2.1
     and 10). The ``requested_assurance`` input row admits all three and
     REFUSES anything else under ``requested_assurance_unknown``, so this field
-    carries whichever the request declared; a request naming ``certified``
+    carries whichever the request declared; a request naming ``enclosed_bound``
     neither guarantees nor refuses that tier, which only the run's certified
     evaluation reaches. THE REFUSAL IS NOT A DEMOTION. Recording the request
     beside the inherited evaluation is the whole of what this record does with
@@ -784,7 +784,7 @@ class VerificationReport:
     receiver_spec_version: str
     receiver_bound_evaluation: str
     #: What the request ASKED FOR, beside what backed it: ``estimate``,
-    #: ``first-order`` or ``certified``, whichever the request declared. A
+    #: ``float_bound`` or ``enclosed_bound``, whichever the request declared. A
     #: value outside the ladder is REFUSED by the requested-assurance row and
     #: never reaches an artifact. The two sit together here so that an artifact
     #: says both, and NEITHER IS A LABEL: the emitted ``status``

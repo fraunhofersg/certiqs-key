@@ -304,11 +304,10 @@ _OFF_LINE = (
 
 
 def _at_factor_one(
-    version: str, efficiency: str, *, declared: bool, applied: bool, reason: str | None
+    efficiency: str, *, declared: bool, applied: bool, reason: str | None
 ) -> dict[str, Any]:
-    """optical_bb84's record at schema ``version``, its receiver at ``t = 1``."""
+    """optical_bb84's record, its receiver at ``t = 1``."""
     record = copy.deepcopy(example("optical_bb84"))
-    record["schema_version"] = version
     record["payload"]["stages"]["receiver_construction"]["efficiency_normalization"] = {
         "factored_loss": "1",
         "factor_declared": declared,
@@ -328,22 +327,16 @@ def _at_factor_one(
 
 
 @pytest.mark.parametrize(
-    ("version", "efficiency", "declared", "applied", "reason", "off"),
+    ("efficiency", "declared", "applied", "reason", "off"),
     [
-        # Record 0.39.0: a declared one is declared_one; a default one
-        # (eta_max >= 99/100) reads applied at t = 1 with no reason.
-        ("0.39.0", "3/5", True, False, "declared_one", True),
-        ("0.39.0", "99/100", False, True, None, False),
-        # Record 0.40.0: a factor of one is factor_one whoever chose it, and
-        # factor_declared says who (receiver/detector-imperfections/
-        # req:normalization-record).
-        ("0.40.0", "3/5", True, False, "factor_one", True),
-        ("0.40.0", "99/100", False, False, "factor_one", False),
-        ("0.40.0", "1", True, False, "factor_one", False),
+        # A factor of one is factor_one whoever chose it, and factor_declared
+        # says who (receiver/detector-imperfections/req:normalization-record).
+        ("3/5", True, False, "factor_one", True),
+        ("99/100", False, False, "factor_one", False),
+        ("1", True, False, "factor_one", False),
     ],
 )
 def test_a_factor_of_one_renders_the_off_line_only_where_declared(
-    version: str,
     efficiency: str,
     declared: bool,
     applied: bool,
@@ -352,15 +345,12 @@ def test_a_factor_of_one_renders_the_off_line_only_where_declared(
 ) -> None:
     """The off line where the factor one was declared and a detector is below one.
 
-    A 0.39.0 record still renders (another reader re-renders study records of
-    that schema with this builder), its ``declared_one`` read as a declared
-    factor of one; at the default one neither schema prints a line.
+    At the default one no line is printed.
     """
     record = _at_factor_one(
-        version, efficiency, declared=declared, applied=applied, reason=reason
+        efficiency, declared=declared, applied=applied, reason=reason
     )
     report = build_report(record)
-    assert report["sections"]["provenance"]["record_schema_version"] == version
     (station,) = report["sections"]["setup"]["stations"]
     normalization = [
         note for note in station["notes"] if note.startswith("Efficiency normalization")

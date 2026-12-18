@@ -4,7 +4,7 @@ WHY THIS EXISTS. ``meat-core/req:unreachable-acceptance-set`` (ii): the
 check's solve "is not refused on the sign of its estimate O_0 ...: b is formed
 from the solve's points whatever that sign, and a negative O_0 is recorded as
 a diagnostic and refuses nothing"; where no bound is formed (the first-order
-number withdrawn, the solve not completed, or an order outside
+bound withdrawn, the solve not completed, or an order outside
 ``(1, infinity)``) the run proceeds with the reason recorded. On a table some
 feasible state reaches, the penalty-only program's value is exactly 0, so the
 sign of a computed objective is a matter of the last bit times
@@ -33,7 +33,7 @@ What is held here, on the qubit BB84 toy with the QICS oracle:
   ``solve_not_completed``; an infeasibility verdict, a programming error and
   a numerical failure of the preparation are raised, and the key-rate solve
   raises what it always raised, its cause chain intact.
-* EVERY OTHER NO-BOUND BRANCH: a withdrawn first-order number, and an order
+* EVERY OTHER NO-BOUND BRANCH: a withdrawn first-order bound, and an order
   outside ``(1, infinity)``, at which no solve runs.
 """
 
@@ -106,7 +106,7 @@ def test_a_negative_estimate_forms_a_bound_and_raises_nothing(method: str) -> No
         qubit_bb84_general(), _oracle(), alpha_0=ALPHA, request=_request(method)
     )
     assert bound.no_bound_reason is None
-    assert bound.bound is not None and bound.tier in ("certified", "first-order")
+    assert bound.bound is not None and bound.tier in ("enclosed_bound", "float_bound")
     assert bound.bound <= 0
     assert bound.estimate == ULP_CASE and bound.estimate_negative is True
     record = bound.as_record()
@@ -455,10 +455,10 @@ def test_a_numerical_failure_of_the_preparation_is_raised(
 def test_a_withdrawn_first_order_number_forms_no_bound(
     monkeypatch: pytest.MonkeyPatch, first_order: float | None, said: str
 ) -> None:
-    """The branch where no first-order number is formed.
+    """The branch where no first-order bound is formed.
 
     The search's own result is replaced by one whose estimate is 0 and whose
-    first-order number is withdrawn (the reason the solver states beside it)
+    first-order bound is withdrawn (the reason the solver states beside it)
     or not finite.
     """
     from dataclasses import replace

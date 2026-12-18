@@ -36,14 +36,14 @@ the target is research-grade correctness under adversarial review.
    language and marks what the user declared rather than the engine derived.
    The engine proves the bound for the declared model; whether the model fits
    the device is the user's to vouch for, and the report says exactly what
-   that takes. A result also names its tier. `certified` is the default
-   headline: a key length that follows from the declared model and the claims
-   alone, with every number between the prepared declaration and the key
-   length exact or rigorously enclosed, so that no premise about
+   that takes. A result also names its tier. The *reliable bound* is the
+   default headline: a key length that follows from the declared model and
+   the claims alone, with every number between the prepared declaration and
+   the key length exact or rigorously enclosed, so that no premise about
    floating-point rounding remains (the enclosing code and its interval
    library are reviewed, not proved). Where certification cannot cover a
-   run, the result is the `first-order` number, reported with the reason;
-   `estimate` is a diagnostic and never a key.
+   run, the result is the *floating-point bound*, reported with the reason;
+   an *estimate* is a diagnostic and never a key.
 2. **Claims are reviewed adversarially by an independent party.** A claim,
    and the code that implements its mathematics, is verified by a reviewer
    that sees only the artefacts, never the drafter's reasoning, and that runs

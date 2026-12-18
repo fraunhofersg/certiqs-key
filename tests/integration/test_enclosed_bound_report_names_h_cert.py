@@ -1,9 +1,9 @@
-"""A certified run names its corollary and its report shows h_cert as the key's number.
+"""A run at enclosed_bound names its corollary; its report shows h_cert as its number.
 
 ``foundations/req:tiers``: "the number at that strongest tier is the headline
 key rate, and the key length the run reports is formed from it; a number at a
 weaker tier is recorded beside it". ``frank-wolfe/req:certified-evaluation``
-(vi): where the run is reported at the certified tier its key length is that
+(vi): where the run is reported at the enclosed_bound tier its key length is that
 of ``cor:certified-keylength``, which the result therefore names among its
 claim roots (the manifest names the claim that licenses the number).
 
@@ -23,12 +23,14 @@ from typing import Any
 
 import pytest
 
+from certiqs_key.runs.report.glossary import tier_label
+
 pytestmark = [pytest.mark.contract, pytest.mark.requires_qics]
 pytest.importorskip("qics")
 pytest.importorskip("flint")
 
 #: The opening words of the two claims' readings.
-CERTIFIED_READING = "The certified key rate is the best of a few brackets"
+CERTIFIED_READING = "The certified bound, reported as the reliable bound, is the best"
 FIRST_ORDER_READING = "The headline key rate rests on this bound"
 
 
@@ -59,7 +61,9 @@ def record() -> dict[str, Any]:
     return _example_record("bb84")
 
 
-def test_a_certified_run_on_the_reference_companion_names_both_corollaries() -> None:
+def test_an_enclosed_bound_run_on_the_reference_companion_names_both_corollaries() -> (
+    None
+):
     """The ``optical_bb84`` example forms its number on the reference companion.
 
     Its roots are the companion's bound, the certified corollary and the one
@@ -68,42 +72,42 @@ def test_a_certified_run_on_the_reference_companion_names_both_corollaries() -> 
     premise in the closure that the route does not emit.
     """
     from certiqs_key.domain.claim_closure import (
-        CERTIFIED_REFERENCE_ROOT,
-        CERTIFIED_ROOT,
+        ENCLOSED_BOUND_REFERENCE_ROOT,
+        ENCLOSED_BOUND_ROOT,
         KEY_LENGTH_ROOT,
         REFERENCE_ROOT,
     )
 
     optical = _example_record("optical_bb84")
     key_rate = optical["payload"]["stages"]["key_rate"]
-    assert key_rate["reported_tier"] == "certified"
+    assert key_rate["reported_tier"] == "enclosed_bound"
     assert key_rate["claim_roots"] == [
         REFERENCE_ROOT,
-        CERTIFIED_ROOT,
-        CERTIFIED_REFERENCE_ROOT,
+        ENCLOSED_BOUND_ROOT,
+        ENCLOSED_BOUND_REFERENCE_ROOT,
         KEY_LENGTH_ROOT,
     ]
     assert optical["payload"]["assumption_manifest"]["discrepancies"] == []
 
 
-def test_a_certified_run_names_the_corollary_its_key_length_comes_from(
+def test_an_enclosed_bound_run_names_the_corollary_its_key_length_comes_from(
     record: dict[str, Any],
 ) -> None:
     from certiqs_key.domain.claim_closure import (
-        CERTIFIED_REFERENCE_ROOT,
-        CERTIFIED_ROOT,
+        ENCLOSED_BOUND_REFERENCE_ROOT,
+        ENCLOSED_BOUND_ROOT,
     )
 
     key_rate = record["payload"]["stages"]["key_rate"]
-    assert key_rate["reported_tier"] == "certified"
-    assert CERTIFIED_ROOT in key_rate["claim_roots"]
+    assert key_rate["reported_tier"] == "enclosed_bound"
+    assert ENCLOSED_BOUND_ROOT in key_rate["claim_roots"]
     # bb84 forms its number on the searched declaration, not on a companion.
-    assert CERTIFIED_REFERENCE_ROOT not in key_rate["claim_roots"]
+    assert ENCLOSED_BOUND_REFERENCE_ROOT not in key_rate["claim_roots"]
     # Naming it adds no premise the route does not emit.
     assert record["payload"]["assumption_manifest"]["discrepancies"] == []
 
 
-def test_a_certified_report_shows_h_cert_and_not_h_lb_as_the_key_s_number(
+def test_an_enclosed_bound_report_shows_h_cert_and_not_h_lb_as_the_key_s_number(
     record: dict[str, Any],
 ) -> None:
     from certiqs_key.runs.report import build_report
@@ -120,7 +124,10 @@ def test_a_certified_report_shows_h_cert_and_not_h_lb_as_the_key_s_number(
         "/payload/stages/key_rate/certified/certified_bound"
     )
     assert "from which the key length is computed" in rows["h_cert"]["explanation"]
-    assert "recorded beside the certified bound" in rows["h_lb"]["explanation"]
+    assert "recorded beside the certified bound h_cert" in rows["h_lb"]["explanation"]
+    assert rows["h_cert"]["label"] == "Certified bound h_cert"
+    assert (f"reported as {tier_label('enclosed_bound', article=True)}"
+            in rows["h_cert"]["explanation"])
 
 
 def test_how_the_number_was_computed_reads_the_certified_corollary(

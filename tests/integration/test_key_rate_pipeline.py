@@ -90,10 +90,10 @@ def test_the_dummy_bundle_survives_the_disk_and_produces_a_key_length(
     # expression is an integer at h = 1, so the certified bound, enclosed and
     # just below 1 (h_low = 1 exactly), floors to one bit less where the ball
     # arithmetic is installed (frank-wolfe/cor:certified-keylength).
-    certified = BRACKET_TIER is Assurance.CERTIFIED
-    assert result.key_length == (799_880 if certified else 799_881)
+    enclosed_bound = BRACKET_TIER is Assurance.ENCLOSED_BOUND
+    assert result.key_length == (799_880 if enclosed_bound else 799_881)
     assert result.rate_per_round == pytest.approx(0.799881, abs=2e-6)
-    # THE DEFAULT TIER IS `first-order` AT 1.0.0 (Section 2.4): the bracket
+    # THE DEFAULT TIER IS `float_bound` AT 1.0.0 (Section 2.4): the bracket
     # is accumulated during the same solver run, so requesting it costs a
     # run nothing it was not already doing; the certified evaluation runs by
     # default too and certifies this toy.
@@ -124,7 +124,7 @@ def test_a_declaration_with_no_trusted_marginal_runs_end_to_end(
     assert result.mathematical_spec_version == "meat-core@1.28.0"
     assert result.h_low == pytest.approx(0.0, abs=SOLVER)
     assert result.key_length == 0
-    # THE DEFAULT TIER IS `first-order` AT 1.0.0 (Section 2.4): the bracket
+    # THE DEFAULT TIER IS `float_bound` AT 1.0.0 (Section 2.4): the bracket
     # is accumulated during the same solver run, so requesting it costs a
     # run nothing it was not already doing; the certified evaluation runs by
     # default too and certifies this toy.
@@ -237,20 +237,20 @@ def test_the_result_payload_is_serializable_and_carries_the_backend_identity(
     # ACHIEVED assurance (a reading of the bound's presence, not a
     # certificate field): the bracket was earned, every hypothesis held.
     # `reported_tier` NAMES WHICH NUMBER CARRIES THE RUN'S CLAIM and is
-    # `first-order` "EXACTLY WHEN h_lb is present AND a key_length is emitted
+    # `float_bound` "EXACTLY WHEN h_lb is present AND a key_length is emitted
     # from it" (Section 2.2) -- TOY-5's constraint gate is closed for want of
     # an attack_set_license, so no length is emitted and the run claims the
     # estimate. A withheld length is no claim. The achieved tier is
-    # `first-order` even where the certified evaluation certified a point: the
-    # frank-wolfe interface's `optimizer_certificate` row gives the certified
+    # `float_bound` even where the certified evaluation certified a point: the
+    # frank-wolfe interface's `optimizer_certificate` row gives the enclosed_bound
     # tier only "where the certified evaluation certified a point and the run
     # is reported at it".
-    assert result.assurance is Assurance.FIRST_ORDER
-    if BRACKET_TIER is Assurance.CERTIFIED:
+    assert result.assurance is Assurance.FLOAT_BOUND
+    if BRACKET_TIER is Assurance.ENCLOSED_BOUND:
         assert result.certified is not None
         assert result.certified["status"] == "certified"
     assert payload["optimizer_certificate"]["assurance_reason"] == (
-        "first_order_reported"
+        "float_bound_reported"
     )
     assert payload["h_lb"] is not None
     assert payload["key_length"] is None
@@ -345,7 +345,7 @@ def test_the_first_order_bracket_is_a_bound_and_carries_its_rule(
 
     The gate is what makes it a claim: under (H-POS), (H-SUPP), (H-NOPERT) and the
     membership it lower-bounds ``h_low`` IN EXACT REAL ARITHMETIC, and the tier moves to
-    ``first-order`` exactly then. Its feasible side is the bound verified from the
+    ``float_bound`` exactly then. Its feasible side is the bound verified from the
     oracle's dual (``req:verified-feasible-side``), not the pairing under ``ass:lmo``,
     and the rule says so.
 
@@ -367,18 +367,18 @@ def test_the_first_order_bracket_is_a_bound_and_carries_its_rule(
     assert "CONTRIBUTING" in certificate["accumulation_rule"]
     # TOY-5's gate is closed, so no tier above the estimate is reported and the
     # achieved tier is first-order.
-    assert result.assurance is Assurance.FIRST_ORDER
+    assert result.assurance is Assurance.FLOAT_BOUND
     assert certificate["frank_wolfe_gap"] <= 1e-6
 
 
 # ---------------------------------------------------------------------------
-#  The 1.0.0 FIRST-ORDER rung, end to end: the label, and the ways to lose it.
+#  The 1.0.0 float_bound rung, end to end: the label, and the ways to lose it.
 # ---------------------------------------------------------------------------
 
 
 @pytest.mark.contract
 @pytest.mark.requires_qics
-def test_a_first_order_run_reports_h_lb_and_a_length_computed_from_it(
+def test_a_float_bound_run_reports_h_lb_and_a_length_computed_from_it(
     tmp_path: Path,
 ) -> None:
     """Theorem ``thm:firstorder`` and Corollary ``cor:fo-keylength``, end to end.
@@ -395,8 +395,8 @@ def test_a_first_order_run_reports_h_lb_and_a_length_computed_from_it(
     about, and the key length is computed from ``max{0, h_lb}``.
     """
     bundle = round_trip("TOY-3(m=2)", tmp_path)
-    # THE FIRST-ORDER RUNG IS THE SUBJECT, so the certified evaluation is off;
-    # the certified tier has its own tests
+    # THE FLOAT_BOUND RUNG IS THE SUBJECT, so the certified evaluation is off;
+    # the enclosed_bound tier has its own tests
     # (tests/integration/test_certified_evaluation.py).
     result = solve_bundle(
         bundle,
@@ -410,8 +410,8 @@ def test_a_first_order_run_reports_h_lb_and_a_length_computed_from_it(
 
     # SO IS THE BRACKET, with the evidence.
     assert result.h_lb is not None
-    assert result.reported_tier is Assurance.FIRST_ORDER
-    assert result.assurance is Assurance.FIRST_ORDER
+    assert result.reported_tier is Assurance.FLOAT_BOUND
+    assert result.assurance is Assurance.FLOAT_BOUND
     assert result.certificate["per_iterate"]
     for record in result.certificate["per_iterate"]:
         assert record["withdrawal"] is None
@@ -450,17 +450,19 @@ def test_a_first_order_run_reports_h_lb_and_a_length_computed_from_it(
 
 
 @pytest.mark.contract
-def test_the_certified_rung_is_reached_and_never_requested() -> None:
-    """The ``certified`` tier is the third rung, achieved and never requested.
+def test_the_enclosed_bound_rung_is_reached_and_never_requested() -> None:
+    """The ``enclosed_bound`` tier is the third rung, achieved and never requested.
 
-    The ``certified`` tier is an a-posteriori verification of the first-order
+    The ``enclosed_bound`` tier is an a-posteriori verification of the first-order
     bound, reached by the solver's certified evaluation
     (frank-wolfe/req:certified-evaluation). The member exists, above
-    ``first-order``, and no request names a tier:
+    ``float_bound``, and no request names a tier:
     the run option ``certified_evaluation`` says whether the evaluation runs,
     never which tier to report.
     """
-    assert [str(tier) for tier in Assurance] == ["estimate", "first-order", "certified"]
+    assert [str(tier) for tier in Assurance] == [
+        "estimate", "float_bound", "enclosed_bound",
+    ]
     assert not hasattr(SearchRequest(), "requested_assurance")
 
 
@@ -490,7 +492,7 @@ def test_the_infinite_branch_emits_no_length_on_either_tier(
 
 @pytest.mark.contract
 @pytest.mark.requires_qics
-def test_a_withheld_certification_keeps_the_first_order_number(
+def test_a_withheld_certification_keeps_the_float_bound_number(
     tmp_path: Path,
 ) -> None:
     """``frank-wolfe/req:certified-evaluation`` (vii) at the solver.
@@ -518,22 +520,22 @@ def test_a_withheld_certification_keeps_the_first_order_number(
     assert certified["status"] == "withheld"
     assert certified["reasons"] == ["receiver_weight_floating_point"]
     assert certified["certified_bound"] is not None
-    assert result.reported_tier is Assurance.FIRST_ORDER
-    assert result.assurance is Assurance.FIRST_ORDER
-    assert result.key_length_reason_code == "first_order_reported"
+    assert result.reported_tier is Assurance.FLOAT_BOUND
+    assert result.assurance is Assurance.FLOAT_BOUND
+    assert result.key_length_reason_code == "float_bound_reported"
     assert result.key_length == certified["first_order_key_length"] == 799_881
 
 
 @pytest.mark.contract
 @pytest.mark.requires_qics
-def test_strict_refuses_where_the_run_is_not_reported_certified(
+def test_strict_refuses_where_the_run_is_not_reported_at_enclosed_bound(
     tmp_path: Path,
 ) -> None:
     """``frank-wolfe/req:certified-evaluation`` (viii) in the default tier.
 
-    ``strict``: "as ``on``, but a run not reported at the certified tier
+    ``strict``: "as ``on``, but a run not reported at the enclosed_bound tier
     refuses with the core's ``certification_refused`` and reports no key
-    length". TOY-3(m=2) certifies, so ``strict`` reports it at the certified
+    length". TOY-3(m=2) certifies, so ``strict`` reports it at the enclosed_bound
     tier; with the tier withheld upstream (item (vii)) the same run is not
     reported at it, and ``strict`` refuses, naming the reason. The default
     tier pins the refusal, so a strict run that did not refuse fails here.
@@ -546,7 +548,7 @@ def test_strict_refuses_where_the_run_is_not_reported_certified(
     reported = solve_bundle(
         bundle, oracle_instance(), compiled=COMPILED, request=strict
     )
-    assert reported.reported_tier is Assurance.CERTIFIED
+    assert reported.reported_tier is Assurance.ENCLOSED_BOUND
     with pytest.raises(CertificationRefusedError) as refused:
         solve_bundle(
             bundle,
@@ -568,7 +570,7 @@ def test_a_run_with_the_evaluation_off_never_imports_the_certifier(
     The frank-wolfe interface's option row: "``off``: the evaluation does not
     run, and the record says so". With python-flint unimportable, and the
     evaluation and the ball arithmetic unloaded, an ``off`` run reports its
-    first-order number with the record of ``off`` and leaves both unloaded.
+    first-order bound with the record of ``off`` and leaves both unloaded.
     No run with a bound imports the evaluation, and through it the library,
     first.
     """
@@ -592,7 +594,7 @@ def test_a_run_with_the_evaluation_off_never_imports_the_certifier(
         compiled=COMPILED,
         request=replace(SearchRequest.from_options(None), certified_evaluation="off"),
     )
-    assert result.reported_tier is Assurance.FIRST_ORDER
+    assert result.reported_tier is Assurance.FLOAT_BOUND
     assert result.certified is not None
     assert result.certified["status"] == "off"
     assert result.certified["reasons"] == ["certified_evaluation_off"]

@@ -216,18 +216,6 @@ def test_the_strict_and_enclosure_settings_are_read_from_the_record() -> None:
     assert "the strict option is on" in text
 
 
-def test_a_record_of_certified_procedure_snaps_has_no_section() -> None:
-    """Record 0.27.0's snaps were made by the certified procedure."""
-
-    def edit(record: dict[str, Any]) -> None:
-        with_snaps(record, [dict(block) for block in SNAP_BLOCKS])
-
-    record = completed_record(edit=edit)
-    record["schema_version"] = "0.27.0"
-    report = build_report(record, table=synthetic_table())
-    assert report["sections"]["protocol"]["measurement_snaps"] is None
-
-
 def test_a_record_without_a_measurement_snap_has_no_section() -> None:
     report = build_report(completed_record(), table=synthetic_table())
     assert report["sections"]["protocol"]["measurement_snaps"] is None

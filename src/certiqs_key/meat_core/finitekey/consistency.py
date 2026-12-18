@@ -18,7 +18,8 @@ lower bound ``b`` on that value at one order ``alpha_0`` gives
 the declaration admits, run so that each round's acceptance value given the
 earlier ones follows the statistics of a feasible state, then pass the
 acceptance test with probability at most ``2^(-x)``,
-``x = n (alpha_0-1)/alpha_0 b``: the cap, proven where ``b`` is certified.
+``x = n (alpha_0-1)/alpha_0 b``: the cap, proven where ``b`` is of the
+``enclosed_bound`` tier.
 
 THE REFUSAL IS ON THE CAP (item (iv)). A run whose cap is at most ``tau``,
 the run option ``min_model_pass_probability`` (default one half), is refused
@@ -30,8 +31,8 @@ decision carries the tier of ``b``. A positive bound alone refuses nothing: a
 ``b`` at rounding level gives a cap near one, so no rounding floor on ``b`` is
 needed.
 
-EXACT ARITHMETIC. ``b`` is an exact rational (the certified number) or a
-binary64 number (the first-order number), both exact rationals; ``alpha_0`` is
+EXACT ARITHMETIC. ``b`` is an exact rational (the ``enclosed_bound`` number)
+or a binary64 number (the ``float_bound`` number), both exact rationals; ``alpha_0`` is
 a binary64 number and ``n`` an integer, so ``x`` is exact and the decision is
 made on it. The record carries ``x`` and each order's ``n f`` rounded toward
 ``-inf`` (:func:`float_down`), so that ``2^(-x)`` at the recorded ``x`` stays an
@@ -132,7 +133,7 @@ class NoBoundReason(StrEnum):
     #: ``alpha_0`` is not in ``(1, infinity)``, where the program is evaluated
     #: (``req:objective-alpha-domain``): the solve is refused and does not run.
     ALPHA_OUTSIDE_OBJECTIVE_DOMAIN = "alpha_0_outside_objective_domain"
-    #: The first-order number of the dropped program is withdrawn (no iterate
+    #: The first-order bound of the dropped program is withdrawn (no iterate
     #: contributed; the solver's withdrawal reason is recorded beside it).
     FIRST_ORDER_WITHDRAWN = "first_order_withdrawn"
     #: The solve did not complete: the linear oracle left a step unsolved or
@@ -225,8 +226,8 @@ def check_scope(
 class DivergenceBound:
     """What the once-per-run solve formed: items (i), (ii) and (v)'s solve entries.
 
-    ``bound`` is ``b``: the certified number where a point is certified, the
-    first-order number otherwise, ``None`` where no bound was formed
+    ``bound`` is ``b``: the ``enclosed_bound`` number where a point is
+    certified, the ``float_bound`` number otherwise, ``None`` where no bound was formed
     (``no_bound_reason`` then says why). ``estimate`` is ``O_0``, the dropped
     objective at the returned point, where the solve returned one. The solve
     runs on the declaration the run searches (item (ii)), whatever declaration
@@ -235,7 +236,8 @@ class DivergenceBound:
 
     alpha_0: float
     bound: Fraction | None
-    #: ``certified`` or ``first-order`` (foundations/def:tiers), with ``bound``.
+    #: ``enclosed_bound`` or ``float_bound`` (an ``Assurance`` value,
+    #: foundations/def:tiers), with ``bound``.
     tier: str | None
     no_bound_reason: NoBoundReason | None = None
     #: Where the solve ran: :data:`STATISTICS_CHECK_BUDGET_SHARE` and the wall
@@ -252,7 +254,7 @@ class DivergenceBound:
     #: Whether the returned point is established in the relaxed set.
     estimate_relaxed_member: bool | None = None
     first_order: float | None = None
-    #: The solver's withdrawal reason where the first-order number is withdrawn.
+    #: The solver's withdrawal reason where the first-order bound is withdrawn.
     withdrawal: str | None = None
     #: The certified evaluation's record (frank-wolfe ``certified_evaluation``),
     #: or ``None`` where it did not run.
@@ -289,7 +291,7 @@ class DivergenceBound:
             "declaration": self.declaration,
             "alpha_0": self.alpha_0,
             "bound": None if bound is None else float_down(bound),
-            "bound_tier": self.tier,
+            "bound_tier": None if self.tier is None else str(self.tier),
             "dmin_lower_bound": None if lower is None else float_down(lower),
             "no_bound_reason": (
                 None if self.no_bound_reason is None else str(self.no_bound_reason)
@@ -551,7 +553,7 @@ class StatisticsConsistency:
             "model_pass_exponent_bits": (
                 None if cap is None else float_down(cap.exponent)
             ),
-            "model_pass_exponent_tier": None if cap is None else cap.tier,
+            "model_pass_exponent_tier": None if cap is None else str(cap.tier),
             "model_pass_decision": None if cap is None else str(cap.decision),
             "no_cap_reason": None if no_cap is None else str(no_cap),
             "refused": self.refused,

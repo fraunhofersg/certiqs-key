@@ -43,15 +43,15 @@ the same declared model and `f_ec` and its preparation time is charged.
 
 ## Read the results
 
-Prefer coverage of certified results, then attained certified bound/key at a
+Prefer coverage of results at the `enclosed_bound` tier, then attained `h_cert`/key at a
 fixed total cost. Report failures, refusals, timeouts and unstarted tasks beside
 successful results. A lower diagnostic search gap does not establish a better
-certified key, and is not a certified optimality gap. Bounds on the searched and
+key at the `enclosed_bound` tier, and is not a certified optimality gap. Bounds on the searched and
 reference declarations are separate quantities. A scalar `target_bound` in a
 case is comparable only to that case's `target_declaration` (default
 `reference_companion`; qubit declarations ordinarily use `searched`).
-An operational `target_key_length` instead accepts any valid reported certified
-declaration by default. A non-null `target_declaration` restricts either target
+An operational `target_key_length` instead accepts a valid key length reported at the `enclosed_bound` tier on any
+certified declaration by default. A non-null `target_declaration` restricts either target
 kind to that declaration; a null bound-target declaration retains the default.
 The reported target time is the final observed certification time, an upper
 bound on time to target, not an interpolated first crossing. Use a budget ladder
@@ -98,7 +98,7 @@ first case is explicitly cold (`chain_first`); a missing completion, an
 unsuccessful predecessor, or a missing final iterate also produces an explicit
 cold start. The runner never skips backward to an older successful seed or
 borrows from another variant/repeat. A completed predecessor need not have a
-positive certified key to supply a candidate seed.
+positive key at the `enclosed_bound` tier to supply a candidate seed.
 
 The worker's seed loader, hash recording, feasible-set/row admission
 and interior mixing remain in force. An incompatible or malformed available

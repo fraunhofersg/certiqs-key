@@ -1,4 +1,4 @@
-"""The first-order rung (C22), against the FROZEN Group 10 entries.
+"""The float_bound rung (C22), against the FROZEN Group 10 entries.
 
 ``FIRST_ORDER_KEY_LENGTH_CASES``, ``FO_TOY1_TABLE``, ``FO_TOY5_TABLE`` and the
 ``O-FO-*`` entries were authored by a different implementer instance, BEFORE
@@ -52,6 +52,7 @@ from certiqs_key.meat_core.reasons import (
     AssuranceReason,
     RefusalReason,
 )
+from certiqs_key.runs.report.glossary import tier_from_deprecated
 
 # THE SUBMODULE'S INSTANCE, AND THE IMPORT SAYS WHOSE IT IS. ``cor:fo-keylength``
 # is ``cor:keylength-bound`` at ``h = h_lb``, and the core's function takes ``h``
@@ -479,8 +480,15 @@ def test_o_fo_ladder_has_two_live_rungs_and_carries_no_third() -> None:
     assert oracle("O-FO-LADDER").kind == "fail-closed"
     # Derived by hand: the registry note quotes def:tiers.
     assert ASSURANCE_VALUES_1_0_0 == ("estimate", "first-order", "certified")
-    assert tuple(str(member) for member in Assurance) == ASSURANCE_VALUES_1_0_0
-    assert SHELVED_TIER_NAME in {str(member) for member in Assurance}
+    # The frozen registry records contract 1.0.0's labels; the live enum
+    # carries the identifiers, so the frozen strings are translated through
+    # the term list's deprecated labels (foundations/tier-rename).
+    assert tuple(str(member) for member in Assurance) == tuple(
+        tier_from_deprecated(label) for label in ASSURANCE_VALUES_1_0_0
+    )
+    assert tier_from_deprecated(SHELVED_TIER_NAME) in {
+        str(member) for member in Assurance
+    }
     assert SHELVED_TIER_REFUSAL not in {str(r) for r in RefusalReason}
     assert SHELVED_TIER_REFUSAL in RETIRED_REFUSAL_REASONS
     # THE PARTITION OF THE TWO ENUMS AGAINST THE REGISTRY'S SEVENTEEN,
@@ -535,7 +543,7 @@ def test_o_fo_ladder_has_two_live_rungs_and_carries_no_third() -> None:
         "security_statement_vacuous",
         # THE THIRD: meat-core interface `refusal_reasons.this_files_own_spelling`,
         # frank-wolfe/req:certified-evaluation (viii): a `strict`
-        # run not reported at the certified tier refuses.
+        # run not reported at the enclosed_bound tier refuses.
         "certification_refused",
         # THE FOURTH, the same file's spelling for
         # meat-core/req:unreachable-acceptance-set (iv): an order whose proven

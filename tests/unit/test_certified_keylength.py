@@ -1,4 +1,4 @@
-"""The certified key length is exactly ``l_max`` (``req:certified-evaluation`` (vi)).
+"""The key length from h_cert is exactly ``l_max`` (``req:certified-evaluation`` (vi)).
 
 CONTRACT TESTS of :func:`~certiqs_key.meat_core.finitekey.keylength.
 certified_key_length` against ``def:max-key-length`` evaluated independently
@@ -24,8 +24,12 @@ import pytest
 
 from certiqs_key.meat_core.finitekey.keylength import (
     _ceil_log2,
+    ceil_log2_reciprocal,
     certified_key_length,
+    key_length,
+    key_length_from_bound,
 )
+from certiqs_key.meat_core.finitekey.result import deductions_of
 
 mpmath = pytest.importorskip("mpmath")
 
@@ -132,3 +136,77 @@ def test_the_ceiling_of_log2_compares_powers_of_two(
     value: Fraction, expected: int
 ) -> None:
     assert _ceil_log2(value) == expected
+
+
+#: The largest binary64 number below ``2^-32``: ``log2(1/eps)`` lies just above
+#: 32, so the hash needs 33 bits, while its binary64 logarithm is 32.0.
+JUST_BELOW = math.nextafter(2.0**-32, 0.0)
+
+
+@pytest.mark.parametrize(
+    ("eps_ev", "expected"),
+    [
+        (1.0, 0),
+        (2.0**-32, 32),
+        (JUST_BELOW, 33),
+        (Fraction(1, 2**30) - Fraction(1, 2**100), 31),
+        (Fraction(1, 10), 4),
+    ],
+)
+def test_every_consumer_of_the_hash_length_reads_one_exact_rule(
+    eps_ev: float | Fraction, expected: int
+) -> None:
+    """The length deducted, the recorded deduction and the estimate agree."""
+    assert ceil_log2_reciprocal(eps_ev) == expected
+    common = {"lambda_ec": 0, "eps_pa": 2.0**-30, "alpha": 1.5, "eps_ev": eps_ev}
+    assert (
+        deductions_of(**common, ideal_hash=True)["error_verification"]  # type: ignore[arg-type]
+        == expected
+    )
+    if eps_ev == 1.0:
+        return  # the security statement is vacuous, so there is no key length
+    # 10_000 - hash - 3 * 30 + 1, by hand
+    length = 10_000 - expected - 90 + 1
+    assert key_length(rounds=10_000, h_low=1.0, **common) == length  # type: ignore[arg-type]
+    assert key_length_from_bound(rounds=10_000, h=1.0, **common) == (length, False)  # type: ignore[arg-type]
+    assert certified_key_length(rounds=10_000, h=Fraction(1), **common) == (  # type: ignore[arg-type]
+        length,
+        False,
+    )
+
+
+def test_the_theorem_form_is_never_above_the_expression() -> None:
+    """Two lengths a binary64 sum rounds up across an integer, worked by hand.
+
+    ``30 fl(1/3) - 2 - 6 + 1 = 2.9999999999999996``, so 2; and ``10_000 - 1 -
+    3 log2(1/eps) + 1`` with ``log2(1/eps)`` just above 30 lies below 9910.
+    """
+    assert 30 * Fraction(1 / 3) < 10
+    assert (
+        key_length(
+            rounds=30, h_low=1 / 3, lambda_ec=0, eps_ev=0.25, eps_pa=0.25, alpha=1.5
+        )
+        == 2
+    )
+    assert (
+        key_length(
+            rounds=10_000,
+            h_low=1.0,
+            lambda_ec=0,
+            eps_ev=0.5,
+            eps_pa=math.nextafter(2.0**-30, 0.0),
+            alpha=1.5,
+        )
+        == 9909
+    )
+
+
+def test_a_budget_that_is_no_dyadic_rational_is_read_exactly() -> None:
+    """``98 - 3 log2(10) = 88.03...`` rounds down to 88, worked by hand.
+
+    ``n h = 98``, ``lambda_EC = 0``, ``alpha = 3/2`` gives the factor 3, and
+    ``eps_EV = 1/2`` costs the one bit the constant adds back.
+    """
+    common = {"lambda_ec": 0, "eps_ev": 0.5, "eps_pa": Fraction(1, 10), "alpha": 1.5}
+    assert certified_key_length(rounds=98, h=Fraction(1), **common) == (88, False)  # type: ignore[arg-type]
+    assert key_length_from_bound(rounds=98, h=1.0, **common) == (88, False)  # type: ignore[arg-type]

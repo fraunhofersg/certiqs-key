@@ -123,6 +123,20 @@ A record made by an older engine freezes its assumption texts; the report
 shows the closure table's current text beside a frozen one that differs,
 so that staleness is visible on the page rather than silent.
 
+### The labels of the tiers
+
+The tiers of a reported key rate (`foundations/def:tiers`) carry stable
+identifiers in records and reports; their labels live in one term list
+(`tiers` in `src/certiqs_key/runs/report/glossary.yaml`), code reads them with
+`glossary.tier_label`, and claim bodies write the macros of `spec/macros.tex`
+(`\tierfloat`, `\atierfloat`, ...), which `check_claims.expand_tier_macros`
+expands wherever the harness reads a `\term` or `\tref` phrase. An ordinary
+unit test keeps it so.
+
+| Test | Checks | Motivation | Status |
+| --- | --- | --- | --- |
+| `tests/unit/test_tier_terms.py` | (a) the term list: identifiers `estimate`, `float_bound`, `enclosed_bound` in order, every field, texts of at most 400 characters, distinct labels, no deprecated label current; (b) the twelve tier macros of `spec/macros.tex` expand to the term list's labels (capitalised, with article); (c) no deprecated label of the term list in tier sense (before a tier noun, after "reported", in `\tref` or `\term`, quoted as a value; the forms are the test's `deprecated_forms`) in a tracked file outside history, frozen oracle data and generated views, the bare word that the certification method keeps for its status value and record key and the name the linearisation bound keeps excepted; run the file as a script for the sweep; (d) no current label written out in Python under `src/`, `runs/`, `instances/` or in a claim body | a tier label is read in the report, the MCP output, the contracts and the documentation; renaming the labels needed an inventory of about five thousand occurrences, because the labels were written out by hand and one shared its word with the certification method. With the labels in one list and macros, a rename is one edit, and this finds every leftover and every copy written by hand | default; (c) `xfail` until step 1 of `foundations/tier-rename` ends |
+
 ## Roles
 
 Eight role files under `harness/roles/`, canonical; `.claude/agents/` holds

@@ -18,7 +18,7 @@ moderate amount. The check refused most alphas of an outer search, but its
 absolute slack let one through, the search chose it, and the run ended with a
 key six times too large. So a proved contradiction refuses a searched run as
 a whole (:mod:`certiqs_key.runs.alpha_search`), the
-comparison is exact where the number is certified and relative to the ceiling
+comparison is exact where the number is h_cert and relative to the ceiling
 otherwise, and the record stores the objective's split. Its canaries are
 ``tests/integration/test_contradictory_statistics_canaries.py``.
 
@@ -79,8 +79,8 @@ holds trivially; ``h_low = +inf`` there, ``prop:value-range`` (iv), is
 ``meat-core``'s own gate and is not compared here.) Every bound this check
 compares is at most ``h_low`` in exact arithmetic: ``h_lb``
 (``meat-core/frank-wolfe/thm:firstorder``), ``h_lb_dropped <= h_low^D <=
-h_low`` (``cor:fo-dropped``, ``meat-core/prop:drop-bound``), and the certified
-number ``h_cert`` (``frank-wolfe/cor:certified-keylength`` (i), (iii)). So a
+h_low`` (``cor:fo-dropped``, ``meat-core/prop:drop-bound``), and ``h_cert``
+(``frank-wolfe/cor:certified-keylength`` (i), (iii)). So a
 bound ``b > C`` gives ``alpha/(alpha-1) D_min >= h_low - C >= b - C > 0``,
 and since ``alpha/(alpha-1) > 0`` for ``alpha > 1``,
 
@@ -113,8 +113,8 @@ run stopped before it converged, its divergence term can still put it above
 ``C``, and refusing on it would refuse an honest run at a small budget. It is
 recorded beside the bound.
 
-EXACT, where the run is reported at the certified tier (its reason code
-``certified_reported``): its key length is formed from ``h_cert``, computed
+EXACT, where the run is reported at the ``enclosed_bound`` tier (its reason code
+``enclosed_bound_reported``): its key length is formed from ``h_cert``, computed
 exactly (``frank-wolfe/req:certified-evaluation`` (vi)), and the record's
 ``certified_bound`` is ``h_cert`` rounded toward
 ``-inf``, a certified lower end. It is compared against an UPPER bound on
@@ -126,7 +126,7 @@ number (:func:`ceiling_upper`). No slack: ``lower end > upper bound`` proves
 the certified evaluation has already loaded it, so a run with the evaluation
 off never loads it.
 
-RELATIVE, otherwise (first-order: the evaluation off, unavailable or not
+RELATIVE, otherwise (``float_bound``: the evaluation off, unavailable or not
 covering the run, or a length withheld): the binary64 ``h_lb`` (or
 ``h_lb_dropped``) against ``C`` rounded up in binary64 (two ulps above the
 binary64 product, which covers ``log2``'s and the product's rounding) plus
@@ -139,7 +139,7 @@ THE SLACK, 2^-10 OF THE CEILING
 What it must cover is the binary64 bound's excess over the exact one at the
 same points. That excess is not relative to ``C``. Over every evaluation of
 the five reproduction cases, the binary64 ``h_lb``
-exceeds the certified number at the same points by at most 4.3e-5 ``C``: the
+exceeds h_cert at the same points by at most 4.3e-5 ``C``: the
 consistent control ``g1`` (key-live mass 4.6e-7, ``C = 7.3e-7``) by 3.1e-11 at
 ``alpha - 1 = 1e-5``, 3.9e-12 at 7.6e-5 and 4.8e-13 at 5.7e-4, roughly
 ``alpha/(alpha-1)`` times a few 1e-16, as the penalty's rounding scaled by its
@@ -166,8 +166,8 @@ It is a judgement in binary64, not a proof, and the record says so
 (``comparison: relative``, with the slack). An honest run whose bound came
 within ``2^-10 C`` of the ceiling with an error beyond that would need a
 key-live probability per round far below the measured 4.6e-7 at an alpha
-near ``1 + 1e-5`` AND entropy terms near ``log2(d_Z + 1)``; the certified
-tier compares exactly and does not depend on the slack at all.
+near ``1 + 1e-5`` AND entropy terms near ``log2(d_Z + 1)``; the
+``enclosed_bound`` tier compares exactly and does not depend on the slack at all.
 
 Where the acceptance set gives the key-live values no mass, ``C = 0`` and the
 slack is zero too: there every positive bound is refused, and the declaration
@@ -220,7 +220,7 @@ from certiqs_key.meat_core.declaration.declaration import (
 from certiqs_key.meat_core.declaration.general import GeneralDeclaration
 from certiqs_key.meat_core.objective.branch import key_live_values
 from certiqs_key.solvers.frank_wolfe.general_keyrate import (
-    CERTIFIED_REASON,
+    ENCLOSED_BOUND_REASON,
     GeneralKeyRateResult,
 )
 
@@ -240,7 +240,7 @@ __all__ = [
 #: up: ``2^-10``. See the module docstring, "THE SLACK".
 RELATIVE_SLACK: Final[float] = 2.0**-10
 
-#: ``comparison`` where a certified number's lower end is compared exactly.
+#: ``comparison`` where h_cert's lower end is compared exactly.
 EXACT: Final[str] = "exact"
 #: ``comparison`` where the binary64 bound is compared with the relative slack.
 RELATIVE: Final[str] = "relative"
@@ -253,7 +253,7 @@ _PRECISION: Final[int] = 128
 RULE: Final[str] = (
     "bound <= log2(key_value_count + 1) * max_{q in acceptance set} "
     "q(key-live values) (meat-core/prop:value-range (i)-(ii)); compared exactly "
-    "where the key length is formed from the certified number (its lower end "
+    "where the key length is formed from h_cert (its lower end "
     "against the ceiling rounded up, no slack), otherwise the binary64 bound "
     "against the ceiling rounded up plus relative_slack times it"
 )
@@ -263,7 +263,7 @@ RULE: Final[str] = (
 class PlausibilityCheck:
     """One run's bound held against the ceiling of ``meat-core/prop:value-range``."""
 
-    #: ``h_cert`` where the key length is formed from the certified number,
+    #: ``h_cert`` where the key length is formed from h_cert,
     #: else ``h_lb``, or ``h_lb_dropped`` where the run reported a dropped set:
     #: the name of the number the key length is formed from.
     bound_name: str
@@ -285,7 +285,7 @@ class PlausibilityCheck:
     ceiling_upper: float
     #: :data:`EXACT` or :data:`RELATIVE` (module docstring).
     comparison: str = RELATIVE
-    #: The first-order number, ``h_lb`` or ``h_lb_dropped``, beside a certified
+    #: The first-order bound, ``h_lb`` or ``h_lb_dropped``, beside a certified
     #: bound; equal to ``bound`` on the relative comparison.
     first_order_bound: float | None = None
     #: :func:`objective_split` at the returned point, or ``None``. Decides
@@ -357,7 +357,7 @@ class PlausibilityCheck:
     def detail(self) -> str:
         """Return the refusal's detail: the contradiction in words, then numbers."""
         how = (
-            "compared exactly: the certified number's lower end against the "
+            "compared exactly: h_cert's lower end against the "
             "ceiling rounded up, with no slack"
             if self.comparison == EXACT
             else "compared in binary64, with a slack of "
@@ -514,8 +514,8 @@ def plausibility_check(
 
     ``declaration`` is the one solved (read back off the bundle), so the
     acceptance set, the key alphabet and ``Chat_key`` are those the bound is
-    about. The comparison is exact where the key length is formed from the
-    certified number and relative otherwise. See the module docstring for the
+    about. The comparison is exact where the key length is formed from h_cert
+    and relative otherwise. See the module docstring for the
     derivation.
     """
     if isinstance(declaration, GeneralDeclaration):
@@ -530,11 +530,11 @@ def plausibility_check(
     first_order = key_rate.h_lb_dropped if dropped else key_rate.h_lb
     recorded = (key_rate.certified or {}).get("certified_bound")
     certified_bound = None if recorded is None else float(recorded)
-    # The key length is formed from the certified number exactly where the
+    # The key length is formed from h_cert exactly where the
     # result's reason code says so; the record holds that code and the
-    # certified tier equal (GeneralKeyRateResult.__post_init__).
+    # enclosed_bound tier equal (GeneralKeyRateResult.__post_init__).
     exact = (
-        key_rate.key_length_reason_code == CERTIFIED_REASON
+        key_rate.key_length_reason_code == ENCLOSED_BOUND_REASON
         and certified_bound is not None
     )
     return PlausibilityCheck(

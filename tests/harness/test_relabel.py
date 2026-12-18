@@ -451,6 +451,19 @@ def test_rename_keeps_the_checker_green(tree: Path) -> None:
     assert checker_errors(tree) == []
 
 
+def test_tier_macros_in_a_body_are_left_as_written(tree: Path) -> None:
+    # The harness reads \term and \tref phrases with the tier macros expanded
+    # (check_claims.expand_tier_macros); a tool that rewrites a claim file
+    # writes the source back with its macros.
+    rel = "spec/modules/core-b/claims/prop-cross.tex"
+    uses = "Read as \\tref[\\tierfloat]{\\atierfloat} or \\tref{\\Tierenclosed}.\n"
+    (tree / rel).write_bytes((read(tree, rel) + uses).encode("utf-8"))
+    assert run(tree, "core-a/thm:c1", "core-a/thm:main-bound") == 0
+    cross = read(tree, rel)
+    assert "\\xref{core-a/thm:main-bound}" in cross
+    assert cross.endswith(uses)
+
+
 def test_files_stay_lf(tree: Path) -> None:
     assert run(tree, "core-a/thm:c1", "core-a/thm:main-bound") == 0
     for rel, data in snapshot(tree).items():

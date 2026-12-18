@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from tests.support.report_records import as_first_order
+from tests.support.report_records import as_float_bound
 
 from certiqs_key.runs.report import (
     build_report,
@@ -45,9 +45,9 @@ def bbm92() -> KeyRateReport:
     return build_report(record())
 
 
-def bbm92_first_order() -> KeyRateReport:
-    """Return the bbm92 example read as a first-order run (``as_first_order``)."""
-    return build_report(as_first_order(record()))
+def bbm92_float_bound() -> KeyRateReport:
+    """Return the bbm92 example read as a float_bound run (``as_float_bound``)."""
+    return build_report(as_float_bound(record()))
 
 
 def md(report: KeyRateReport) -> str:
@@ -123,9 +123,9 @@ def test_a_beamsplitter_says_which_path_light_goes_to() -> None:
 
 
 def test_not_counted_opens_with_the_exact_values_and_the_numerics() -> None:
-    # On a first-order run (the committed example certifies), read off
-    # ``as_first_order``.
-    items = bbm92_first_order()["sections"]["summary"]["not_counted"]
+    # On a float_bound run (the committed example certifies), read off
+    # ``as_float_bound``.
+    items = bbm92_float_bound()["sections"]["summary"]["not_counted"]
     assert items[0]["text"] == (
         "A measured value with an error bar is not covered: the result applies "
         "to the exact declared values ([[A-EXACT]])."
@@ -138,7 +138,7 @@ def test_not_counted_opens_with_the_exact_values_and_the_numerics() -> None:
         "([[meat-core/frank-wolfe/rem:fo-arithmetic]])."
     )
     assert items[1]["anchor"] == "how-computed"
-    part = between(md(bbm92_first_order()), 'id="not-counted"', 'id="levers"')
+    part = between(md(bbm92_float_bound()), 'id="not-counted"', 'id="levers"')
     assert "See [How the number was computed](#how-computed)." in part
 
 

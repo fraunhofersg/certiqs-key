@@ -432,8 +432,8 @@ def _gap_sentence(rows: Sequence[Row]) -> str:
     worst, row = max(gaps, key=lambda item: item[0])
     where = _where(row, rows)
     return (
-        "Every rate is the certified bound; the largest convergence gap among "
-        "the points shown (how far the bound lies below the objective of the "
+        "Every rate is the lower bound its run reports; the largest convergence "
+        "gap among the points shown (how far the bound lies below the objective of the "
         "solver's point it comes from, relative to that objective; closing it "
         f"could raise the bound by at most this much) is "
         f"${_percent(100 * worst)}\\,\\%$" + (f", at {where}." if where else ".")
@@ -1283,7 +1283,7 @@ def _solver_seconds(rows: Sequence[Row], methods: Sequence[str]) -> str:
 def _solver_brackets(rows: Sequence[Row], methods: Sequence[str]) -> str:
     """Return the caption sentence on how far each method left its bracket open.
 
-    The bracket is the distance from the certified bound ``h_lb`` up to the
+    The bracket is the distance from the lower bound ``h_lb`` up to the
     solver's own estimate ``h_low``: what a longer solve could still add.
     """
     parts = []
@@ -1314,7 +1314,7 @@ def _solver_brackets(rows: Sequence[Row], methods: Sequence[str]) -> str:
         return ""
     return (
         "Each solver also reports its own estimate of the minimum; the distance "
-        "from the certified bound up to it, which a longer solve could still "
+        "from the lower bound up to it, which a longer solve could still "
         f"gain, is in bits per round: {'; '.join(parts)}."
     )
 
@@ -1474,7 +1474,7 @@ def _f4(rows: Sequence[Row]) -> Rendered | None:
         r"$\alpha$. fw is the Frank--Wolfe method and pairwise its variant with "
         "pairwise steps, both stopped here at their limit of 2000 iterations; auto "
         "is the engine's default, which runs several methods in turn (one of them "
-        "with a conic solver) and keeps the best certified bound. Left: the key "
+        "with a conic solver) and keeps the best lower bound. Left: the key "
         "rate per round each method certifies, one line per method. Right: how "
         "long each solve took, one open mark per order, stacked from the smallest "
         r"order up.",
@@ -1493,7 +1493,7 @@ def _f4(rows: Sequence[Row]) -> Rendered | None:
 # --------------------------------------------------------------------------
 
 #: Terminations at which the solver stopped on its budget, not on its gap:
-#: the key length is still a certified lower bound, only a looser one.
+#: the key length is still a lower bound, only a looser one.
 _STOPPED_ON_BUDGET = frozenset({"budget_exhausted", "max_iterations"})
 #: The routes as the literature names them.
 ROUTE_WORDS: Mapping[str, str] = {
@@ -1673,7 +1673,7 @@ def _f5(rows: Sequence[Row]) -> Rendered | None:
         "smaller than the mark.",
         _gap_sentence(list(cells.values())),
         "A ring marks a solve that stopped on its budget rather than its gap: the "
-        "rate is still a certified lower bound, only a looser one, so part of the "
+        "rate is still a lower bound, only a looser one, so part of the "
         "difference between the routes may be the solver's."
         if budget
         else "",

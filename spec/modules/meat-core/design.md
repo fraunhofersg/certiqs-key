@@ -161,8 +161,8 @@ to its solver.
    see decision 7. *(c)* Sector blocks are the operator type. *(d)* **Three
    tiers, and the strongest reached is the headline.** Every run reports the
    objective at the point the optimiser returned — a diagnostic, never a
-   bound — and, where the hypotheses held, the first-order lower bound, and
-   where its certified evaluation succeeds the certified number;
+   bound — and, where the hypotheses held, the floating-point bound, and
+   where its certified evaluation succeeds the reliable bound;
    `reported_tier` names which carries the claim. *What the estimate
    over-estimates is stated exactly, because the obvious answer is the wrong
    one*: what a run establishes of its point is membership in the
@@ -172,7 +172,7 @@ to its solver.
    (`PRINCIPLES.md` §10): the first-order bound formed again at a run's final
    points, from the declaration's exact data, with every step exact or
    rigorously enclosed (`frank-wolfe/req:certified-evaluation`). The search
-   stays in binary64, a run that cannot certify keeps its first-order number
+   stays in binary64, a run that cannot certify keeps its floating-point bound
    with the reasons, and no interval-arithmetic trust root is assumed: the
    ball-arithmetic library is implementation, held to review and tests, not a
    premise (`frank-wolfe/rem:certified-scope`).
@@ -248,7 +248,7 @@ to its solver.
      `frank-wolfe/req:verified-feasible-side`), the rounding of the binary64
      frame the constraint rows are built with being deducted.
      No claim assumes that the oracle's return reached the minimum
-     (`frank-wolfe/ass:lmo`); what the first-order number leaves unverified
+     (`frank-wolfe/ass:lmo`); what the floating-point bound leaves unverified
      is binary64 evaluation, named in `frank-wolfe/rem:fo-arithmetic`.
    - *The acceptance factor of an iterate is closed by construction, not
      checked.* The membership hypothesis of `frank-wolfe/thm:firstorder` is
@@ -346,7 +346,8 @@ Smaller decisions, each stated where it takes effect:
   rule): the (ε_PA + ε_EV)-security statement is empty there, and
   `cor:keylength-bound` (b) states the corner without claiming it. The
   alternative, reporting the length with a disclosure marker beside it, is
-  not taken: a record would still advertise a first-order key length whose
+  not taken: a record would still advertise a key length at the floating-point
+  bound whose
   security statement excludes nothing.
 
 ## Exact admission and the perturbation gap
@@ -585,11 +586,12 @@ as a whole where the cap is at most `min_model_pass_probability`, one half by
 default, that is where the model's own devices would fail the test at least as
 often as pass it. The cap is one number per run, read off a solve made before any
 order is evaluated, so a refused run spends no evaluation. No rounding floor
-on b is needed, for a reason the claims give: a certified b is a lower bound
-whatever its size (a certified b > 0 implies D_min > 0,
+on b is needed, for a reason the claims give: a certified bound b is a
+lower bound whatever its size (such a b > 0 implies D_min > 0,
 `prop:minimal-divergence` (iv)), so a refusal on it rests on a proven cap of
 at most τ, while a b at rounding level gives a cap near one and refuses
-nothing for τ < 1; a first-order b carries its tier into the decision, and a
+nothing for τ < 1; a b that is a floating-point bound carries its tier into
+the decision, and a
 refusal only withholds a key. As an observation of how far apart the two
 cases lie: on statistics a feasible state produces the value with every pair
 dropped is 0 and the sign of a bound near 0 is set by rounding, and on a
@@ -628,8 +630,8 @@ at its returned point, from above at every order at least α₀
 (`prop:minimal-divergence` (iv)), so the solve is made once per run, at α₀.
 It runs with the run's method, iteration cap and gap target, and with a fixed
 share of the wall budget of one evaluation of the run
-(`statistics_check_budget_share`, recorded with the solve): a first-order
-number is a lower bound at any effort, so a shorter solve can leave a
+(`statistics_check_budget_share`, recorded with the solve): the first-order
+bound is a lower bound at any effort, so a shorter solve can leave a
 mismatch unproven, an order then not withheld that a longer solve would
 withhold and the ceiling looser, but never an unsound bound, and a checked run then takes a bounded fraction more than its
 evaluations rather than up to twice as long. Its bound is formed whatever the

@@ -20,7 +20,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-from tests.support.report_records import as_first_order, refused_record, synthetic_table
+from tests.support.report_records import as_float_bound, refused_record, synthetic_table
 
 from certiqs_key.runs.report import (
     build_report,
@@ -268,13 +268,13 @@ def test_the_letter_a_is_in_the_glossary() -> None:
 
 
 def test_the_guarantee_says_whether_the_first_order_clause_applies() -> None:
-    certified = between(md(build_report(example("bbm92"))),
-                        'id="guarantee"', 'id="roles"')
-    assert TIER_CLAUSE["certified"] in certified
-    first_order = between(md(build_report(as_first_order(example("bbm92")))),
+    enclosed_bound = between(md(build_report(example("bbm92"))),
+                             'id="guarantee"', 'id="roles"')
+    assert TIER_CLAUSE["enclosed_bound"] in enclosed_bound
+    float_bound = between(md(build_report(as_float_bound(example("bbm92")))),
                           'id="guarantee"', 'id="roles"')
-    assert TIER_CLAUSE["first-order"] in first_order
-    assert TIER_CLAUSE["certified"] not in first_order
+    assert TIER_CLAUSE["float_bound"] in float_bound
+    assert TIER_CLAUSE["enclosed_bound"] not in float_bound
 
 
 def test_a_station_s_component_values_name_a_exact() -> None:
@@ -490,12 +490,12 @@ def test_the_reader_round_s_terms_are_in_the_glossary() -> None:
 # --------------------------------------------------------------------------
 
 
-def test_the_large_gap_line_claims_no_more_on_a_first_order_run() -> None:
-    page = md(build_report(as_first_order(example("decoy_bb84"))))
+def test_the_large_gap_line_claims_no_more_on_a_float_bound_run() -> None:
+    page = md(build_report(as_float_bound(example("decoy_bb84"))))
     considerations = between(page, 'id="considerations"', 'id="result"')
     assert "The key length is valid as it stands" not in considerations
     assert "Stopping early does not invalidate the key length" not in considerations
-    assert ("The guarantee's first-order clause still applies: the computed h_lb "
+    assert ("The guarantee's clause on h_lb still applies: the computed h_lb "
             "is not proved to lie below h_low") in considerations
 
 
@@ -511,7 +511,7 @@ def test_the_device_lead_promises_a_exact_for_every_value_not_every_row() -> Non
     assert "beside each such value the record ties to a receiver" not in device
 
 
-def test_the_certified_line_names_only_the_engine_premises_the_run_lists() -> None:
+def test_the_enclosed_bound_line_names_only_the_engine_premises_the_run_lists() -> None:
     qubit = between(md(build_report(example("bb84"))),
                     'id="considerations"', 'id="result"')
     assert "the premises the run lists remain." in qubit

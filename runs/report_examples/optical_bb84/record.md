@@ -1,6 +1,6 @@
 # Record excerpts
 
-Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id d300ee09b063617ea752273aa7cd803c3aada4b02ab0e8ef590c928d1aa68493. [Back to the report](report.md)
+Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id 2dfda354968b379dcd1f03ee97cee5baebf5d7eb396d99a5ff22a24845059206. [Back to the report](report.md)
 
 ## <a id="p-.payload.compiled"></a>/payload/compiled
 
@@ -1166,8 +1166,8 @@ gen, ok, err, mis, nc, mc
 | `alpha` | 1.05 |
 | `assumption_ids` | A-KEYREG, A-HASH, A-SEED, A-FIXED, A-CONFORM, A-AUTH, A-LAB, A-SRC, A-RHOM, A-SEQ |
 | `assumption_ledger` | key_register, pa_hash_family, post_processing_seeds, parameters_fixed_before_run, post_processing_as_analysed, classical_channel_authenticated, laboratory_sealed, laboratory_sealed, source_replacement_license, round_homogeneity_declaration, sequential_round_model |
-| `assurance_reason` | first_order_reported |
-| `backend/numpy` | 2.5.4 |
+| `assurance_reason` | float_bound_reported |
+| `backend/numpy` | 2.5.3 |
 | `backend/oracle/capabilities` | choi_form, complex_hermitian_psd, direct_sum_sectors, equality_rows, inequality_rows |
 | `backend/oracle/max_sector_dim` | — |
 | `backend/oracle/name` | qics-sector-choi |
@@ -1237,7 +1237,7 @@ gen, ok, err, mis, nc, mc
 | `certified/premises` | \[\] |
 | `certified/reasons` | \[\] |
 | `certified/resting_blocks` | \[\] |
-| `certified/seconds` | 0.03286329994443804 |
+| `certified/seconds` | 0.04482350000034785 |
 | `certified/status` | certified |
 | `certified/working_precision_bits` | 128 |
 | `choi_input_basis/t0/alice_dim` | 2 |
@@ -1315,8 +1315,8 @@ gen, ok, err, mis, nc, mc
 | `joint_solver/step_rule` | vanilla |
 | `joint_solver/warm_start` | — |
 | `key_length` | 1810 |
-| `key_length_reason` | certified_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; the first-order number and its key length are recorded beside it |
-| `key_length_reason_code` | certified_reported |
+| `key_length_reason` | enclosed_bound_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; h_lb and its key length are recorded beside it |
+| `key_length_reason_code` | enclosed_bound_reported |
 | `map_validation_report/alice_sectors` | t0 |
 | `map_validation_report/declaration_admitted_exactly` | true |
 | `map_validation_report/factor_labels` | f0 |
@@ -1328,8 +1328,8 @@ gen, ok, err, mis, nc, mc
 | `map_validation_report/hsupp_reference_band/relative_to` | the largest singular value of the pair's Kraus stack |
 | `map_validation_report/hsupp_reference_band/support_cutoff` | 1e-12 |
 | `mathematical_spec_version` | meat-core@1.28.0 |
-| `module_versions/meat-core` | 1.32.0 |
-| `module_versions/meat-core/frank-wolfe` | 0.19.0 |
+| `module_versions/meat-core` | 1.33.0 |
+| `module_versions/meat-core/frank-wolfe` | 0.20.0 |
 | `net_key_length` | 1810 |
 | `optimized_q/err` | 0.0 |
 | `optimized_q/gen` | 0.2438624428059873 |
@@ -1337,7 +1337,7 @@ gen, ok, err, mis, nc, mc
 | `optimized_q/mis` | 0.5040917381478704 |
 | `optimized_q/nc` | 0.0 |
 | `optimized_q/ok` | 0.25204581904614226 |
-| `optimizer_certificate` | an object of 18 fields (20,953 characters); not shown, see the record |
+| `optimizer_certificate` | an object of 18 fields (20,952 characters); not shown, see the record |
 | `oracle_diagnostics` | a list of 5 items (8,726 characters); not shown, see the record |
 | `per_iterate/0/acceptance_iterate_exact` | true |
 | `per_iterate/0/constraint_row_residual` | 0.0 |
@@ -1436,7 +1436,7 @@ gen, ok, err, mis, nc, mc
 | `predicted_statistics/nc` | 1.8770689607673717e-11 |
 | `predicted_statistics/ok` | 0.24999995036258355 |
 | `rate_per_round` | 0.181 |
-| `reason_text` | the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; the first-order number and its key length are recorded beside it |
+| `reason_text` | the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; h_lb and its key length are recorded beside it |
 | `reference_bracket/admission/admitted` | true |
 | `reference_bracket/admission/evaluation_only` | true |
 | `reference_bracket/admission/largest_radius` | 0 |
@@ -2087,31 +2087,31 @@ gen, ok, err, mis, nc, mc
 | Field | Value |
 | --- | --- |
 | `assessment_history/0/contributes` | true |
-| `assessment_history/0/elapsed_seconds` | 0.01806679996661842 |
+| `assessment_history/0/elapsed_seconds` | 0.04600670000218088 |
 | `assessment_history/0/objective` | 34.53677677483073 |
 | `assessment_history/0/raw_bracket` | -34.34556356931705 |
 | `assessment_history/0/raw_gap` | 68.88234034402467 |
 | `assessment_history/0/withdrawal` | — |
 | `assessment_history/1/contributes` | true |
-| `assessment_history/1/elapsed_seconds` | 0.07221729995217174 |
+| `assessment_history/1/elapsed_seconds` | 0.1364679000034812 |
 | `assessment_history/1/objective` | 0.2469226516575337 |
 | `assessment_history/1/raw_bracket` | -8.666993272802676 |
 | `assessment_history/1/raw_gap` | 8.9139159241914 |
 | `assessment_history/1/withdrawal` | — |
 | `assessment_history/2/contributes` | true |
-| `assessment_history/2/elapsed_seconds` | 0.1366082999156788 |
+| `assessment_history/2/elapsed_seconds` | 0.22036640000442276 |
 | `assessment_history/2/objective` | 0.2469225788904294 |
 | `assessment_history/2/raw_bracket` | -8.541862474195666 |
 | `assessment_history/2/raw_gap` | 8.788785053010287 |
 | `assessment_history/2/withdrawal` | — |
 | `assessment_history/3/contributes` | true |
-| `assessment_history/3/elapsed_seconds` | 0.1745744999498129 |
+| `assessment_history/3/elapsed_seconds` | 0.28098529999988386 |
 | `assessment_history/3/objective` | 0.24692250613293154 |
 | `assessment_history/3/raw_bracket` | 0.24680775880413588 |
 | `assessment_history/3/raw_gap` | 0.00011474732930447096 |
 | `assessment_history/3/withdrawal` | — |
 | `assessment_history/4/contributes` | true |
-| `assessment_history/4/elapsed_seconds` | 0.22331959998700768 |
+| `assessment_history/4/elapsed_seconds` | 0.34326570000121137 |
 | `assessment_history/4/objective` | 0.24692250613293154 |
 | `assessment_history/4/raw_bracket` | 0.24680775880413588 |
 | `assessment_history/4/raw_gap` | 0.00011474732930447096 |
@@ -2180,8 +2180,8 @@ gen, ok, err, mis, nc, mc
 | `max_iterations` | 5 |
 | `method` | fw |
 | `policy` | explicit-v1 |
-| `preparation_seconds` | 0.017785800155252218 |
-| `solver_seconds` | 0.2464410999091342 |
+| `preparation_seconds` | 0.02533459999540355 |
+| `solver_seconds` | 0.379030000003695 |
 | `termination` | budget_exhausted |
 
 *best_contributing_candidate/point/0/imag*

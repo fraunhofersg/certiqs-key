@@ -10,7 +10,7 @@ row), AND ONE REASON is named by TWO DIFFERENT ROWS --
 licensed-route Hermiticity row -- so the two counts do not determine each other.
 
 ``requested_assurance_unknown`` IS A REQUEST NAMING A VALUE THAT IS NOT ONE OF
-THE TIERS. The ladder is the three tiers of foundations/def:tiers, ``certified``
+THE TIERS. The ladder is the three tiers of foundations/def:tiers, ``enclosed_bound``
 among them (PRINCIPLES.md section 10), so there is no shelved rung for a request to
 name; the row is stated positively ("The requested assurance is one of the three tiers
 of foundations/def:tiers"), and anything else is refused with this reason.
@@ -19,7 +19,7 @@ THE ``certified_outer`` LINK STATUS IS NOT THAT TIER AND IS KEPT EVERYWHERE.
 It is the tag saying a squashing relation holds only up to an error term; this
 module refuses to emit it because no theorem of its own converts an error term
 into a security penalty, which is a different statement from the platform's
-``certified`` assurance tier. It lives in
+``enclosed_bound`` assurance tier. It lives in
 :class:`certiqs_key.domain.chain.LinkStatus`.
 
 THE CORE KEEPS A REGISTRY; A SUBMODULE ADDS ITS OWN ROW

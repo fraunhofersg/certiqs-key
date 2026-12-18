@@ -46,9 +46,10 @@ configuration carries it.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from fractions import Fraction
+from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -60,6 +61,7 @@ from certiqs_key.runs.errors import RunError, RunInputReason, RunInputValueError
 from certiqs_key.runs.inputs import (
     attach_input_preparation,
     attach_protocol_document,
+    error_bound_binary64,
     prepare_config_probabilities,
     prepare_probabilities,
 )
@@ -1035,13 +1037,19 @@ class _RunFields:
         )
         key = defaults.parameters
         self.alpha = _binary64(key.alpha, at("parameters", "alpha"))
-        self.eps_pa = _binary64(key.eps_pa, at("parameters", "eps_pa"))
-        self.eps_ev = _binary64(key.eps_ev, at("parameters", "eps_ev"))
+        self.eps_pa = _binary64(
+            key.eps_pa, at("parameters", "eps_pa"), error_bound_binary64
+        )
+        self.eps_ev = _binary64(
+            key.eps_ev, at("parameters", "eps_ev"), error_bound_binary64
+        )
         self.lambda_ec = _constant_int(key.lambda_ec, at("parameters", "lambda_ec"))
         self.extra: dict[str, Any] = {}
         if key.eps_auth is not None:
             self.extra["eps_auth"] = _binary64(
-                key.eps_auth, at("parameters", "eps_auth")
+                key.eps_auth,
+                at("parameters", "eps_auth"),
+                partial(error_bound_binary64, up=True),
             )
         if key.k_auth is not None:
             self.extra["k_auth"] = _constant_int(key.k_auth, at("parameters", "k_auth"))
@@ -1117,11 +1125,18 @@ def _constant_int(node: int | str, path: str) -> int:
     return int(value)
 
 
-def _binary64(node: int | str, path: str) -> float:
-    """Return a binary64 field: the value its literal denotes, correctly rounded."""
+def _binary64(
+    node: int | str, path: str, rounding: Callable[[Fraction], float] = float
+) -> float:
+    """Return a binary64 field: the value its literal denotes, rounded to nearest.
+
+    An error bound passes its own ``rounding``
+    (:func:`~certiqs_key.runs.inputs.error_bound_binary64`), since rounding one
+    the unsafe way weakens what the document promises.
+    """
     value = _constant(node, path)
     try:
-        return float(value)
+        return rounding(value)
     except OverflowError:
         raise RunInputValueError(
             f"{path}: {node!r} is outside the binary64 range",

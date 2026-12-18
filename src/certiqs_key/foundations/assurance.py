@@ -12,20 +12,24 @@ earns it.
 THE LADDER HAS THREE RUNGS
 ==========================
 spec/architecture.md 2.8 is the single statement of the ladder, and this enum
-is its machine-readable form (``foundations/def:tiers``).
+is its machine-readable form (``foundations/def:tiers``). A value is the tier's
+stable identifier, which names the computation; the label a reader sees is
+read from the term list (``tiers`` in ``certiqs_key/runs/report/glossary.yaml``)
+and written nowhere in code.
 
 * ``estimate`` -- the objective at the point the optimizer returned, reported
   as an estimate of the minimum of the objective and claimed as no bound
   (``foundations/def:tiers`` (i)); live, reported on every run.
-* ``first-order`` -- the solver's first-order lower bound on the minimum,
-  evaluated in binary64 (``def:tiers`` (ii)).
-* ``certified`` -- the same bound formed again from the declaration's data,
-  every step exact or rigorously enclosed (``def:tiers`` (iii)). No witness
-  apparatus accompanies it (PRINCIPLES.md section 10). A certified number is a
-  first-order number as well.
+* ``float_bound`` -- the solver's lower bound on the minimum, evaluated in
+  binary64 with no bound on its rounding error (``def:tiers`` (ii)).
+* ``enclosed_bound`` -- the same bound formed again from the
+  declaration's data, every step exact or rigorously enclosed (``def:tiers``
+  (iii)). No witness apparatus accompanies it (PRINCIPLES.md section 10).
 
-The tier is ACHIEVED, never requested; ``foundations/req:tiers`` reports the
-strongest tier reached as ``reported_tier``.
+The tiers are disjoint and ordered, ``estimate`` < ``float_bound`` <
+``enclosed_bound``. The tier is ACHIEVED, never requested;
+``foundations/req:tiers`` reports the strongest tier reached as
+``reported_tier``.
 """
 
 from __future__ import annotations
@@ -37,12 +41,13 @@ class Assurance(StrEnum):
     """The assurance tier of a ``meat-core`` result -- the ladder of 2.8.
 
     Three members, ordered from weakest to strongest, so that a reader of the
-    definition reads the ladder. See the module docstring; spec/architecture.md
+    definition reads the ladder. The member names are internal; the values
+    are the tiers' identifiers. See the module docstring; spec/architecture.md
     2.8 is the ladder's single statement.
 
     Implements ``foundations/def:tiers``.
     """
 
     ESTIMATE = "estimate"
-    FIRST_ORDER = "first-order"
-    CERTIFIED = "certified"
+    FLOAT_BOUND = "float_bound"
+    ENCLOSED_BOUND = "enclosed_bound"

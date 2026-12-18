@@ -66,7 +66,9 @@ def test_a_supplied_law_is_read_off_the_note_where_the_caller_does_not_say() -> 
 def _solved(b: F, calls: list[float]) -> Any:
     def solve(alpha_0: float) -> DivergenceBound:
         calls.append(alpha_0)
-        return DivergenceBound(alpha_0=alpha_0, bound=b, tier="certified", estimate=1.0)
+        return DivergenceBound(
+            alpha_0=alpha_0, bound=b, tier="enclosed_bound", estimate=1.0
+        )
 
     return solve
 
@@ -170,7 +172,7 @@ def _config() -> RunConfig:
 def _result(alpha: float) -> SliceResult:
     rate = SimpleNamespace(
         key_length=KEY, h_lb=1.0, h_low=1.0, reference_bracket=None,
-        rounds=N, alpha=alpha, key_length_reason_code="first_order_reported",
+        rounds=N, alpha=alpha, key_length_reason_code="float_bound_reported",
     )
     return SliceResult(
         compilation=None,  # type: ignore[arg-type]

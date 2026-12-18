@@ -1,4 +1,5 @@
-# The key-rate report's glossary and the intros of its assumption groups.
+# The key-rate report's glossary, the intros of its assumption groups and the
+# term list of the tiers of a reported key rate.
 #
 # WHY THIS EXISTS. Readers get stuck on terms the report uses without
 # defining them (nc, h_lb, carried, kept, ...); the definitions have one home,
@@ -20,11 +21,61 @@
 #
 # `categories` are the intros of the assumption groups (see the assumption groups): what
 # kind of evidence supports premises of that category, for a reader who maps
-# every premise to a test. A category may carry `intro_where_listed`: an intro
-# that replaces `intro` on the page of a record whose premises list the short
-# id it is keyed by, so that an older record is not told what its own premises
-# deny (an older record lists A-EVE-DIM, under which the analysis made no
-# claim about an attacker of unlimited memory).
+# every premise to a test.
+#
+# `tiers` is the term list of the tiers of a reported key rate
+# (foundations/def:tiers), weakest first, and the one home of their labels.
+# `id` is the machine identifier: it names the computation, stays fixed when a
+# label is renamed, and is all a run record or a report carries. `label` is
+# the display label, `short` its form before a noun ("the floating-point
+# number"), `article` the indefinite article of `label`, `text` its plain
+# definition (the 400-character rule above), and `deprecated` the labels the
+# tier carried before. The report's renderer and the MCP output read labels
+# from here (`certiqs_key.runs.report.glossary.tier_label`) and write none by
+# hand, so a rename is one edit of this list; a text under `terms` that names
+# a tier writes `{tier:<id>}` or, with the article, `{a tier:<id>}`, replaced
+# from this list when the glossary is read. The twelve tier macros of
+# spec/macros.tex (`\tierfloat`, `\Atierfloat`, ...) are its LaTeX copy:
+# tests/unit/test_tier_terms.py checks them against it, and finds a
+# deprecated label still naming a tier, or a current label written out by
+# hand in code or a claim body, anywhere in the tracked tree.
+
+tiers:
+  - id: estimate
+    label: estimate
+    short: estimate
+    article: an
+    text: >-
+      The weakest of the three tiers: the value of the objective at the point
+      the optimiser returned, an estimate of the minimum h_low that is claimed
+      as no bound. It is a diagnostic; no key length is computed from it.
+    see: foundations/def:tiers
+    deprecated: []
+  - id: float_bound
+    label: floating-point bound
+    short: floating-point
+    article: a
+    text: >-
+      The value, computed in floating-point arithmetic, of a lower bound on
+      h_low that a claim proves under the hypotheses it names (in a run, the
+      first-order bound h_lb). No claim bounds the rounding error of that
+      computation, so the number is a lower bound on h_low only on the premise
+      that the rounding does not carry it above h_low.
+    see: foundations/def:tiers
+    deprecated: [first-order]
+  - id: enclosed_bound
+    label: reliable bound
+    short: reliable
+    article: a
+    text: >-
+      The strongest tier: a lower bound on h_low that a claim proves, every
+      step from the declared data exact or rigorously enclosed. It rests on the
+      claims, the declaration's modelling premises and the code's correctness,
+      checked by review and tests, not stated as a premise. It is the certified
+      bound h_cert seen by the tier it is reported at, unless the record names
+      a reason that withholds the tier.
+    see: foundations/def:tiers
+    deprecated: [certified]
 
 categories:
   laboratory:
@@ -63,13 +114,6 @@ categories:
       detector-control premises, from testing the receiver under attack.
       No premise limits the size of the attacker's memory: the security
       statement holds against an attacker with memory of any size.
-    intro_where_listed:
-      A-EVE-DIM: >-
-        Premises about the attacker and what she can do. Evidence comes from
-        the authentication scheme's specification and implementation review
-        and, for detector-control premises, from testing the receiver under
-        attack. A-EVE-DIM is a modelling convention that asks nothing of your
-        devices.
   protocol-structure:
     heading: The protocol's structure
     intro: >-
@@ -109,9 +153,8 @@ categories:
       minimisations are not among them: the first-order bound uses a lower
       bound on each minimum verified in exact arithmetic. The floating-point
       arithmetic of the first-order bound itself is covered by no premise and
-      no bound on its numerical error; a certified run forms that bound again
-      with every step
-      exact or rigorously enclosed. Evidence for them comes from numerical
+      no bound on its numerical error; the certified evaluation forms that
+      bound again with every step exact or rigorously enclosed. Evidence for them comes from numerical
       testing and independent recomputation.
 
 terms:
@@ -238,13 +281,6 @@ terms:
       The secrecy error of privacy amplification: how far the key may be from
       uniformly random and independent of everything the attacker holds.
     see: meat-core/thm:keylength
-  - term: estimate
-    aliases: [estimate, Estimate of h_low]
-    text: >-
-      The value of the objective at the point the solver returned. It claims no
-      bound: that point is feasible only within a window, so the estimate need
-      not lie above the true minimum h_low. No key length is computed from it.
-    see: foundations/def:tiers
   - term: exact window
     optical: true
     aliases: [exact window, Exact window, exact_window]
@@ -261,23 +297,33 @@ terms:
       the ideal number of bits the code is assumed to leak.
     see: null
   - term: first-order bound
-    aliases: [first-order, first-order bound, reported tier]
+    aliases: [first-order bound, first-order lower bound]
     text: >-
-      A lower bound on h_low from the tangent planes of the objective at the
-      solver's steps. Its proof is exact, and the minima it uses are bounded
-      from below in exact arithmetic, not taken from the solver; its objective
-      and gradient are computed in floating point with no bound on their
-      numerical error. Stopping early makes it looser, not invalid. The key
-      length uses it where the run is not certified.
+      The lower bound on h_low that the solver takes from the tangent planes
+      of the objective at its steps (a linearisation). Its proof is exact, and
+      the minima it uses are bounded below in exact arithmetic, not taken from
+      the solver. Stopping early makes it looser, not invalid. The run
+      computes it in floating point (h_lb); the certified evaluation forms it
+      again, every step exact or enclosed (h_cert).
     see: meat-core/frank-wolfe/thm:firstorder
-  - term: certified bound
-    aliases: [certified, certified bound, certified tier, h_cert]
+  - term: reported tier
+    aliases: [reported tier]
     text: >-
-      The first-order bound formed again at the solver's final points from the
-      declared data, every arithmetic step exact or rigorously enclosed: a lower
-      bound on h_low that rests on the claims and the modelling premises and
-      on no premise about floating-point arithmetic. Where a run reaches it,
-      the key length is computed from it, exactly.
+      The strongest of the three tiers of a reported key rate that the run
+      reached, in the order {tier:estimate} below {tier:float_bound} below
+      {tier:enclosed_bound}: its number carries the run's claim, and a number
+      at a weaker tier is recorded beside it. Each tier has its own entry
+      here.
+    see: foundations/req:tiers
+  - term: certified bound
+    aliases: [certified bound, Certified bound, h_cert]
+    text: >-
+      The certified evaluation's output: the first-order bound formed again at
+      the solver's final points, every step from the declared data exact or
+      rigorously enclosed. Seen by its tier, the same number is reported as
+      {a tier:enclosed_bound} and gives the key length, exactly. Where a reason
+      in the record withholds that tier, h_cert is only recorded and the key
+      length comes from the {tier:float_bound}.
     see: meat-core/frank-wolfe/cor:certified-keylength
   - term: flag
     optical: true
@@ -300,12 +346,12 @@ terms:
       The first-order lower bound on h_low: the best bound over the steps that
       passed the first-order checks. It is proved in exact arithmetic, its
       linear minima bounded exactly, and computed in floating point, so a
-      computed h_lb can exceed h_low. A first-order run computes its key length
-      from max{0, h_lb}; a certified run computes it from the certified bound
-      h_cert and records h_lb beside it.
+      computed h_lb can exceed h_low. The key length is computed from
+      max{0, h_lb}, or, on a run whose certified evaluation sets the tier,
+      from h_cert, with h_lb recorded beside it.
     see: meat-core/frank-wolfe/thm:firstorder
   - term: h_low
-    aliases: [h_low]
+    aliases: [h_low, Estimate of h_low]
     text: >-
       A lower bound on the attacker's per-round uncertainty about the raw key,
       at the chosen α, over every attack compatible with your devices and with

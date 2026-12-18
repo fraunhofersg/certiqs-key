@@ -1,7 +1,7 @@
 """The whole pipeline on a NON-SINGLETON acceptance set.
 
 The exit condition of the polytope acceptance-oracle band (spec/architecture.md 6):
-a bundle on disk in, a ``certified`` ``KeyRateResult`` out, with the polytope
+a bundle on disk in, an ``enclosed_bound`` ``KeyRateResult`` out, with the polytope
 minimum in place. The ``q`` block of the Frank-Wolfe direction moves on this run,
 so the JOINT ``(q, omega)`` optimization Eq. ``eq:hlow-def`` asks for is
 exercised in ``q`` as well as in ``omega``.
@@ -92,7 +92,7 @@ def test_a_polytope_declaration_survives_the_disk_and_reaches_its_infimum(
     # passing by landing on a degenerate answer.
     assert result.h_low > 0.2
     assert result.key_length is not None and result.key_length > 0
-    # The certified tier where the ball arithmetic is installed: the
+    # The enclosed_bound tier where the ball arithmetic is installed: the
     # polytope's exact acceptance minimum is decided exactly.
     assert result.assurance is BRACKET_TIER
 
@@ -156,43 +156,43 @@ def test_the_run_actually_moves_q(tmp_path: Path) -> None:
 
 @pytest.mark.contract
 @pytest.mark.oracle
-def test_a_certified_run_on_a_polytope_acceptance_set(tmp_path: Path) -> None:
-    """The band's exit condition: ``certified``, with the polytope minimum in it.
+def test_an_enclosed_bound_run_on_a_polytope_acceptance_set(tmp_path: Path) -> None:
+    """The band's exit condition: ``enclosed_bound``, with the polytope minimum in it.
 
-    Everything the 0.4.0 band asserted of a certified run, on a declaration
+    Everything the 0.4.0 band asserted of an enclosed_bound run, on a declaration
     whose acceptance side now goes through instantiation (b) of Remark
     ``rem:acc-side`` -- the dual bound and its componentwise check -- rather
     than through the singleton evaluation.
     """
     bundle = round_trip(polytope_toy(), tmp_path / "bundle")
     estimate = solve_bundle(bundle, oracle_instance(), compiled=COMPILED)
-    certified = solve_bundle(
+    enclosed_bound = solve_bundle(
         bundle, oracle_instance(), compiled=COMPILED
     )
-    assert certified.h_low == pytest.approx(estimate.h_low, abs=1e-15)
-    assert certified.assurance is BRACKET_TIER  # certified where installed
-    assert certified.certificate["assurance_reason"] == "first_order_reported"
-    assert certified.h_lb is not None
+    assert enclosed_bound.h_low == pytest.approx(estimate.h_low, abs=1e-15)
+    assert enclosed_bound.assurance is BRACKET_TIER  # certified where installed
+    assert enclosed_bound.certificate["assurance_reason"] == "float_bound_reported"
+    assert enclosed_bound.h_lb is not None
     # Theorem thm:firstorder, the whole content: h_lb <= h_low IN EXACT REAL
     # ARITHMETIC under Assumption ass:lmo. The comparison below is a
     # DIAGNOSTIC and never an assertion (Section 2.2), which is why it is
     # written with the solver residual and not as a bare inequality.
-    assert certified.h_lb <= certified.h_low + STEP_CAP_RESIDUAL
-    assert certified.h_lb == pytest.approx(
+    assert enclosed_bound.h_lb <= enclosed_bound.h_low + STEP_CAP_RESIDUAL
+    assert enclosed_bound.h_lb == pytest.approx(
         POLYTOPE_H_LOW_AT_ALPHA_1_5, abs=STEP_CAP_RESIDUAL
     )
-    assert certified.key_length is not None and estimate.key_length is not None
-    assert 0 < certified.key_length <= estimate.key_length
+    assert enclosed_bound.key_length is not None and estimate.key_length is not None
+    assert 0 < enclosed_bound.key_length <= estimate.key_length
     # The length's corollary: the certified one where the run certifies
     # (frank-wolfe/cor:certified-keylength).
     corollary = (
         "cor:certified-keylength"
-        if certified.certified["status"] == "certified"
+        if enclosed_bound.certified["status"] == "certified"
         else "cor:fo-keylength"
     )
-    assert corollary in certified.key_length_reason
+    assert corollary in enclosed_bound.key_length_reason
 
-    payload = certified.as_payload()
+    payload = enclosed_bound.as_payload()
     # THE PER-ITERATE BRACKET RECORD REPLACES THE WITNESS PAYLOAD (Section
     # 2.2). The acceptance side is not a witness a record carries: it is
     # DISCHARGED BY CONSTRUCTION on the exact island (Remark rem:acc-side), and
@@ -300,7 +300,7 @@ def test_a_set_forcing_a_zero_weight_runs_and_behaves_as_the_zero_frequency_does
     the declared ``Chat``. def:admissible-acceptance-set admits exactly that, and
     Theorem ``thm:firstorder`` states (H-POS) on ``Chat_acc`` rather than on ``Chat``
     for this case by name: on ``Chat`` the hypothesis "would be UNSATISFIABLE
-    whenever ``Chat_acc`` is a proper subset ... so that the `first-order` rung
+    whenever ``Chat_acc`` is a proper subset ... so that the `float_bound` rung
     would be unreachable for a whole class of declarations for no mathematical
     reason". Lemma ``lem:fo-khyp`` (iii) -- claim C22b -- is that weakening,
     and it restricts the two gradient sums to the same set.
@@ -343,7 +343,7 @@ def test_a_set_forcing_a_zero_weight_runs_and_behaves_as_the_zero_frequency_does
     for result in results:
         assert result.h_lb is not None
         assert result.reported_tier is BRACKET_TIER  # certified where installed
-        assert result.certificate["assurance_reason"] == "first_order_reported"
+        assert result.certificate["assurance_reason"] == "float_bound_reported"
         # The coordinate outside Chat_acc sits at exactly 0 and the run does
         # not withdraw on it: lem:fo-khyp (i) makes that the only value it can
         # take at any point of the declared set.

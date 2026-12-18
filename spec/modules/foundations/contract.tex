@@ -3,7 +3,7 @@
 % Produced by harness/assemble_contract.py from module.yaml and claims/*.tex.
 % Edit the claim files and regenerate; `--check` fails if this file is stale.
 \documentclass[11pt,a4paper]{article}
-\pdftrailerid{8b6cdc98a5857da074bac55960e81d65}
+\pdftrailerid{a920521d96e3b5ca6ad8661e982fe3f0}
 %% --- 1. Mathematics (order matters: physics after braket wins \ket, \tr) ---
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -309,7 +309,7 @@
 \newcommand{\termdef}[2]{\hypertarget{#1}{}\emph{#2}\index{#2}}
 \newcommand{\termref}[2]{\hyperlink{#1}{#2}}
 \newcommand{\exttermref}[3]{\hyperref{#1}{}{#2}{#3}}
-\hypersetup{pdftitle={Foundations: quantum-information preliminaries, number model, exact admissibility and emission -- contract 0.12.0}}
+\hypersetup{pdftitle={Foundations: quantum-information preliminaries, number model, exact admissibility and emission -- contract 0.13.0}}
 
 % Claims of other contracts cited here (\xref, [[...]]).
 \DeclareXref{meat-core/ass:fixed}{Assumption}{Protocol parameters fixed before the run}{../meat-core/contract.pdf}
@@ -327,7 +327,7 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Foundations: quantum-information preliminaries, number model, exact admissibility and emission}\\[4pt]
-{\large Contract, version 0.12.0}
+{\large Contract, version 0.13.0}
 \end{center}
 \begin{overview}
 The foundations module states the arithmetic every other module relies on, and none of its mathematics is specific to a protocol; one emission rule names the data of a protocol declaration it binds. A \termref{term-declared-value}{declared value} is a binary64 number and denotes exactly the dyadic rational it is; a sum is accumulated in a \termref{term-declared-order}{declared order} and \termref{term-rounds-nowhere}{rounds nowhere} when each of its binary64 additions is exact, which makes it the exact sum (\hyperlink{claim-foundations/lem:exact-accumulation}{Lemma~\ref*{lem:exact-accumulation}}). A declared operator family is \termref{term-exactly-admissible}{exactly admissible} for a \termref{term-sector-map}{sector map} when it is exactly Hermitian, positive and complete, with a completeness sum that rounds nowhere (\hyperlink{claim-foundations/def:exact-admissibility}{Definition~\ref*{def:exact-admissibility}}). The requirements say who establishes this: declared operator data are exactly admissible at every \termref{term-module-boundary}{module boundary} (\hyperlink{claim-foundations/req:boundary-admission}{Requirement~\ref*{req:boundary-admission}}), every consumer decides its predicates exactly and refuses otherwise, and a producer verifies what it emits before emitting it (\hyperlink{claim-foundations/req:exact-emission}{Requirement~\ref*{req:exact-emission}}). One \termref{term-declared-tolerance}{declared tolerance} per instance bounds only how far an instance may move its own declaration, only a declarer snaps its data onto its lattice, and a snap of a measurement family keeps the blocks known exactly on the lattice and moves the others by one fidelity-first procedure that revives no zero (\hyperlink{claim-foundations/req:snap-reference}{Requirement~\ref*{req:snap-reference}}). A moved block is related to its model by no claim, so a run evaluates it off its snap, with the reference handed beside the snap in its place (\hyperlink{claim-foundations/def:evaluated-off-snap}{Definition~\ref*{def:evaluated-off-snap}}), or rests there on a named assumption (\hyperlink{claim-foundations/ass:snapped-measurement}{Assumption~\ref*{ass:snapped-measurement}}) unless it declares the strict option that refuses it; the module fixes the \termref{term-exact-island}{exact island}, the bounds that carry a least eigenvalue, a rank and a matrix function across an enclosure, and the three tiers of a reported key rate. Beside the arithmetic it states the \termref{term-round-model}{round model}, with its \termref{term-attack-set}{attack sets} and the round homogeneity the modules' round assumptions assert, and the quantum-information preliminaries the entropy optimisation is written in: pinching, the sandwiched R\'enyi divergence and its conditional entropies, the classical divergences and the quantum relative entropy, the extended divergence kernel (\hyperlink{claim-foundations/lem:kernel}{Lemma~\ref*{lem:kernel}}), the bound by which pinching lowers the trace power (\hyperlink{claim-foundations/lem:pinchmono}{Lemma~\ref*{lem:pinchmono}}), and two published results on pinched trace powers (\hyperlink{claim-foundations/fact:pinch-id}{Fact~\ref*{fact:pinch-id}}, \hyperlink{claim-foundations/fact:concavity}{Fact~\ref*{fact:concavity}}). The module's main claims are \hyperlink{claim-foundations/lem:exact-accumulation}{Lemma~\ref*{lem:exact-accumulation}}, \hyperlink{claim-foundations/def:exact-admissibility}{Definition~\ref*{def:exact-admissibility}} and \hyperlink{claim-foundations/req:boundary-admission}{Requirement~\ref*{req:boundary-admission}} on the side of the arithmetic, and \hyperlink{claim-foundations/lem:kernel}{Lemma~\ref*{lem:kernel}} and \hyperlink{claim-foundations/lem:pinchmono}{Lemma~\ref*{lem:pinchmono}} on the side of the entropy optimisation. It reads nothing from another module, and the strengthenings of exact admissibility that a module states for its own data, such as a declared lattice or conditions on Alice's data, stay with that module.
@@ -336,7 +336,7 @@ The foundations module states the arithmetic every other module relies on, and n
 \noindent{\small\textcolor{nnGrey}{\itshape Grey text}, here and throughout, is non-normative: it explains, and nothing in it is assumed or proved.}
 
 \smallskip
-\noindent{\small The \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/spec/modules/foundations/design.md}{design notes} (non-normative) explain why the module is built as it is and draw its processing flowchart. The dependencies between the sections are drawn in \href{graphs/overview.svg}{the section dependency matrix}, and \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/spec/modules/foundations/graphs/README.md}{the graph index} opens every section's dependency graph. The \href{digest.pdf}{statements digest} holds every definition, assumption, result and requirement without the proofs. \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/harness/contract-reading.md}{How to read a contract} explains this layout and its links.}
+\noindent{\small The \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/spec/modules/foundations/design.md}{design notes} (non-normative) explain why the module is built as it is and draw its processing flowchart. The dependencies between the sections are drawn in \href{graphs/overview.svg}{the section dependency matrix}, and \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/spec/modules/foundations/graphs/README.md}{the graph index} opens every section's dependency graph. The \href{digest.pdf}{statements digest} holds every definition, assumption, result and requirement without the proofs. \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/harness/contract-reading.md}{How to read a contract} explains this layout and its links.}
 
 {\small\tableofcontents}
 
@@ -416,8 +416,6 @@ Term & Meaning & Defined in\\
 \addlinespace[2pt]
 \termref{term-block-list}{block list} & one square complex matrix per block of a sector map, of that block's dimension, identified with their direct sum & \mref{Definition}{def:sector-map}\\
 \addlinespace[2pt]
-\termref{term-certified}{certified} & the tier of a lower bound on the minimum of the objective of a declaration, formed with every arithmetic step from that declaration's data exact or rigorously enclosed, so that none of its hypotheses concerns arithmetic & \mref{Definition}{def:tiers}\\
-\addlinespace[2pt]
 \termref{term-computed-object}{computed object} & an object a module computes itself in the course of a computation, such as an iterate of an optimiser; it is not declared data & \mref{Definition}{def:declared-data}\\
 \addlinespace[2pt]
 \termref{term-computed-sequential-sum}{computed sequential sum} & the left-to-right accumulation of a finite sequence from zero with every addition rounded by fl, entrywise, with no re-ordering and no re-association & \mref{Definition}{def:declared-order}\\
@@ -450,7 +448,7 @@ Term & Meaning & Defined in\\
 \addlinespace[2pt]
 \termref{term-factor-enclosure}{factor enclosure} & a matrix box of columns together with an exact positive diagonal core, such that the matrix is the product of a matrix L the box contains, the core and the adjoint of L & \mref{Definition}{def:factor-enclosure}\\
 \addlinespace[2pt]
-\termref{term-first-order}{first-order} & the tier of a key-rate number that is a lower bound on the minimum of the objective, established by a claim under hypotheses that claim names & \mref{Definition}{def:tiers}\\
+\termref{term-floating-point-bound}{floating-point bound} & the tier of a key-rate number that is the value, computed with some arithmetic step in floating point whose rounding no claim bounds, of a lower bound on the minimum of the objective that a claim establishes under hypotheses that claim names & \mref{Definition}{def:tiers}\\
 \addlinespace[2pt]
 \termref{term-handed-reference}{handed reference} & a reference of a snapped measurement family that its declarer passes, with its centres and radii and unaltered, to every consumer of the snap & \mref{Definition}{def:evaluated-off-snap}\\
 \addlinespace[2pt]
@@ -478,9 +476,11 @@ Term & Meaning & Defined in\\
 \addlinespace[2pt]
 \termref{term-reference}{reference} & a family of Hermitian positive semidefinite block lists complete at the constant on every block, read together with an entrywise enclosure of every block of every element & \mref{Definition}{def:exact-reference}\\
 \addlinespace[2pt]
+\termref{term-reliable-bound}{reliable bound} & the tier of a lower bound on the minimum of the objective of a declaration, formed with every arithmetic step from that declaration's data exact or rigorously enclosed, so that none of its hypotheses concerns arithmetic & \mref{Definition}{def:tiers}\\
+\addlinespace[2pt]
 \termref{term-residual-family}{residual family} & on a block with weight q, the family (G \ensuremath{-} (1\ensuremath{-}q)F)/q where q is positive, and G itself where q is zero & \mref{Definition}{def:domination}\\
 \addlinespace[2pt]
-\termref{term-rigorously-enclosed}{rigorously enclosed} & said of a computation each of whose operations returns a set of numbers, such as an interval or a ball, containing the exact result of the operation at every value its inputs' sets contain & \mref{Definition}{def:tiers}\\
+\termref{term-rigorously-enclosed}{rigorously enclosed} & said of a computation each of whose operations returns a set of numbers, such as an interval, a ball or a half-line, containing the exact result of the operation at every value its inputs' sets contain & \mref{Definition}{def:tiers}\\
 \addlinespace[2pt]
 \termref{term-round-model}{round model} & n rounds of a per-round system S, with the attack sequences and attack sets below & \mref{Definition}{def:round-model}\\
 \addlinespace[2pt]
@@ -502,7 +502,7 @@ Term & Meaning & Defined in\\
 \addlinespace[2pt]
 \termref{term-supplier}{supplier} & a module whose own claims decide their conditions on the data it reads or emits in floating point, at slacks an instance declares to it, rather than exactly & \mref{Definition}{def:declared-data}\\
 \addlinespace[2pt]
-\termref{term-tier}{tier} & one of three labels, estimate, first-order or certified, that a reported key-rate number carries & \mref{Definition}{def:tiers}\\
+\termref{term-tier}{tier} & one of the three labels a reported key-rate number carries, saying whether it is claimed as a bound and whether the arithmetic that formed it bounds its own rounding & \mref{Definition}{def:tiers}\\
 \addlinespace[2pt]
 \exttermref{../transmitter/contract.pdf}{term-trusted-source-mode}{trusted-source mode} & The source mode in which Alice's retained system never reaches the adversary, with a declared marginal and, above dimension one, a certificate. & \extref{../transmitter/contract.pdf}{transmitter/def:source-spec}\\
 \addlinespace[2pt]
@@ -562,7 +562,7 @@ having norm at most $\|X\|$.
 \claimmeta{\metalabel{Used by}\mref{Lem.}{lem:pinchmono}, \mref{Fact}{fact:pinch-id}, \mref{Def.}{def:round-model}, \extref{../meat-core/contract.pdf}{meat-core/lem:b-derivative}, \extref{../meat-core/contract.pdf}{meat-core/lem:kraus-freedom}, \extref{../meat-core/contract.pdf}{meat-core/prop:a-neutral}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/meat_core/objective/linalg.py}{certiqs_key.meat_core.objective.linalg:pinch}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/meat_core/objective/linalg.py}{certiqs_key.meat_core.objective.linalg:pinch}}
 
 % claim foundations/def:renyi
 \claimsummary{foundations/def:renyi}{The sandwiched R\'enyi divergence of order \ensuremath{\alpha} \textgreater{} 1 and the two conditional entropies it induces, one at the fixed marginal and one optimised over the marginal, in bits. The fixed-marginal entropy is no larger, so substituting it inside a lower bound is conservative, and the reverse substitution is not.}
@@ -609,7 +609,7 @@ conservative, and the reverse is not.
 \claimmeta{\metalabel{Used by}\mref{Fact}{fact:pinch-id}, \extref{../meat-core/contract.pdf}{meat-core/fact:meat}, \extref{../meat-core/contract.pdf}{meat-core/lem:purifier-indep}, \extref{../meat-core/contract.pdf}{meat-core/prop:value-range}, \extref{../meat-core/contract.pdf}{meat-core/rem:alpha-domain}, \extref{../meat-core/contract.pdf}{meat-core/rem:losses}, \extref{../meat-core/contract.pdf}{meat-core/thm:accumulated-entropy}, \extref{../meat-core/contract.pdf}{meat-core/thm:keylength}, \extref{../meat-core/contract.pdf}{meat-core/thm:reduction}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/meat_core/objective/linalg.py}{certiqs_key.meat_core.objective.linalg:psd_trace_power}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/meat_core/objective/linalg.py}{certiqs_key.meat_core.objective.linalg:psd_trace_power}}
 
 % claim foundations/def:kl
 \claimsummary{foundations/def:kl}{The base-2 Kullback\textendash{}Leibler and R\'enyi divergences of probability vectors and the quantum relative entropy, with their conventions at zero. The Kullback\textendash{}Leibler divergence, the statistics penalty of the MEAT objective, is non-negative and vanishes only at equal vectors.}
@@ -645,7 +645,7 @@ $\sfD(\mathbf q\|\mathbf q)=0$ term by term.
 \claimmeta{\metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/cor:drop-program}, \extref{../meat-core/contract.pdf}{meat-core/def:feasible}, \extref{../meat-core/contract.pdf}{meat-core/fact:meat}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/cor:fo-dropped}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/lem:certified-bracket}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/lem:fo-khyp}, \extref{../meat-core/contract.pdf}{meat-core/lem:objective-homogeneous}, \extref{../meat-core/contract.pdf}{meat-core/prop:drop-bound}, \extref{../meat-core/contract.pdf}{meat-core/prop:minimal-divergence}, \extref{../meat-core/contract.pdf}{meat-core/prop:model-pass-bound}, \extref{../meat-core/contract.pdf}{meat-core/prop:optol-nobound}, \extref{../meat-core/contract.pdf}{meat-core/prop:value-range}, \extref{../meat-core/contract.pdf}{meat-core/thm:accumulated-entropy}, \extref{../meat-core/contract.pdf}{meat-core/thm:oracle}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/kernel.py}{certiqs_key.foundations.kernel:divergence_kernel}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/kernel.py}{certiqs_key.foundations.kernel:divergence_kernel}}
 
 % (The classical Renyi divergence D_alpha is defined above for completeness
 % of the divergence family. No claim uses it: the MEAT penalty term is the
@@ -665,8 +665,8 @@ convex and lower semicontinuous, and non-increasing in $v$.
 \claimmeta{\metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/cor:drop-program}, \extref{../meat-core/contract.pdf}{meat-core/prop:a-neutral}, \extref{../meat-core/contract.pdf}{meat-core/prop:drop-bound}, \extref{../meat-core/contract.pdf}{meat-core/prop:model-pass-bound}, \extref{../meat-core/contract.pdf}{meat-core/thm:convexity}, \extref{../meat-core/contract.pdf}{meat-core/thm:oracle}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/kernel.py}{certiqs_key.foundations.kernel:divergence_kernel}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry.py}{registry.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/kernel.py}{certiqs_key.foundations.kernel:divergence_kernel}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry.py}{registry.py}}
 
 \begin{proof}
 $d$ is the closed perspective of $g(t)=t\log_2t$ (with $g(0)=0$), i.e.\
@@ -718,8 +718,8 @@ $\cZ(\tau)=\tau$.
 \metasep \metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/cor:f-nonpos}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/prop:relaxed-set-properties}, \extref{../meat-core/contract.pdf}{meat-core/thm:branch-formula}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/meat_core/objective/branch.py}{certiqs_key.meat_core.objective.branch:trace_power_pinched}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry.py}{registry.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/meat_core/objective/branch.py}{certiqs_key.meat_core.objective.branch:trace_power_pinched}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry.py}{registry.py}}
 
 \begin{proof}
 \emph{Step 1 (pinching as a unitary mixture).} With
@@ -804,7 +804,7 @@ claim that uses this fact invokes.
 \metasep \metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/thm:branch-formula}
 \metasep published in \cite[{Thm. 8, Eq. (59)}]{kamin2025renyi}
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry.py}{registry.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry.py}{registry.py}}
 
 % claim foundations/fact:concavity
 \claimsummary{foundations/fact:concavity}{The pinched trace-power functional is concave on subnormalised states for every parameter in [0, 1]. This is the analytic ingredient behind the convexity of the engine's objective.}
@@ -820,7 +820,7 @@ $\alpha'\in[0,1]$.
 \claimmeta{\metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/cor:concavity}, \extref{../meat-core/contract.pdf}{meat-core/lem:cone-concavity}, \extref{../meat-core/contract.pdf}{meat-core/thm:gradient}
 \metasep published in \cite[{App. F.1, Thm. 24}]{kamin2025renyi}
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry.py}{registry.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry.py}{registry.py}}
 
 \section{The round model}\label{group-foundations/def:round-model}
 \sectionintro{A run of n rounds is attacked by a sequence of channels, one per round, each delivering the per-round system, with Alice's system too where the adversary supplies it, and carrying Eve's memory forward. A list of operator constraints restricts each round's channel by adjoint conditions, which cut out an \termref{term-attack-set}{attack set}, with a stronger condition for an entry scoped to one factor of a product system. A register of any dimension, such as an adversary's memory, is approximated by compressing it onto a finite-dimensional subspace, at a cost in trace norm that the state's weight outside the subspace bounds and that adds along a sequence of channels (\hyperlink{claim-foundations/lem:register-compression}{Lemma~\ref*{lem:register-compression}}). The \termref{term-round-model}{round model} is stated once for a generic per-round system, and the modules that analyse a protocol instantiate it at their own systems. A family of objects describing a round is round-homogeneous when the same objects describe every round and every round behaves as they describe whatever the other rounds do, so no device has memory across rounds; the modules' round assumptions assert it, or its sameness clause alone where they say so, of their own families.}
@@ -1274,7 +1274,7 @@ entry, and a trace-norm limit of positive operators is positive.
 \claimmeta{\metalabel{Used by}\mref{Lem.}{lem:binary64-lattice}, \mref{Def.}{def:declared-order}, \mref{Lem.}{lem:exact-accumulation}, \mref{Rem.}{rem:summation-order}, \mref{Def.}{def:declared-data}, \mref{Def.}{def:exact-admissibility}, \mref{Rem.}{rem:computed-completeness}, \mref{Def.}{def:tolerance}, \mref{Def.}{def:exact-reference}, \mref{Def.}{def:snap}, \mref{Req.}{req:snap-reference}, \mref{Req.}{req:declared-lattice}, \mref{Req.}{req:rounding-direction}, \mref{Req.}{req:exact-island}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/def:exact}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/lem:weighted-factor}, \extref{../receiver/contract.pdf}{receiver/def:complex-enclosure}, \extref{../receiver/contract.pdf}{receiver/def:exact-route}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/cor:exact-dark-composed}, \extref{../receiver/contract.pdf}{receiver/req:exact-route-decision}, \extref{../receiver/contract.pdf}{receiver/thm:exact-and-evaluated}, \extref{../reductions/contract.pdf}{reductions/def:exactadm}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/exact.py}{certiqs_key.foundations.exact:scalar_is_binary64}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/exact.py}{certiqs_key.foundations.exact:scalar_is_binary64}}
 
 % claim foundations/lem:binary64-lattice
 \claimsummary{foundations/lem:binary64-lattice}{Every lattice value at an exponent k \ensuremath{\le} 53 is a binary64 number, and between two consecutive powers of two the binary64 numbers are the multiples of one power of two, in [1/2, 1) those of two to the power \ensuremath{-}53. Representability of a declared entry is therefore a divisibility condition.}
@@ -1368,7 +1368,7 @@ one of the sequences above.
 \metasep \metalabel{Used by}\mref{Lem.}{lem:exact-accumulation}, \mref{Rem.}{rem:summation-order}, \mref{Def.}{def:exact-admissibility}, \mref{Def.}{def:snap}, \mref{Req.}{req:boundary-admission}, \mref{Req.}{req:declared-order}, \mref{Req.}{req:exact-emission}, \extref{../meat-core/contract.pdf}{meat-core/def:declaration}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/exact.py}{certiqs_key.foundations.exact:sum_in_declared_order}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/exact.py}{certiqs_key.foundations.exact:sum_in_declared_order}}
 
 % claim foundations/lem:exact-accumulation
 \claimsummary{foundations/lem:exact-accumulation}{A sequential sum rounds nowhere exactly when every exact partial sum is a binary64 number, and then the computed sum equals the exact sum at every step. A predicate stated on such a sum is a predicate on the declared values themselves.}
@@ -1530,7 +1530,7 @@ $\sum_{j\in J}X^{(s)}_j=c\,\idon{d_s}$ for every $s$.
 \claimmeta{\metalabel{Used by}\mref{Def.}{def:exact-admissibility}, \mref{Def.}{def:tolerance}, \mref{Def.}{def:exact-reference}, \mref{Def.}{def:snap}, \mref{Def.}{def:evaluated-off-snap}, \mref{Def.}{def:domination}, \mref{Lem.}{lem:domination}, \mref{Ass.}{ass:snapped-measurement}, \mref{Req.}{req:support-safe-snap}, \mref{Req.}{req:exact-emission}, \extref{../meat-core/contract.pdf}{meat-core/thm:choi}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/cor:exact-dark-composed}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}, \extref{../receiver/contract.pdf}{receiver/thm:enclosed-blocks}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/blocks.py}{certiqs_key.foundations.blocks:SectorStructure}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/blocks.py}{certiqs_key.foundations.blocks:SectorStructure}}
 
 % claim foundations/def:exact-admissibility
 \claimsummary{foundations/def:exact-admissibility}{A declared operator family is exactly admissible for a sector map with constant c when (T) its own sector map agrees, (H) every block is exactly Hermitian, (P) positive, (C) it sums to c times the identity and (S) its declared-order sum rounds nowhere. Each is a property of the declared numbers.}
@@ -1593,7 +1593,7 @@ computed sum equals $c\,\idon{d_s}$ on every block.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:computed-completeness}, \mref{Def.}{def:snap}, \mref{Def.}{def:exact-island}, \mref{Req.}{req:boundary-admission}, \mref{Req.}{req:snap-reference}, \mref{Req.}{req:support-safe-snap}, \mref{Req.}{req:exact-emission}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/def:exact}, \extref{../reductions/contract.pdf}{reductions/def:exactadm}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/exact_admission.py}{certiqs_key.foundations.exact_admission:admit_family_exact}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/exact_admission.py}{certiqs_key.foundations.exact_admission:admit_family_exact}}
 
 % claim foundations/rem:computed-completeness
 \claimsummary{foundations/rem:computed-completeness}{Three positive binary64 numbers can have computed sum exactly one while their true sum exceeds one. A completeness test on the computed sum alone would admit them, which is why the rounds-nowhere condition belongs to exact admissibility.}
@@ -1777,7 +1777,7 @@ exactly the dyadic rational it is (Definition~\ref{def:binary64}\,(iii)).
 \metasep \metalabel{Used by}\mref{Def.}{def:factor-enclosure}, \mref{Def.}{def:snap}, \mref{Lem.}{lem:recentred-enclosure}, \mref{Def.}{def:evaluated-off-snap}, \mref{Rem.}{rem:noise-floor}, \mref{Def.}{def:exact-island}, \mref{Cor.}{cor:least-eigenvalue-over-enclosure}, \mref{Ass.}{ass:snapped-measurement}, \mref{Req.}{req:declared-tolerance}, \mref{Req.}{req:who-snaps}, \mref{Req.}{req:snap-reference}, \mref{Req.}{req:support-safe-snap}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/lem:certified-bracket-enclosed}, \extref{../meat-core/contract.pdf}{meat-core/req:companion-admission}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/cor:exact-dark-composed}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:snap-fix}, \extref{../receiver/contract.pdf}{receiver/lem:enclosure-arithmetic}, \extref{../receiver/contract.pdf}{receiver/req:rigorous-weight}, \extref{../receiver/contract.pdf}{receiver/thm:enclosed-blocks}, \extref{../receiver/contract.pdf}{receiver/thm:exact-and-evaluated}, \extref{../receiver/contract.pdf}{receiver/thm:exact-blocks}, \extref{../reductions/contract.pdf}{reductions/cor:reference-companion}, \extref{../reductions/contract.pdf}{reductions/def:emitnorm}, \extref{../reductions/contract.pdf}{reductions/wpfss/prop:precomposed-blocks}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/reference.py}{certiqs_key.foundations.reference:Reference}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/reference.py}{certiqs_key.foundations.reference:Reference}}
 
 % claim foundations/def:factor-enclosure
 \claimsummary{foundations/def:factor-enclosure}{A factor enclosure knows a matrix as L W L*, with L* the adjoint of some L in a box of complex matrices around Gaussian-rational centres and W an exact positive diagonal core; its members are those products. A reference may carry one on a block beside the block's entrywise enclosure.}
@@ -1832,7 +1832,7 @@ a factor enclosure of $G^{(s)}_j$; the block then satisfies both
 \metasep \metalabel{Used by}\mref{Cor.}{cor:rank-over-factor-enclosure}, \mref{Req.}{req:snap-reference}, \extref{../meat-core/contract.pdf}{meat-core/cor:reference-companion-factors}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/lem:certified-bracket-enclosed}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/lem:weighted-factor}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:reference-companion-compiled}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}, \extref{../receiver/contract.pdf}{receiver/thm:factor-blocks}, \extref{../reductions/contract.pdf}{reductions/cor:companion-factor-enclosure}, \extref{../reductions/contract.pdf}{reductions/req:reference-companion}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/reference.py}{certiqs_key.foundations.reference:FactorEnclosure}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/reference.py}{certiqs_key.foundations.reference:FactorEnclosure}}
 
 % claim foundations/def:snap
 \claimsummary{foundations/def:snap}{A snap replaces data by lattice data of the same shape that meet their conditions exactly, entries known to be zero fixing each element's structural support. A block of a measurement snap is kept where it is decided equal to the data it is made from, and moved otherwise.}
@@ -1913,7 +1913,7 @@ record of the move, and it is the whole of what relates $D'$ to $D$ here.
 \metasep \metalabel{Used by}\mref{Lem.}{lem:recentred-enclosure}, \mref{Def.}{def:evaluated-off-snap}, \mref{Def.}{def:exact-island}, \mref{Ass.}{ass:snapped-measurement}, \mref{Req.}{req:declared-tolerance}, \mref{Req.}{req:who-snaps}, \mref{Req.}{req:snap-reference}, \mref{Req.}{req:support-safe-snap}, \mref{Req.}{req:declared-lattice}, \mref{Req.}{req:exact-emission}, \extref{../meat-core/contract.pdf}{meat-core/rem:declared-measurement}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:snap-fix}, \extref{../reductions/contract.pdf}{reductions/cor:reference-companion}, \extref{../reductions/contract.pdf}{reductions/def:emitnorm}, \extref{../reductions/contract.pdf}{reductions/thm:emit}, \extref{../reductions/contract.pdf}{reductions/wpfss/prop:precomposed-blocks}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:snap_measurement_family}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:snap_measurement_family}}
 
 % claim foundations/lem:recentred-enclosure
 \claimsummary{foundations/lem:recentred-enclosure}{Zeroing every centre entry whose enclosure contains zero, and adding its modulus bound to the radius, gives another entrywise enclosure of the same matrix; a reference so recentred is the same reference. Any enclosure of a Hermitian matrix becomes an entrywise one by averaging.}
@@ -1970,7 +1970,7 @@ otherwise. Then:
 \metasep \metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}, \extref{../reductions/contract.pdf}{reductions/req:reference-companion}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/recentring.py}{certiqs_key.foundations.recentring:recentred_enclosure}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/recentring.py}{certiqs_key.foundations.recentring:recentred_enclosure}}
 
 \begin{proof}
 (i) The real and imaginary parts of an entry of $\mathbb{Q}(i)$ are rationals
@@ -2072,7 +2072,7 @@ reference of it, or a producer's exact construction of what it emits
 \metasep \metalabel{Used by}\mref{Ass.}{ass:snapped-measurement}, \mref{Req.}{req:who-snaps}, \mref{Req.}{req:snap-reference}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:bracket-on-reference}, \extref{../meat-core/contract.pdf}{meat-core/rem:declared-measurement}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/rem:noise-floor-receiver}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}, \extref{../reductions/contract.pdf}{reductions/cor:reference-companion}, \extref{../reductions/contract.pdf}{reductions/req:reference-companion}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/runs/direct_route.py}{certiqs_key.runs.direct_route:direct_route}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/runs/direct_route.py}{certiqs_key.runs.direct_route:direct_route}}
 
 \section{Domination and its limits}\label{group-foundations/def:domination}
 \sectionintro{A family G dominates a family F at a block weight q when G \ensuremath{-} (1\ensuremath{-}q)F is positive semidefinite for every outcome; G is then a mixture of F and a complete \termref{term-residual-family}{residual family}, which is what lets a noise channel reduce G to F plus flags of weight q. A dominated family adds no support, though it may lose some, and domination composes and survives trusted classical post-processing (\hyperlink{claim-foundations/lem:domination}{Lemma~\ref*{lem:domination}}); for a family that absorbs its residue in one element only that element constrains the weight (\hyperlink{claim-foundations/lem:absorbing-domination}{Lemma~\ref*{lem:absorbing-domination}}). A reference can dominate a lattice family at a weight below one only along rationally spanned directions (\hyperlink{claim-foundations/lem:rational-obstruction}{Lemma~\ref*{lem:rational-obstruction}}), and an exact decision on a rational enclosure gives a sufficient condition for the positivity of matrices with irrational entries (\hyperlink{claim-foundations/lem:enclosure-psd}{Lemma~\ref*{lem:enclosure-psd}}). No requirement relates a snap to its model by domination; the section is kept for a declared device weight. The closing remark explains what a weight does not control, why an idealised model with an element whose support has no rational direction needs a noise floor before it dominates a lattice family at a small weight, and that reductions other than domination are not bound by that obstruction.}
@@ -2473,7 +2473,7 @@ certified, and a finer enclosure is the remedy.
 \claimmeta{\metalabel{Used by}\extref{../receiver/contract.pdf}{receiver/thm:exact-and-evaluated}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/reference.py}{certiqs_key.foundations.reference:enclosure_psd}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/reference.py}{certiqs_key.foundations.reference:enclosure_psd}}
 
 \begin{proof}
 (i) Put $Z\coloneqq X-X_c$, a Hermitian matrix, so $|Z_{il}|=|Z_{li}|$. Then
@@ -2690,7 +2690,7 @@ no lattice family at a small weight may still be reducible exactly by them.
 \metasep accepted}
 
 \section{The exact island, enclosures and the tiers}\label{group-foundations/def:exact-island}
-\sectionintro{The \termref{term-exact-island}{exact island} is where the engine computes on exact rationals, namely every decision that data satisfy the conditions their declaration states, a snap's decisions on its output and the decisions on a reference among them, a producer's construction of its emission, the exact establishment of the acceptance-side iterate and of the acceptance-side minimum over the acceptance set as its consumer reads it, and the certification of a lower bound on the feasible-side minimum. A least eigenvalue is bounded from below exactly from any approximate eigenbasis, by a Gershgorin bound corrected for the basis' defect from orthogonality (\hyperlink{claim-foundations/lem:least-eigenvalue-bound}{Lemma~\ref*{lem:least-eigenvalue-bound}}). The bound moves across a ball around an exact matrix, and an \termref{term-entrywise-enclosure}{entrywise enclosure} fixes the rank of every matrix it contains once its exactly zero rows are dropped and the rest is shown positive definite (\hyperlink{claim-foundations/cor:least-eigenvalue-over-enclosure}{Corollary~\ref*{cor:least-eigenvalue-over-enclosure}}), a \termref{term-factor-enclosure}{factor enclosure} fixes the rank and support of each of its members once the Gram matrix of its columns is shown positive definite throughout (\hyperlink{claim-foundations/cor:rank-over-factor-enclosure}{Corollary~\ref*{cor:rank-over-factor-enclosure}}), and powers of positive definite matrices and their divided-difference maps move by explicit constants under a perturbation (\hyperlink{claim-foundations/lem:matrix-function-perturbation}{Lemma~\ref*{lem:matrix-function-perturbation}}). A reported key rate carries one of three tiers, estimate, first-order or certified, and no other.}
+\sectionintro{The \termref{term-exact-island}{exact island} is where the engine computes on exact rationals, namely every decision that data satisfy the conditions their declaration states, a snap's decisions on its output and the decisions on a reference among them, a producer's construction of its emission, the exact establishment of the acceptance-side iterate and of the acceptance-side minimum over the acceptance set as its consumer reads it, and the certification of a lower bound on the feasible-side minimum. A least eigenvalue is bounded from below exactly from any approximate eigenbasis, by a Gershgorin bound corrected for the basis' defect from orthogonality (\hyperlink{claim-foundations/lem:least-eigenvalue-bound}{Lemma~\ref*{lem:least-eigenvalue-bound}}). The bound moves across a ball around an exact matrix, and an \termref{term-entrywise-enclosure}{entrywise enclosure} fixes the rank of every matrix it contains once its exactly zero rows are dropped and the rest is shown positive definite (\hyperlink{claim-foundations/cor:least-eigenvalue-over-enclosure}{Corollary~\ref*{cor:least-eigenvalue-over-enclosure}}), a \termref{term-factor-enclosure}{factor enclosure} fixes the rank and support of each of its members once the Gram matrix of its columns is shown positive definite throughout (\hyperlink{claim-foundations/cor:rank-over-factor-enclosure}{Corollary~\ref*{cor:rank-over-factor-enclosure}}), and powers of positive definite matrices and their divided-difference maps move by explicit constants under a perturbation (\hyperlink{claim-foundations/lem:matrix-function-perturbation}{Lemma~\ref*{lem:matrix-function-perturbation}}). A reported key rate carries one of three disjoint tiers, estimate, \termref{term-floating-point-bound}{floating-point bound} or \termref{term-reliable-bound}{reliable bound}, and no other.}
 
 % claim foundations/def:exact-island
 \claimsummary{foundations/def:exact-island}{The exact island holds every decision that data meet their declared conditions, those on a reference among them, a producer's construction of its emission, and certificates of the optimiser's two linear minima. The tolerance ceiling, the rest of the optimiser and binary64 proposals are outside it.}
@@ -2813,7 +2813,7 @@ $\sum_{i,l}E_{il}^{2}\le\theta^{2}$.
 \claimmeta{\metalabel{Used by}\mref{Cor.}{cor:least-eigenvalue-over-enclosure}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:verified-feasible-side}, \extref{../receiver/contract.pdf}{receiver/req:rigorous-weight}, \extref{../receiver/contract.pdf}{receiver/thm:exact-and-evaluated}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/dyadic.py}{certiqs_key.foundations.dyadic:least_eigenvalue_bound}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/dyadic.py}{certiqs_key.foundations.dyadic:least_eigenvalue_bound}}
 
 \begin{proof}
 \emph{(i).} Write $A\coloneqq\mathrm{Re}\,R$ and $C\coloneqq\mathrm{Im}\,R$.
@@ -2970,7 +2970,7 @@ $\opn{X}\coloneqq\max\{\|Xx\|:x\in\mathbb{C}^{n},\ \|x\|=1\}$.
 \metasep \metalabel{Used by}\mref{Cor.}{cor:rank-over-factor-enclosure}, \mref{Lem.}{lem:matrix-function-perturbation}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/lem:certified-bracket}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/lem:certified-bracket-enclosed}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/rem:certified-scope}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}, \extref{../receiver/contract.pdf}{receiver/req:rigorous-weight}, \extref{../receiver/contract.pdf}{receiver/thm:exact-and-evaluated}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/dyadic.py}{certiqs_key.foundations.dyadic:enclosure_eigenvalue_bounds}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/dyadic.py}{certiqs_key.foundations.dyadic:enclosure_eigenvalue_bounds}}
 
 \begin{proof}
 \emph{(i).} Let $A$ be a complex $n\times n$ matrix and $x$ a unit vector.
@@ -3076,7 +3076,7 @@ call a matrix $L$ that the box contains a \emph{factor} and $LWL^{\dagger}$ a
 \metasep \metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/lem:certified-bracket-enclosed}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/rem:certified-scope}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/reference.py}{certiqs_key.foundations.reference:fixes_rank}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/reference.py}{certiqs_key.foundations.reference:fixes_rank}}
 
 \begin{proof}
 \emph{(i).} For $k=0$ a factor $L$ is $d\times0$ and $W$ is $0\times0$, so
@@ -3195,7 +3195,7 @@ where $f$ is differentiable at $x$.
 \metasep \metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}, \extref{../meat-core/contract.pdf}{meat-core/lem:kraus-freedom}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/balls.py}{certiqs_key.foundations.balls:deriv_power}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/balls.py}{certiqs_key.foundations.balls:deriv_power}}
 
 \begin{proof}
 \emph{(i).} Let $\{u_i\}$ and $\{v_j\}$ be orthonormal eigenbases of $P$ and
@@ -3347,52 +3347,69 @@ whose modulus is at most $\frac{h^{2}}6\max_{[y,x]}|f'''|
 \end{proof}
 
 % claim foundations/def:tiers
-\claimsummary{foundations/def:tiers}{A reported key rate carries one of three tiers: estimate, a returned point's objective, claiming no bound; first-order, a lower bound on the minimum under named hypotheses; or certified, such a bound with every step from the data exact or rigorously enclosed, no hypothesis about arithmetic.}
+\claimsummary{foundations/def:tiers}{A reported key rate carries one of three disjoint tiers: estimate, a returned point's objective, claimed as no bound; floating-point bound, a claim's lower bound evaluated in floating point with unbounded rounding; or reliable bound, every step exact or rigorously enclosed.}
 \claimbookmark{foundations/def:tiers}{Definition}{def:tiers}{The tiers of a reported key rate}
 \claimleadin{%
-In this repository the estimate is the objective value of
-\xref{meat-core/lem:estimate}, and the first-order number is the linearisation
-bound of the Frank--Wolfe solver, \xref{meat-core/frank-wolfe/thm:firstorder},
-whose hypotheses include lower bounds on the two linear minima it reads. A
-run evaluates that bound in binary64, so a first-order number rests, beside
-the hypotheses of the theorem, on arithmetic that no claim bounds. The
-certified number is the same bound formed again at a run's final points from
-enclosures of the gradient
+In this repository \atierestimate{} is the objective value of
+\xref{meat-core/lem:estimate}. \Atierfloat{} is the linearisation bound of
+the Frank--Wolfe solver, the first-order bound of
+\xref{meat-core/frank-wolfe/thm:firstorder}, whose hypotheses include lower
+bounds on the two linear minima it reads, as a run evaluates it in binary64:
+beside the hypotheses of the theorem it rests on arithmetic that no claim
+bounds. \Atierenclosed{} is the same bound formed again at a run's final
+points from enclosures of the gradient
 (\xref{meat-core/frank-wolfe/lem:certified-bracket}), every step from the
 declaration's data exact or carried out in an arithmetic that bounds its own
-rounding, so that nothing is assumed of how it was computed.
+rounding, so that nothing is assumed of how it was computed. The two bounds
+are two numbers, and a run that forms both reports each at its own tier.
 }
 \begin{definition}[The tiers of a reported key rate]\label{def:tiers}
-A \termdef{term-tier}{tier} of a reported key-rate number is one
-of the following three labels.
+A \termdef{term-tier}{tier} of a reported key-rate number is one of the
+following three labels.
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
-\item \termdef{term-estimate}{estimate}: the
-  number is the value of the objective at the point
+\item \termdef{term-estimate}{estimate}:
+  the number is the value of the objective at the point
   an optimiser returned. It is reported as an estimate of the minimum of the
   objective and is claimed as no bound.
-\item \termdef{term-first-order}{first-order}: the number is a lower bound on the minimum of the
-  objective, established by a claim under hypotheses that claim names.
-\item \termdef{term-certified}{certified}: the number is a lower bound on the minimum
-  of the objective of the declaration it is formed on, established by a claim
-  under hypotheses that claim names, and every arithmetic step between that
-  declaration's data and the number is exact or
-  \termdef{term-rigorously-enclosed}{rigorously enclosed}: a
-  computation is rigorously enclosed when each of its operations returns a
-  set of numbers, such as an interval or a ball, that contains the exact
-  result of the operation at every value the sets of its inputs contain, so
-  that the set it ends with contains the exact value, at the exact data, of
-  the quantity it computes. None of those hypotheses is an assumption about
-  how a number was computed, that is, none is an assumption of the category
-  numerical-trust.
+\item \termdef{term-floating-point-bound}{floating-point bound}: the number is the value,
+  evaluated in floating-point arithmetic, of a quantity that a claim
+  establishes, under hypotheses that claim names, as a lower bound on the
+  minimum of the objective of the declaration it is formed on, and at least
+  one arithmetic step between that declaration's data and the number is
+  carried out in floating-point arithmetic that is neither exact nor
+  rigorously enclosed, in the sense of (iii), and whose rounding no claim
+  bounds. The number is therefore a lower bound on that minimum only under
+  the premise that this rounding does not carry it above the minimum: a
+  premise about how a number was computed, of the kind the category
+  numerical-trust names.
+\item \termdef{term-reliable-bound}{reliable bound}: the number is a lower bound on the
+  minimum of the objective of the declaration it is formed on, established
+  by a claim under hypotheses that claim names, and every arithmetic step
+  between that declaration's data and the number is exact or
+  \termdef{term-rigorously-enclosed}{rigorously
+  enclosed}: a computation is rigorously enclosed when each of its
+  operations returns a set of numbers, such as an interval, a ball or a
+  half-line, that contains the exact result of the operation at every value
+  the sets of its inputs contain, so that the set it ends with contains the
+  exact value, at the exact data, of the quantity it computes. A step that
+  rounds a lower bound downward, to a number no larger than it, in the
+  direction that weakens the claim the number carries, is such an
+  operation: it returns the half-line of the numbers at least the rounded
+  value, a one-sided enclosure that contains the exact value, and the
+  rounded value is a lower bound wherever the exact one is. None of the
+  hypotheses that claim names is an assumption about how a number was
+  computed, that is, none is an assumption of the category numerical-trust.
 \end{enumerate}
-The tiers are ordered, estimate below first-order below certified, and a
-tier is \emph{stronger} than the tiers below it. A certified number is a
-first-order number as well. There is no other tier.
+A number of (i) is claimed as no bound, and the conditions on the
+arithmetic in (ii) and (iii) exclude each other, so the tiers are disjoint.
+They are ordered, \tierestimate{} below \tierfloat{} below
+\tierenclosed{}, and a tier is \emph{stronger} than the tiers below it.
+There is no other tier.
 \end{definition}
 \claimmeta{\metalabel{Used by}\mref{Req.}{req:snap-reference}, \mref{Req.}{req:exact-island}, \mref{Req.}{req:tiers}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/rem:certified-scope}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}, \extref{../meat-core/contract.pdf}{meat-core/req:unreachable-acceptance-set}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/assurance.py}{certiqs_key.foundations.assurance:Assurance}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/assurance.py}{certiqs_key.foundations.assurance:Assurance}}
 
 \section{The snapped-measurement assumption}\label{group-foundations/ass:snapped-measurement}
 \sectionintro{A moved block of a measurement snap is related to its model by no claim. Where the run reads it, because no reference reaches the evaluation, or the evaluation on the reference does not count, or the key length is formed from a number the run certified on the snapped family in its place, the analysis of the run is an analysis of the snapped family, the more so where a flagged last resort gave an element support the data deny. The one assumption of the module, \hyperlink{claim-foundations/ass:snapped-measurement}{Assumption~\ref*{ass:snapped-measurement}}, is the premise under which that analysis describes the device: on the blocks the record names, the device measures the snapped family as recorded, in place of the model there, and for a producer's snap of its own emission, what the run concludes from the emission holds of the snapped family. A block \termref{term-evaluated-off-its-snap}{evaluated off its snap} is never among them. A run with no such block, or a run that declares the strict option, does not rest on it.}
@@ -3778,7 +3795,7 @@ producer that declares no lattice exponent snaps nothing.
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:declared-data}, \mref{Def.}{def:tolerance}, \mref{Def.}{def:exact-reference}, \mref{Def.}{def:snap}, \mref{Def.}{def:evaluated-off-snap}, \mref{Ass.}{ass:snapped-measurement}, \mref{Req.}{req:consumer-decides-exactly}, \mref{Req.}{req:declared-tolerance}, \mref{Req.}{req:snap-reference}, \mref{Req.}{req:support-safe-snap}, \mref{Req.}{req:declared-lattice}, \mref{Req.}{req:exact-emission}
 \metasep \metalabel{Used by}\extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:snap-fix}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:MeasurementSnapRecord}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:MeasurementSnapRecord}}
 
 % claim foundations/req:snap-reference
 \claimsummary{foundations/req:snap-reference}{A measurement snap keeps the blocks known exactly on the lattice and moves the others by one fidelity-first, support-safe procedure. A moved block not evaluated off its snap rests on the snap premise, recorded with cause, group and fix; the strict option refuses it.}
@@ -3913,12 +3930,12 @@ own claims for a producer.
     a companion carrying the reference on the block, or bypassing the class,
     is evaluated, but the key length the run reports is formed from a number
     on the snapped declaration, for one of three causes. Either no evaluated
-    point contributes a bound on the companion, so the run's first-order
-    number is formed on the snapped declaration
+    point contributes a bound on the companion, so the run's
+    \termref{term-floating-point-bound}{floating-point bound} is formed on the snapped declaration
     (\xref{meat-core/frank-wolfe/req:bracket-on-reference}); or the certified
     evaluation finds the two enclosures of a block the companion carries
     inconsistent, the bracket on the companion being withdrawn and the run's
-    first-order number formed on the snapped declaration, the cause
+    \tierfloat{} formed on the snapped declaration, the cause
     \iface{factor_enclosure_inconsistent}
     (\xref{meat-core/frank-wolfe/req:certified-evaluation}\,(iv)); or a point
     contributes, but the certified evaluation on the companion certifies no
@@ -3946,7 +3963,7 @@ own claims for a producer.
   producer when it snaps a moved class that no bypassing companion it forms
   carries past the snap, and the run, after its search and before any key
   length is reported, where a moved block or class is not evaluated off its
-  snap. A strict run forms no certified number on the snapped declaration in
+  snap. A strict run forms no certified bound on the snapped declaration in
   place of a companion's
   (\xref{meat-core/frank-wolfe/req:certified-evaluation}\,(i)), so the
   cause \iface{companion_not_certified} of (iii)(b) does not arise in it,
@@ -3966,7 +3983,7 @@ own claims for a producer.
 \metasep \metalabel{Assumes}\aref{A-SNAP}{ass:snapped-measurement}
 \metasep \metalabel{Used by}\mref{Req.}{req:exact-emission}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:bracket-on-reference}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}, \extref{../meat-core/contract.pdf}{meat-core/rem:declared-measurement}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:snap-fix}, \extref{../reductions/contract.pdf}{reductions/req:reference-companion}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:snap_measurement_family}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:snap_measurement_family}}
 
 % claim foundations/req:support-safe-snap
 \claimsummary{foundations/req:support-safe-snap}{No snap of a measurement family revives an element, row or column that the data state to be zero: a positivity lift and a completeness residue go only where the receiving element's structural support holds them. Where that fails, a flagged uniform lift is the last resort.}
@@ -4048,7 +4065,7 @@ $s$ and for every outcome $j$, save on a block snapped by the last resort of
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:sector-map}, \mref{Def.}{def:exact-admissibility}, \mref{Def.}{def:exact-reference}, \mref{Def.}{def:snap}, \mref{Req.}{req:snap-reference}, \extref{../meat-core/contract.pdf}{meat-core/prop:optol-nobound}
 \metasep \metalabel{Used by}\extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:snap-fix}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:support_safe_snap_block}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:support_safe_snap_block}}
 
 \section{Emission}\label{group-foundations/req:declared-lattice}
 \sectionintro{These are the three emission rules. The lattice condition binds data declared at a \termref{term-lattice-exponent}{lattice exponent}, emitted bounds are rounded in the direction that weakens them, and a producer establishes exact admissibility of what it emits before emitting it (\hyperlink{claim-foundations/req:exact-emission}{Requirement~\ref*{req:exact-emission}}), or refuses.}
@@ -4080,7 +4097,7 @@ lattice exponent has no obligation under (D-LAT).
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:binary64}, \mref{Lem.}{lem:binary64-lattice}, \mref{Def.}{def:declared-data}, \mref{Def.}{def:snap}, \mref{Req.}{req:boundary-admission}
 \metasep \metalabel{Used by}\mref{Req.}{req:exact-emission}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:is_on_lattice}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/foundations/snap.py}{certiqs_key.foundations.snap:is_on_lattice}}
 
 % claim foundations/req:rounding-direction
 \claimsummary{foundations/req:rounding-direction}{An emitted scalar bound is rounded onto the lattice in the direction that weakens the claim it carries, never to nearest, and the direction is recorded. A complementary quantity is recomputed from rounded weights and never rounded on its own.}
@@ -4185,7 +4202,7 @@ outside the exact island that is \termref{term-rigorously-enclosed}{rigorously e
 (Definition~\ref{def:tiers}) is neither: each of its operations bounds its
 own rounding, so what it establishes holds of the exact quantity and no
 allowance is assumed to bound its error. The engine forms every number it
-reports at the \termref{term-certified}{certified} tier from such computations and from the
+reports at the \termref{term-reliable-bound}{reliable bound} tier from such computations and from the
 exact island alone.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:binary64}, \mref{Def.}{def:declared-data}, \mref{Def.}{def:exact-island}, \mref{Def.}{def:tiers}
@@ -4193,28 +4210,29 @@ exact island alone.
 \metasep accepted}
 
 % claim foundations/req:tiers
-\claimsummary{foundations/req:tiers}{Every run that reports a key rate reports it at each tier it reaches and names the strongest, whose number is the headline and gives the key length. No module labels a number with a tier its checks do not support, and a request for an unknown tier is refused.}
+\claimsummary{foundations/req:tiers}{Every run that reports a key rate reports a number at each tier it reaches and names the strongest, whose number, where it is a bound, is the headline and gives the key length. No number carries a tier other than the one it meets, and a request for an unknown tier is refused.}
 \claimbookmark{foundations/req:tiers}{Requirement}{req:tiers}{Reporting of the tiers}
 \claimleadin{%
-A run reaches the \termref{term-certified}{certified} tier only where its certified evaluation
-succeeds, which is the business of the solver that forms the number
-(\xref{meat-core/frank-wolfe/req:certified-evaluation}); the rule below only
-says how the tiers a run reaches are reported.
+A run reaches the \termref{term-reliable-bound}{reliable bound} tier only where its certified
+evaluation succeeds, which is the business of the solver that forms the
+number (\xref{meat-core/frank-wolfe/req:certified-evaluation}); the rule
+below only says how the tiers a run reaches are reported.
 }
 \begin{requirement}[Reporting of the tiers]\label{req:tiers}
-Every run that reports a key rate reports it at every tier of
+Every run that reports a key rate reports a number at every tier of
 Definition~\ref{def:tiers} that it reaches: the estimate always, the
-first-order number wherever the hypotheses of the claim that establishes it
-held, and the certified number wherever the requirement of the solver that
+\termref{term-floating-point-bound}{floating-point bound} wherever the hypotheses of the claim that establishes it
+held, and the \tierenclosed{} wherever the requirement of the solver that
 forms it reports it at that tier, which may withhold the tier from a number
 that meets Definition~\ref{def:tiers}\,(iii) but rests on an upstream
 premise; together with the field
 \iface{reported_tier}, which names the strongest tier reached, the tier that
-carries the run's claim. Where the first-order number is reported, the number
-at that strongest tier is the headline key rate, and the key length the run
-reports is formed from it; a number at a weaker tier is recorded beside it.
-No module reports a number under a tier stronger than the checks that number
-has passed support, and a request naming a tier that
+carries the run's claim. Where a number at the \tierfloat{} tier or at the
+\tierenclosed{} tier is reported, the number at that strongest tier is the
+headline key rate, and the key length the run reports is formed from it; a
+number at a weaker tier is recorded beside it.
+No module reports a number under a tier other than the one whose
+conditions it meets and the checks it has passed support, and a request naming a tier that
 Definition~\ref{def:tiers} does not list is refused as an unknown tier.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:tiers}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}

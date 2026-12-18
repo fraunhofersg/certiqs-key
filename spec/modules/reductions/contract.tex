@@ -3,7 +3,7 @@
 % Produced by harness/assemble_contract.py from module.yaml and claims/*.tex.
 % Edit the claim files and regenerate; `--check` fails if this file is stale.
 \documentclass[11pt,a4paper]{article}
-\pdftrailerid{554478a28dbecc23e233ee3d3ff51bdf}
+\pdftrailerid{7bdbb273ad117d10a393cf05353aa640}
 %% --- 1. Mathematics (order matters: physics after braket wins \ket, \tr) ---
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -309,7 +309,7 @@
 \newcommand{\termdef}[2]{\hypertarget{#1}{}\emph{#2}\index{#2}}
 \newcommand{\termref}[2]{\hyperlink{#1}{#2}}
 \newcommand{\exttermref}[3]{\hyperref{#1}{}{#2}{#3}}
-\hypersetup{pdftitle={Proof reductions by squashing (reductions) -- contract 0.22.0}}
+\hypersetup{pdftitle={Proof reductions by squashing (reductions) -- contract 0.23.0}}
 
 % Claims of other contracts cited here (\xref, [[...]]).
 \DeclareXref{foundations/ass:snapped-measurement}{Assumption}{The device measures the snapped family where the run reads the snap}{../foundations/contract.pdf}
@@ -417,7 +417,7 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Proof reductions by squashing (reductions)}\\[4pt]
-{\large Contract, version 0.22.0}
+{\large Contract, version 0.23.0}
 \end{center}
 \begin{overview}
 This contract replaces a physical receiver, and in trusted-source mode a physical source as well, by finite models a security analysis can run on, and states exactly what each replacement transfers. A \termref{term-squashing-relation}{squashing relation} asks that the adjoint of a channel pull every \termref{term-target-povm}{target POVM} element back to the physical one, together with \termref{term-carried-operators}{carried operators} that move device facts into the squashed model; because the physical \termref{term-measurement-channel}{measurement channel} then factors through the \termref{term-squashing-channel}{squashing channel}, the physical and the \termref{term-squashed-protocol}{squashed protocol} have the same output state. The core module has four main results, in the order the contract states them. Security of the squashed model over analysed inputs that contain the squashed image of every physical input transfers to the physical protocol with the same \ensuremath{\varepsilon}, for every criterion (\hyperlink{claim-reductions/thm:transfer}{Theorem~\ref*{thm:transfer}}), and the attack-set licence places every squashed physical attack in the admissible set the consuming key-rate engine restricts to, whenever each carried operator's pull-back is bounded above or below by, or equal to, a multiple of the identity, a spectral certificate (\hyperlink{claim-reductions/thm:licence}{Theorem~\ref*{thm:licence}}). In trusted-source mode the source replacement, which exchanges the specified signal ensemble for its virtual one, and the squashing reduction compose, in either order, into one \termref{term-exact-operational-reduction}{exact operational reduction} whose image lies in the admissible attack set (\hyperlink{claim-reductions/thm:two-sided}{Theorem~\ref*{thm:two-sided}}), and the target a \termref{term-reduction-instance}{reduction instance} emits is exactly admissible and squashes the \termref{term-declared-model}{declared model} with no error term (\hyperlink{claim-reductions/thm:emit}{Theorem~\ref*{thm:emit}}). The two submodules, wpfss (flag-state and weight-preserving squashers) and domination (the link that relates a dominated family to the one dominating it, kept for a declared device weight), follow the core as parts of their own and add main results, listed with these four in the front matter. Every construction is a reduction instance, emitted as a \termref{term-reduction-chain}{reduction chain} of \termref{term-typed-link}{typed links} that each carry their \termref{term-channel-witness}{channel witness}, and every condition on declared numbers is decided exactly, every declared and emitted operator entry and declared real scalar lying on a declared lattice of binary64 (double-precision) values; where the emission has to move an instance's datum, exact arithmetic having left that lattice, the emission theorem is about the moved, declared model, which nothing proved relates to the handed one; a moved class is disclosed, and a run that reads it rests on the premise that what it concludes from the emission holds of the declared model, as it does where the device measures that model. Where the declaring instance hands a reference of its measurement beside its snap, the same construction run on the reference, with no normalizer, is emitted beside the artefact as its reference companion (\hyperlink{claim-reductions/cor:reference-companion}{Corollary~\ref*{cor:reference-companion}}). The supplier's device facts, the independence of the measuring party's private setting and the round structure are assumptions the caller carries, while the soundness of the emitted constraints is a conclusion of the chain, emission and licence theorems and not an assumption; the adversary's registers are finite-dimensional, as the round model's are, and the consuming engine carries the security statement to an adversary whose memory has any dimension (\xref{meat-core/cor:composed-security}).
@@ -426,7 +426,7 @@ This contract replaces a physical receiver, and in trusted-source mode a physica
 \noindent{\small\textcolor{nnGrey}{\itshape Grey text}, here and throughout, is non-normative: it explains, and nothing in it is assumed or proved.}
 
 \smallskip
-\noindent{\small The \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/spec/modules/reductions/design.md}{design notes} (non-normative) explain why the module is built as it is and draw its processing flowchart. The dependencies between the sections are drawn in \href{graphs/overview.svg}{the section dependency matrix}, and \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/spec/modules/reductions/graphs/README.md}{the graph index} opens every section's dependency graph. The \href{digest.pdf}{statements digest} holds every definition, assumption, result and requirement without the proofs. \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/harness/contract-reading.md}{How to read a contract} explains this layout and its links.}
+\noindent{\small The \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/spec/modules/reductions/design.md}{design notes} (non-normative) explain why the module is built as it is and draw its processing flowchart. The dependencies between the sections are drawn in \href{graphs/overview.svg}{the section dependency matrix}, and \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/spec/modules/reductions/graphs/README.md}{the graph index} opens every section's dependency graph. The \href{digest.pdf}{statements digest} holds every definition, assumption, result and requirement without the proofs. \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/harness/contract-reading.md}{How to read a contract} explains this layout and its links.}
 
 {\small\tableofcontents}
 
@@ -2047,7 +2047,7 @@ In particular $\Crit(\Eprot_M,\rho)=\Crit(\Eprot_F,\sigma)$ for every
 \metasep \metalabel{Used by}\mref{Rem.}{rem:why-exact}, \mref{Def.}{def:roundmodel}, \mref{Rem.}{rem:variants}, \mref{Rem.}{rem:coherent}, \mref{Rem.}{rem:completeness}, \mref{Def.}{def:sound}, \mref{Thm.}{thm:transfer}, \mref{Cor.}{cor:monotone}, \mref{Thm.}{thm:chain}, \mref{Cor.}{cor:dom-chain}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 By Lemma~\ref{lem:msmfact}, $\redNmsm_M=\redNmsm_F\circ\Lambda$. Substituting into
@@ -2546,7 +2546,7 @@ security criterion in the sense of Definition~\ref{def:criterion}.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:why-exact}, \mref{Cor.}{cor:sound}, \mref{Rem.}{rem:unsound}, \mref{Rem.}{rem:channel-choice}, \mref{Thm.}{thm:chain}, \mref{Thm.}{thm:emit}, \mref{Cor.}{cor:reference-companion}, \mref{Rem.}{rem:tworoutes}, \mref{Cor.}{cor:dom-chain}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:link-row-provenance}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 Fix an admissible adversary system $E$ and put
@@ -3726,7 +3726,7 @@ squashing channel depends on $G$ while the target does not.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:flagcost}, \mref{Req.}{req:unpadded-branch-blocks}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 $\Lambda$ is a measure-and-prepare channel, hence CP; it is trace preserving
@@ -3810,7 +3810,7 @@ Then $\Lambda$ is a channel and:
 \metasep \metalabel{Used by}\mref{Rem.}{rem:povmreg}, \mref{Cor.}{cor:register-instance}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 Put $\Ins_j(\rho)\coloneqq\tr_{D}[(\idon{\Bsys_0}\otimes N_j^{1/2})\rho
@@ -3909,7 +3909,7 @@ with $\ket{+}=(\ket{0}+\ket{1})/\sqrt2$.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:obstruction-scope}, \mref{Req.}{req:constraint-and-licence-slots}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 \emph{The data are admissible.} For two rank-one projections with overlap
@@ -4379,7 +4379,7 @@ Then, with $\CList\coloneqq\{(\hat O_k,\bowtie_k,c_k)\}_{k=1}^{m}$:
 \metasep \metalabel{Used by}\mref{Rem.}{rem:notlicensed}, \mref{Rem.}{rem:gateweight}, \mref{Rem.}{rem:publishedlicence}, \mref{Thm.}{thm:chain}, \mref{Thm.}{thm:two-sided}, \mref{Rem.}{rem:ordering}, \mref{Def.}{def:reduction-instance}, \mref{Thm.}{thm:instrument-instance}, \mref{Cor.}{cor:entries}, \mref{Rem.}{rem:entry-tags}, \mref{Thm.}{thm:emitted-product}, \mref{Cor.}{cor:reference-companion}, \mref{Lem.}{lem:row-relaxation}, \mref{Req.}{req:licence-record}, \mref{Req.}{req:constraint-list-by-request}, \mref{Cor.}{cor:fssinstance}, \mref{Cor.}{cor:two-sector-decided}, \mref{Cor.}{cor:flat-companion}, \mref{Cor.}{cor:dom-chain}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:link-row-provenance}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 (i) Fix $k$ and write $\Aev^{\sq\dagger}
@@ -4756,7 +4756,7 @@ content (Theorem~\ref{thm:chain}).
 \metasep \metalabel{Used by}\mref{Rem.}{rem:chain-admission}, \mref{Thm.}{thm:chain}, \mref{Ex.}{ex:identity}, \mref{Rem.}{rem:ordering}, \mref{Cor.}{cor:identity-instance}, \mref{Thm.}{thm:emit}, \mref{Cor.}{cor:reference-companion}, \mref{Req.}{req:identity-link-recorded}, \mref{Cor.}{cor:dom-chain}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/links.py}{certiqs_key.reductions.links:Chain}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/links.py}{certiqs_key.reductions.links:Chain}}
 
 % claim reductions/rem:chain-admission
 \claimsummary{reductions/rem:chain-admission}{This module states the admission rule of a chain and decides no instance of it; the protocol compiler decides both its halves. Every entry this module emits carries a real constant and every artefact an empty source segment, so no emitted artefact can violate the rule.}
@@ -4822,8 +4822,8 @@ chain's reduction.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:why-exact}, \mref{Ex.}{ex:identity}, \mref{Cor.}{cor:identity-instance}, \mref{Thm.}{thm:emit}, \mref{Cor.}{cor:emitted-identity}, \mref{Cor.}{cor:reference-companion}, \mref{Req.}{req:mixed-status-chain}, \mref{Req.}{req:identity-link-recorded}, \mref{Cor.}{cor:dom-chain}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:link-row-provenance}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/links.py}{certiqs_key.reductions.links:Chain}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/links.py}{certiqs_key.reductions.links:Chain}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 (i) is Proposition~\ref{prop:preorder} applied $k-1$ times, the tuple chaining
@@ -6242,7 +6242,7 @@ applies before it.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:unsound}, \mref{Cor.}{cor:identity-instance}, \mref{Cor.}{cor:flag-instance}, \mref{Thm.}{thm:instrument-instance}, \mref{Cor.}{cor:register-instance}, \mref{Lem.}{lem:precomposed-instance}, \mref{Def.}{def:emitnorm}, \mref{Thm.}{thm:emit}, \mref{Cor.}{cor:entries}, \mref{Thm.}{thm:emitted-product}, \mref{Cor.}{cor:emitted-identity}, \mref{Rem.}{rem:emitclaim}, \mref{Rem.}{rem:claimscope}, \mref{Rem.}{rem:exactboundary}, \mref{Cor.}{cor:reference-companion}, \mref{Cor.}{cor:companion-factor-enclosure}, \mref{Req.}{req:licensed-entry-lattice}, \mref{Req.}{req:reference-companion}, \mref{Req.}{req:party-label}, \mref{Prop.}{prop:precomposed-blocks}, \mref{Prop.}{prop:flat-instance}, \mref{Cor.}{cor:emitted-flat}, \mref{Cor.}{cor:two-sector-decided}, \mref{Cor.}{cor:flat-companion}, \mref{Def.}{def:domination-link}, \mref{Cor.}{cor:dom-chain}, \extref{../meat-core/contract.pdf}{meat-core/cor:reference-companion-factors}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/instance.py}{certiqs_key.reductions.instance:ReductionInstance}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/instance.py}{certiqs_key.reductions.instance:ReductionInstance}}
 
 % claim reductions/cor:identity-instance
 \claimsummary{reductions/cor:identity-instance}{A declared block-diagonal measurement, decided exactly admissible on entry, is a reduction instance with the sector pinching as its channel, no scalar sector, no entry and the class-marginal identity discharged. Its chain is the identity link of \hyperlink{claim-reductions/ex:identity}{Example~\ref*{ex:identity}}.}
@@ -6378,7 +6378,7 @@ exists, and the \termref{term-declared-model}{declared model} is $M$ itself.
 \claimmeta{\metalabel{Uses}\mref{Def.}{def:joint-family}, \mref{Prop.}{prop:pinching}, \mref{Lem.}{lem:top}, \mref{Def.}{def:exactadm}, \mref{Def.}{def:reduction-instance}, \mref{Def.}{def:emitnorm}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/sectors.py}{certiqs_key.reductions.sectors:flag_scalar_values}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/sectors.py}{certiqs_key.reductions.sectors:flag_scalar_values}}
 
 \begin{proof}
 (I1) There is one datum, the empty family, and it is admissible vacuously;
@@ -6746,7 +6746,7 @@ constants $q_j$, ``$N_j=q_j\idon{D}$'', and:
 \metasep \metalabel{Used by}\mref{Cor.}{cor:reference-companion}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/instance.py}{certiqs_key.reductions.instance:combine_branches}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/instance.py}{certiqs_key.reductions.instance:combine_branches}}
 
 \begin{proof}
 The proof of Theorem~\ref{thm:mixture} shows that $\{\Ins_j\}$ is a
@@ -6838,7 +6838,7 @@ $\Phi^{\dagger}\colon\Lin{\Bsys'}\to\Lin{\Bsys}$ (Lemma~\ref{lem:sep}).
 \metasep \metalabel{Used by}\mref{Cor.}{cor:normalized-flat}, \mref{Req.}{req:normalized-link-record}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/instance.py}{certiqs_key.reductions.instance:precompose}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/instance.py}{certiqs_key.reductions.instance:precompose}}
 
 \begin{proof}
 (i) $\Phi$ is completely positive and trace preserving, so by
@@ -7142,7 +7142,7 @@ $A'^{(s)}_{v_1}=B^{1/2}_{v_1}+\sum_{v\ne v_1}\big(B^{1/2}_v-A'^{(s)}_v\big)
 \metasep \metalabel{Used by}\mref{Cor.}{cor:flag-instance}, \mref{Thm.}{thm:instrument-instance}, \mref{Cor.}{cor:register-instance}, \mref{Lem.}{lem:precomposed-instance}, \mref{Thm.}{thm:emit}, \mref{Cor.}{cor:entries}, \mref{Thm.}{thm:emitted-product}, \mref{Cor.}{cor:emitted-identity}, \mref{Rem.}{rem:emitclaim}, \mref{Rem.}{rem:claimscope}, \mref{Rem.}{rem:exactboundary}, \mref{Cor.}{cor:reference-companion}, \mref{Req.}{req:emission-refusal}, \mref{Req.}{req:emission-record}, \mref{Req.}{req:reference-companion}, \mref{Prop.}{prop:precomposed-blocks}, \mref{Prop.}{prop:flat-instance}, \mref{Cor.}{cor:emitted-flat}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/normalizer.py}{certiqs_key.reductions.normalizer:normalize}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/normalizer.py}{certiqs_key.reductions.normalizer:normalize}}
 
 % claim reductions/thm:emit
 \claimsummary{reductions/thm:emit}{The emitted target is computed exactly, decided exactly admissible before emission, and squashes the declared model exactly; nearness to the handed model bounds nothing. On blocks the record names as resting on \hyperref{../foundations/contract.pdf}{}{claim-foundations/ass:snapped-measurement}{A-SNAP}, the run's conclusions about the device rest on that premise.}
@@ -7330,8 +7330,8 @@ the instance at $A'$, and $\Mdec=M[A']$ the declared model
 \metasep \metalabel{Used by}\mref{Rem.}{rem:why-exact}, \mref{Cor.}{cor:entries}, \mref{Thm.}{thm:emitted-product}, \mref{Cor.}{cor:emitted-identity}, \mref{Rem.}{rem:emitclaim}, \mref{Rem.}{rem:claimscope}, \mref{Req.}{req:emission-refusal}, \mref{Req.}{req:emission-record}, \mref{Cor.}{cor:emitted-flat}, \mref{Cor.}{cor:two-sector-decided}, \mref{Cor.}{cor:normalized-flat}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:link-row-provenance}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/emit.py}{certiqs_key.reductions.emit:reduce}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/emit.py}{certiqs_key.reductions.emit:reduce}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 \emph{Idea.} Parts (i) and (ii) follow what the instance and the normalizer
@@ -7653,7 +7653,7 @@ operator travels with the transported set alone.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:entry-tags}, \mref{Cor.}{cor:emitted-identity}, \mref{Rem.}{rem:exactboundary}, \mref{Cor.}{cor:reference-companion}, \mref{Req.}{req:licence-record}, \mref{Req.}{req:constraint-list-by-request}, \mref{Req.}{req:transported-set-certificates}, \mref{Req.}{req:class-marginal-entry}, \mref{Req.}{req:caller-constant-rounding}, \mref{Req.}{req:uncertified-operator-refused}, \mref{Req.}{req:reference-companion}, \mref{Cor.}{cor:emitted-flat}, \mref{Cor.}{cor:two-sector-decided}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:link-row-provenance}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:certify_carried_operators}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:certify_carried_operators}}
 
 \begin{proof}
 (i) The sector projectors are determined by the declared dimensions and
@@ -7896,7 +7896,7 @@ families.
 \metasep \metalabel{Used by}\mref{Req.}{req:party-local-tag}, \mref{Req.}{req:factorised-emission}, \mref{Cor.}{cor:normalized-flat}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:link-row-provenance}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/factors.py}{certiqs_key.reductions.factors:reduce_factors}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/factors.py}{certiqs_key.reductions.factors:reduce_factors}}
 
 \begin{proof}
 (i) By Theorem~\ref{thm:emit}\,(ii) each $F^{f}_{v_f}$ is Hermitian and
@@ -8634,7 +8634,7 @@ $\big(L^{(b)}_{j},\varrho^{(b)}_{j},W^{(b)}_{j}\big)$
 \metasep \metalabel{Used by}\mref{Req.}{req:reference-companion}, \mref{Cor.}{cor:flat-companion}, \extref{../meat-core/contract.pdf}{meat-core/cor:reference-companion-factors}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/companion.py}{certiqs_key.reductions.companion:combined_factor}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/companion.py}{certiqs_key.reductions.companion:combined_factor}}
 
 \begin{proof}
 \emph{(i).} By Corollary~\ref{cor:reference-companion}, $A^{\mathrm{ref}}$ is
@@ -8735,7 +8735,7 @@ $\bowtie_k$ is $\preceq$; and both of these where $\bowtie_k$ is $=$. Then:
 \metasep \metalabel{Used by}\mref{Req.}{req:reference-companion}, \extref{../meat-core/contract.pdf}{meat-core/prop:reference-companion}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:reference-companion-compiled}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/companion.py}{certiqs_key.reductions.companion:relaxed_entries}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/companion.py}{certiqs_key.reductions.companion:relaxed_entries}}
 
 \begin{proof}
 (i) $E_k$ is Hermitian, as a difference of Hermitian operators, so its
@@ -9200,7 +9200,7 @@ with \iface{link_kind_deferred}.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Prop.}{prop:common}, \mref{Rem.}{rem:dominating}, \mref{Def.}{def:link}, \mref{Def.}{def:domination-link}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_link_kind}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_link_kind}}
 
 % claim reductions/req:unpadded-branch-blocks
 \claimsummary{reductions/req:unpadded-branch-blocks}{The engine does not pad the branch blocks of a composite target: a reduction instance emits the blocks its branches supply. A padded variant a submodule proves from \hyperlink{claim-reductions/cor:flagsenough}{Corollary~\ref*{cor:flagsenough}} is emitted only where that submodule's interface declares it.}
@@ -9266,7 +9266,7 @@ issued for, since under another technique the licence must be re-established
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:licence}, \mref{Rem.}{rem:notlicensed}, \mref{Rem.}{rem:gateweight}, \mref{Cor.}{cor:entries}, \mref{Ass.}{ass:recv}
 \metasep accepted
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:issue_licence}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:issue_licence}}
 
 % claim reductions/req:declared-constants-only
 \claimsummary{reductions/req:declared-constants-only}{A constraint entry whose constant is a function of a statistic observed during the run is refused, never built. Such an entry would be unsound regardless of provenance, the licence resting on constants declared before the run.}
@@ -9295,7 +9295,7 @@ this contract proves.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:chain}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_approximate}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_approximate}}
 
 % claim reductions/req:identity-link-recorded
 \claimsummary{reductions/req:identity-link-recorded}{Where nothing is reduced, the artefact carries the identity link rather than an empty chain. An empty chain could not say whether a reduction was performed and found trivial or never considered.}
@@ -9379,7 +9379,7 @@ with \iface{licence_missing}, and a licence without a list with
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:licence}, \mref{Cor.}{cor:entries}, \mref{Req.}{req:uncertified-operator-refused}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_licence_presence}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_licence_presence}}
 
 % claim reductions/req:transported-set-certificates
 \claimsummary{reductions/req:transported-set-certificates}{Whatever the request carries, the engine emits the transported set with the certificate case of each operator. The positivity certificate of every sector projector travels there, and becomes a constraint entry only where a caller requests it as one.}
@@ -9400,7 +9400,7 @@ as an entry (Corollary~\ref{cor:entries}\,(i)).
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Cor.}{cor:pullback}, \mref{Cor.}{cor:entries}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/channels.py}{certiqs_key.reductions.channels:TransportedOperator}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/channels.py}{certiqs_key.reductions.channels:TransportedOperator}}
 
 % claim reductions/req:class-marginal-entry
 \claimsummary{reductions/req:class-marginal-entry}{The engine emits the class-marginal entry only in expectation form, on request, and only where the instance discharges the class-marginal identity; a request for it anywhere else is refused. The entry is never emitted on the strength of a branch that does not establish it.}
@@ -9423,7 +9423,7 @@ strength of a branch that does not establish it.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Rem.}{rem:unsound}, \mref{Def.}{def:reduction-instance}, \mref{Cor.}{cor:entries}, \mref{Req.}{req:class-marginal-operator-form}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_constraint_certificate}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_constraint_certificate}}
 
 % claim reductions/req:caller-constant-rounding
 \claimsummary{reductions/req:caller-constant-rounding}{A caller's inequality constant off the declared lattice is rounded onto it in the direction that enlarges the feasible set, and the direction is recorded. An equality constant off the lattice, or any constant of modulus above one, is refused rather than rounded.}
@@ -9447,7 +9447,7 @@ rounding.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:exactadm}, \mref{Cor.}{cor:entries}, \extref{../foundations/contract.pdf}{foundations/req:rounding-direction}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:rounded_constant}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:rounded_constant}}
 
 % claim reductions/req:uncertified-operator-refused
 \claimsummary{reductions/req:uncertified-operator-refused}{A requested operator is emitted only where a claim gives a condition on the emitted numbers implying its certificate and the engine decides that condition exactly. Every other requested operator is refused, and none is emitted at some other constant or on the caller's word.}
@@ -9477,7 +9477,7 @@ emits a requested operator at some other constant.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Rem.}{rem:unsound}, \mref{Thm.}{thm:licence}, \mref{Cor.}{cor:entries}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_constraint_certificate}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_constraint_certificate}}
 
 % claim reductions/req:party-local-tag
 \claimsummary{reductions/req:party-local-tag}{Every emitted entry carries its reading as a tag: untagged in the form of the source mode, or party-local with a factor scope only on a declared product with a certificate on that factor's channel. A party-local request on a one-factor emission gets the untagged entry.}
@@ -9506,7 +9506,7 @@ not refused.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:licensed}, \mref{Thm.}{thm:licence}, \mref{Rem.}{rem:entry-tags}, \mref{Thm.}{thm:emitted-product}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:party_local_entry}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:party_local_entry}}
 
 % claim reductions/req:licensed-entry-lattice
 \claimsummary{reductions/req:licensed-entry-lattice}{Where the licence is present, every entry of every emitted constraint operator is decided to satisfy the lattice condition before the licence is issued, and the request is refused otherwise. The modulus bound binds these entries, not the coefficients that form them.}
@@ -9528,7 +9528,7 @@ Corollary~\ref{cor:entries}\,(iii)).
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:exactadm}, \mref{Def.}{def:reduction-instance}, \mref{Cor.}{cor:entries}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_licensed_hermiticity}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_licensed_hermiticity}}
 
 \section{Requirements: exact admission and emission}\label{group-reductions/req:exact-admission-refusal}
 \sectionintro{The engine refuses a declaration that is not exactly representable in the field of its arithmetic, and an emitted family it cannot decide exactly admissible. A class the normalizer moves, the flagged last resort included, is disclosed rather than refused, unless the run declares the strict option and would rest on it. It records every displacement, kept or moved class and rounding direction of an emission, emits the reference companion beside the artefact where a reference is handed, with no normalizer and its entries relaxed, emits each \termref{term-reduction-instance}{reduction instance}'s party partition with its sector map, and emits several \termref{term-measuring-parties}{measuring parties}' artefacts with their combination rule rather than a product.}
@@ -9610,7 +9610,7 @@ with a multiple of the identity in the last resort (3).
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:exactadm}, \mref{Def.}{def:emitnorm}, \mref{Thm.}{thm:emit}, \mref{Req.}{req:emission-record}, \mref{Req.}{req:reference-companion}, \extref{../foundations/contract.pdf}{foundations/req:snap-reference}, \extref{../foundations/contract.pdf}{foundations/req:support-safe-snap}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/prop:noise-floor}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_emitted_family}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_emitted_family}}
 
 % claim reductions/req:emission-record
 \claimsummary{reductions/req:emission-record}{Every emission records the lattice exponent and the strict option, each displacement, the kept and moved classes with the step that snapped each, and every rounding direction. It names each moved sector, which rests on the snapped-measurement premise unless evaluated off its snap.}
@@ -9675,7 +9675,7 @@ Theorem~\ref{thm:emit}\,(vi)).
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:emitnorm}, \mref{Thm.}{thm:emit}, \mref{Rem.}{rem:emitclaim}, \mref{Req.}{req:reference-companion}, \extref{../foundations/contract.pdf}{foundations/def:evaluated-off-snap}, \extref{../foundations/contract.pdf}{foundations/req:snap-reference}, \extref{../foundations/contract.pdf}{foundations/req:support-safe-snap}, \extref{../foundations/contract.pdf}{foundations/req:who-snaps}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}
 \metasep \metalabel{Assumes}\extaref{../foundations/contract.pdf}{foundations/ass:snapped-measurement}{A-SNAP}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/artifact.py}{certiqs_key.reductions.artifact:EmissionRecord}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/artifact.py}{certiqs_key.reductions.artifact:EmissionRecord}}
 
 % claim reductions/req:reference-companion
 \claimsummary{reductions/req:reference-companion}{Where a reference is handed or the normalizer moved a class, the engine runs the same construction exactly on the reference, or on the snapped blocks, with no normalizer, and emits the companion's enclosures, factor ones where carried, and its entries, requested ones where certified there.}
@@ -9842,7 +9842,7 @@ datum is the \termref{term-handed-datum}{handed datum}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:reduction-instance}, \mref{Def.}{def:emitnorm}, \mref{Cor.}{cor:entries}, \mref{Cor.}{cor:reference-companion}, \mref{Cor.}{cor:companion-factor-enclosure}, \mref{Lem.}{lem:row-relaxation}, \mref{Req.}{req:licensed-entry-lattice}, \mref{Req.}{req:emission-record}, \mref{Rem.}{rem:published}, \mref{Cor.}{cor:flat-companion}, \extref{../foundations/contract.pdf}{foundations/def:evaluated-off-snap}, \extref{../foundations/contract.pdf}{foundations/def:exact-island}, \extref{../foundations/contract.pdf}{foundations/def:factor-enclosure}, \extref{../foundations/contract.pdf}{foundations/lem:recentred-enclosure}, \extref{../foundations/contract.pdf}{foundations/req:snap-reference}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:bracket-on-reference}, \extref{../meat-core/contract.pdf}{meat-core/req:companion-admission}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/req:dark-composed-reference}
 \metasep \metalabel{Used by}\extref{../meat-core/contract.pdf}{meat-core/req:companion-admission}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/companion.py}{certiqs_key.reductions.companion:reference_companion}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/companion.py}{certiqs_key.reductions.companion:reference_companion}}
 
 % claim reductions/req:party-label
 \claimsummary{reductions/req:party-label}{Each reduction instance's party partition is emitted with its sector map: the default one, every factor Bob's, unless a party label is declared. Where several parties measure, each factor's artefact carries that factor's own label.}
@@ -9864,7 +9864,7 @@ carries that factor's own label with its own sector map
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:reduction-instance}, \mref{Thm.}{thm:emit}, \mref{Thm.}{thm:emitted-product}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/sectors.py}{certiqs_key.reductions.sectors:party_partition_statement}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/sectors.py}{certiqs_key.reductions.sectors:party_partition_statement}}
 
 % claim reductions/req:factorised-emission
 \claimsummary{reductions/req:factorised-emission}{Where several parties measure, the engine emits one artefact per factor, each with its party label, in the declared order, together with the combination rule. It emits, declares and rounds no entry of any product element.}
@@ -9884,7 +9884,7 @@ product element $F_v$ (Theorem~\ref{thm:emitted-product}).
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:emitted-product}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/factors.py}{certiqs_key.reductions.factors:reduce_factors}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/factors.py}{certiqs_key.reductions.factors:reduce_factors}}
 
 \section{Requirements: the assumption ledger}\label{group-reductions/req:assumption-ledger}
 \sectionintro{The emitted assumption ledger carries the rows of the emission's assumptions under their presence rules and marks those that are never verified. It refuses a supplier artefact of a version the caller has not declared accepted, passes the supplier's ledger through entire, refuses one with a repeated or missing key, and relies only on supplier presence rules that omit no premise an imported fact rests on. It omits the row of the supplier assumption only where the run attests that it built every receiver artefact read and each is exact with rigorous weights (\hyperlink{claim-reductions/req:recv-row-provenance}{Requirement~\ref*{req:recv-row-provenance}}). The engine declares the output-state model of the test statistics.}
@@ -9934,7 +9934,7 @@ no such closure contains.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Ass.}{ass:recv}, \mref{Ass.}{ass:probe}, \mref{Ass.}{ass:tsm}, \mref{Ass.}{ass:constdecl}, \mref{Req.}{req:supplier-ledger-pass-through}, \mref{Req.}{req:recv-row-provenance}, \extref{../transmitter/contract.pdf}{transmitter/ass:src}
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/emit.py}{certiqs_key.reductions.emit:emitted_assumption_rows}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/emit.py}{certiqs_key.reductions.emit:emitted_assumption_rows}}
 
 % claim reductions/req:never-verified-assumptions
 \claimsummary{reductions/req:never-verified-assumptions}{The ledger marks as never verifiable the row of every assumption the engine never verifies, as its verification field says, whichever module states it. Validation decides the declared data the assumptions are read with, and no code path decides more of a never-verified one.}
@@ -9963,7 +9963,7 @@ Definition~\ref{def:joint-family}.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:system-setting}, \mref{Def.}{def:joint-family}, \extref{../transmitter/contract.pdf}{transmitter/ass:src}
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/artifact.py}{certiqs_key.reductions.artifact:assumption_ledger}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/artifact.py}{certiqs_key.reductions.artifact:assumption_ledger}}
 
 % claim reductions/req:supplier-ledger-pass-through
 \claimsummary{reductions/req:supplier-ledger-pass-through}{The row of \hyperlink{claim-reductions/ass:recv}{A-RECV} carries every machine key of the supplied ledger, as supplied and in the supplier's order, beside the artefact's version. The engine keeps no list of the supplier's keys and adds no presence rule of its own.}
@@ -10033,7 +10033,7 @@ Requirement~\ref{req:supplier-ledger-refusals} carry as well.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Ass.}{ass:recv}, \mref{Req.}{req:supplier-ledger-refusals}, \mref{Req.}{req:recv-row-provenance}
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_receiver_spec}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/validation.py}{certiqs_key.reductions.validation:rule_receiver_spec}}
 
 % claim reductions/req:supplier-presence-rules
 \claimsummary{reductions/req:supplier-presence-rules}{The supplier's presence rules, read as installed, may omit a key of the imported facts' closure only where the facts imported through it hold without it, and a change of the rules must meet this too. The pass-through then never drops a premise an imported fact rests on.}
@@ -10158,7 +10158,7 @@ Requirement~\ref{req:assumption-ledger} says.
 \claimreading{Where this run built the receiver artefact itself from your declared receiver, your declaration describes a valid receiver exactly, and every high-photon weight was computed rigorously, the report does not list the premise that a supplied receiver file is genuine and true of your device (\hyperlink{claim-reductions/ass:recv}{A-RECV}). What that premise says then follows from the receiver's theorems under the receiver's own assumptions, which the report lists, and whether those theorems are accepted is shown by their status in the report. Wherever a weight was evaluated in floating point, the receiver was admitted only within its tolerances, or the receiver file came from outside the run, the report keeps \hyperlink{claim-reductions/ass:recv}{A-RECV}.}
 \claimmeta{\metalabel{Motivated by}\mref{Ass.}{ass:recv}, \mref{Rem.}{rem:recv-scope}, \mref{Req.}{req:assumption-ledger}, \mref{Req.}{req:supplier-ledger-pass-through}, \mref{Req.}{req:supplier-ledger-refusals}, \mref{Req.}{req:supplier-version-accepted}, \mref{Prop.}{prop:route}, \mref{Rem.}{rem:receiver-imports}, \mref{Req.}{req:supplier-eig-record}, \extref{../foundations/contract.pdf}{foundations/ass:snapped-measurement}, \extref{../foundations/contract.pdf}{foundations/def:declared-data}, \extref{../protocol-compiler/contract.pdf}{protocol-compiler/req:link-row-provenance}, \extref{../receiver/contract.pdf}{receiver/ass:eig}, \extref{../receiver/contract.pdf}{receiver/ass:trust}, \extref{../receiver/contract.pdf}{receiver/cor:unconditioned-family}, \extref{../receiver/contract.pdf}{receiver/def:setting-family}, \extref{../receiver/contract.pdf}{receiver/def:slot}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/def:darkadm}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/prop:efficiency-normalization}, \extref{../receiver/contract.pdf}{receiver/detector-imperfections/thm:dark-counts}, \extref{../receiver/contract.pdf}{receiver/req:evaluation-label}, \extref{../receiver/contract.pdf}{receiver/req:exact-route-decision}, \extref{../receiver/contract.pdf}{receiver/req:rigorous-weight}, \extref{../receiver/contract.pdf}{receiver/thm:click-povm}, \extref{../receiver/contract.pdf}{receiver/thm:coarse-graining}, \extref{../receiver/contract.pdf}{receiver/thm:enclosed-blocks}, \extref{../receiver/contract.pdf}{receiver/thm:enclosed-weight}, \extref{../receiver/contract.pdf}{receiver/thm:exact-and-evaluated}, \extref{../receiver/contract.pdf}{receiver/thm:representation-independence}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/emit.py}{certiqs_key.reductions.emit:receiver_row_omitted_on_provenance}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/emit.py}{certiqs_key.reductions.emit:receiver_row_omitted_on_provenance}}
 
 % claim reductions/req:output-state-statistics
 \claimsummary{reductions/req:output-state-statistics}{The engine declares the output-state model of the test statistics and emits no state-independent test fraction. Every public choice of known bias enters through the statistics of the emitted family, as \hyperlink{claim-reductions/ass:tsm}{A-TSM} states.}
@@ -10369,7 +10369,7 @@ Then:
 \metasep \metalabel{Used by}\mref{Rem.}{rem:tworoutes}, \mref{Prop.}{prop:weight-monotone}, \mref{Rem.}{rem:weightfree}, \mref{Rem.}{rem:published}, \mref{Prop.}{prop:precomposed-blocks}, \mref{Cor.}{cor:fssinstance}, \mref{Prop.}{prop:flat-instance}, \mref{Cor.}{cor:emitted-flat}, \mref{Cor.}{cor:two-sector-decided}, \mref{Cor.}{cor:flat-companion}, \mref{Req.}{req:total-weight-refusal}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 (i) \emph{$\{\Mwp_v\}$ is a POVM on $\Bsys_{\gtN}$}: $\Mwp_v\succeq0$ by
@@ -11146,7 +11146,7 @@ is, when $\Yset=\{y_i\}$), the conservative value, which reduces
 \metasep \metalabel{Used by}\mref{Cor.}{cor:oneabsorbing}, \mref{Rem.}{rem:absorbneeded}, \mref{Rem.}{rem:fibre}, \mref{Rem.}{rem:colstoch}, \mref{Rem.}{rem:minweight}, \mref{Rem.}{rem:darkcompose}, \mref{Rem.}{rem:receiver-imports}, \mref{Prop.}{prop:flat-instance}, \mref{Cor.}{cor:emitted-flat}, \mref{Req.}{req:absorbing-bounded-letters}, \mref{Req.}{req:supplier-version}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_reductions.py}{registry_reductions.py}}
 
 \begin{proof}
 (i) Fix $i$ and $t$. Split the sum over columns and use \eqref{eq:absorbing}
@@ -11263,7 +11263,7 @@ and put
 \claimmeta{\metalabel{Uses}\mref{Def.}{def:reduction-instance}, \mref{Def.}{def:emitnorm}, \mref{Def.}{def:targets}, \mref{Prop.}{prop:chain}, \mref{Lem.}{lem:descent}, \mref{Def.}{def:weight-route}, \mref{Prop.}{prop:flat-instance}, \extref{../foundations/contract.pdf}{foundations/def:exact-reference}, \extref{../foundations/contract.pdf}{foundations/def:snap}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/wpfss/weights.py}{certiqs_key.reductions.wpfss.weights:post_processed_preserved_blocks}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/wpfss/weights.py}{certiqs_key.reductions.wpfss.weights:post_processed_preserved_blocks}}
 
 \begin{proof}
 (i) Each $\widetilde B^{(m)}_{y|t}$ is a combination of Hermitian positive
@@ -11917,7 +11917,7 @@ the handed one does.
 \metasep \metalabel{Used by}\mref{Prop.}{prop:precomposed-blocks}, \mref{Cor.}{cor:emitted-flat}, \mref{Cor.}{cor:two-sector-decided}, \mref{Cor.}{cor:flat-companion}, \mref{Cor.}{cor:normalized-flat}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/wpfss/construction.py}{certiqs_key.reductions.wpfss.construction:flat_instance}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/wpfss/construction.py}{certiqs_key.reductions.wpfss.construction:flat_instance}}
 
 \begin{proof}
 (I1) \emph{Formation and admissibility of the handed datum.} For $v=(y,t)$,
@@ -12105,7 +12105,7 @@ instance's link and its emitted family.
 \metasep \metalabel{Used by}\mref{Cor.}{cor:normalized-flat}, \mref{Req.}{req:normalized-link-record}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/wpfss/api.py}{certiqs_key.reductions.wpfss.api:reduce_flat}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/wpfss/api.py}{certiqs_key.reductions.wpfss.api:reduce_flat}}
 
 \begin{proof}
 Proposition~\ref{prop:flat-instance} makes $\mathcal{J}_{\mathrm{flat}}$ a
@@ -12214,7 +12214,7 @@ Then:
 \metasep \metalabel{Used by}\mref{Cor.}{cor:emitted-flat}, \mref{Cor.}{cor:flat-companion}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:_two_sector_certificate}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/constraints.py}{certiqs_key.reductions.constraints:_two_sector_certificate}}
 
 \begin{proof}
 No step of (i) and (ii) reads a property of the substrate beyond its
@@ -12477,7 +12477,7 @@ $\mathcal{J}_{\mathrm{flat}}\coloneqq\mathcal{J}'_{\mathrm{flat}}\circ\Phi$.
 \metasep \metalabel{Used by}\mref{Req.}{req:normalized-link-record}, \mref{Req.}{req:normalized-branch-refusal}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/wpfss/api.py}{certiqs_key.reductions.wpfss.api:FlatInstanceBuilder}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/wpfss/api.py}{certiqs_key.reductions.wpfss.api:FlatInstanceBuilder}}
 
 \begin{proof}
 $\Hs{\Chan}$ is separable (Definition~\ref{def:system-setting}) and $\Phi$ is
@@ -12755,7 +12755,7 @@ the same loss in front, and its target and entries are unchanged.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:sound}, \mref{Def.}{def:link}, \mref{Lem.}{lem:precomposed-instance}, \mref{Req.}{req:channel-witness}, \mref{Cor.}{cor:emitted-flat}, \mref{Cor.}{cor:normalized-flat}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/wpfss/construction.py}{certiqs_key.reductions.wpfss.construction:normalized_precomposition}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/wpfss/construction.py}{certiqs_key.reductions.wpfss.construction:normalized_precomposition}}
 
 % claim reductions/wpfss/req:normalized-branch-refusal
 \claimsummary{reductions/wpfss/req:normalized-branch-refusal}{An artefact that embeds the flat instance as a branch of a branching instance, the register instance included, reads only a receiver artefact compiled without a factored loss, and refuses one compiled at a factor below one.}
@@ -12776,7 +12776,7 @@ factored loss $t=1$, and refuses one with $t<1$ with
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:instrument-instance}, \mref{Cor.}{cor:register-instance}, \mref{Cor.}{cor:normalized-flat}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/reductions/wpfss/validation.py}{certiqs_key.reductions.wpfss.validation:rule_normalized_branch}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/reductions/wpfss/validation.py}{certiqs_key.reductions.wpfss.validation:rule_normalized_branch}}
 
 \clearpage
 \part{Domination links}

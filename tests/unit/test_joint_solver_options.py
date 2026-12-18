@@ -448,7 +448,7 @@ def test_pairwise_certifies_at_least_vanilla_at_equal_small_budgets(name: str) -
     The bracket is a maximum over noisy per-iterate linearizations and no rule
     guarantees it iteration by iteration. What the rule does guarantee is that
     each step searches at least as low as the vanilla step from the same
-    iterate; the certified number following is what these toys show.
+    iterate; h_cert following is what these toys show.
     """
     budget = 30
     _maps, vanilla = _run_toy(name, JointFrankWolfeOptions(max_iterations=budget))

@@ -33,6 +33,7 @@ from collections.abc import Callable, Mapping, Sequence
 from fractions import Fraction
 from typing import Any, Final
 
+from certiqs_key.foundations.assurance import Assurance
 from certiqs_key.runs.report._render import (
     _CHECK_HEADER,
     RESIDUE_NOTE,
@@ -100,7 +101,7 @@ from certiqs_key.runs.report.explain import (
     refused_numbers,
 )
 from certiqs_key.runs.report.explain import statement_status as explain_statement_status
-from certiqs_key.runs.report.glossary import Term, terms
+from certiqs_key.runs.report.glossary import Term, terms, tier_label
 from certiqs_key.runs.report.inputs import input_label, upper_decimal
 from certiqs_key.runs.report.model import (
     ClaimRef,
@@ -321,9 +322,9 @@ def _tagged(short_ids: Sequence[str], tags: Sequence[str]) -> Rich:
     return rich
 
 
-#: The guarantee's qualification on a first-order run:
-#: the premise list does not cover the floating-point h_lb.
-FIRST_ORDER_GAP: Final[str] = (
+#: The guarantee's qualification on a run reported at the ``float_bound``
+#: tier: the premise list does not cover the floating-point h_lb.
+FLOAT_BOUND_GAP: Final[str] = (
     "On this run it also needs the computed lower bound on the attacker's "
     "worst-case uncertainty per round (h_lb) to lie below that worst case "
     "(h_low), which no premise covers: the bound's proof is exact, and its "
@@ -332,19 +333,22 @@ FIRST_ORDER_GAP: Final[str] = (
 )
 
 
-#: Whether the guarantee's clause on a first-order run's computed h_lb
-#: applies, by the run's reported tier: the claim's reading states it for
-#: every run, and a reader of a certified run could not tell (the stage-9
-#: experimentalist reader).
+#: Whether the guarantee's clause on the computed h_lb applies, by the run's
+#: reported tier (keyed by its identifier, the label read from the term
+#: list): the claim's reading states it for every run, and a reader of a run
+#: at the ``enclosed_bound`` tier could not tell (the stage-9 experimentalist
+#: reader).
 TIER_CLAUSE: Final[Mapping[str, str]] = {
-    "certified": (
-        "This run's key length is certified (h_cert, every arithmetic step exact "
-        "or rigorously enclosed), so the clause on a first-order run's computed "
-        "h_lb does not apply to it."
+    Assurance.ENCLOSED_BOUND: (
+        "This run's key length is computed from the certified bound h_cert, "
+        f"reported as {tier_label(Assurance.ENCLOSED_BOUND, article=True)} (every "
+        "arithmetic step exact or rigorously enclosed), so the clause on the "
+        "computed h_lb does not apply to it."
     ),
-    "first-order": (
-        "This run's key length is first-order, so that clause applies: its "
-        "computed h_lb is not proved to lie below h_low."
+    Assurance.FLOAT_BOUND: (
+        "This run's key length is computed from "
+        f"{tier_label(Assurance.FLOAT_BOUND, article=True)}, so that clause "
+        "applies: its computed h_lb is not proved to lie below h_low."
     ),
 }
 
@@ -430,10 +434,10 @@ def _link_first(rich: Rich, word: str, href: str) -> Rich:
 
 
 def _numerics_link(ctx: _Context) -> Link:
-    """Return where the first-order floating-point gap is explained on this page.
+    """Return where the floating-point gap of h_lb is explained on this page.
 
     "The engine's numerics" where the page renders a numerical-trust premise;
-    otherwise Not counted, whose first-order line names the gap: a run whose
+    otherwise Not counted, whose line on h_lb names the gap: a run whose
     receiver weights are all enclosed engages no such premise
     (``receiver/req:eig-ledger-row``).
     """
@@ -444,7 +448,7 @@ def _numerics_link(ctx: _Context) -> Link:
 
 def _guarantee(
     writer: Writer, guarantee: Guarantee | None, ctx: _Context, *, sweep: bool,
-    first_order: bool = False, formed: Sequence[ClaimRef] = (),
+    float_bound: bool = False, formed: Sequence[ClaimRef] = (),
     route: Sequence[ClaimRef] = (), route_accepted: bool = False,
     tier: str | None = None,
 ) -> None:
@@ -470,11 +474,11 @@ def _guarantee(
     reading = "" if claim is None else claim["user_statement"] or ""
     # The reading of cor:composed-security names the gap itself; an older
     # table's reading gets it from here.
-    if first_order and "h_lb" not in reading:
-        writer.paragraph([*_rich_text(FIRST_ORDER_GAP, ctx), " (",
+    if float_bound and "h_lb" not in reading:
+        writer.paragraph([*_rich_text(FLOAT_BOUND_GAP, ctx), " (",
                           _numerics_link(ctx), ")"])
     elif "h_lb" in reading and tier is not None and tier in TIER_CLAUSE:
-        # The reading names the first-order clause for every run; this run's
+        # The reading names the clause on h_lb for every run; this run's
         # tier says whether it applies here (the stage-9 readers).
         writer.paragraph(_rich_text(TIER_CLAUSE[tier], ctx))
     if "composable" in reading:
@@ -565,8 +569,8 @@ def _summary(
 
     writer.heading(3, titles["guarantee"], "guarantee")
     _guarantee(writer, summary["guarantee"], ctx, sweep=False,
-               first_order=report["sections"]["result"]["reported_tier"]
-               == "first-order",
+               float_bound=report["sections"]["result"]["reported_tier"]
+               == Assurance.FLOAT_BOUND,
                formed=report["sections"]["result"]["statement_claims"],
                route=report["sections"]["result"]["route_claims_below_accepted"],
                route_accepted=report["sections"]["result"].get(
@@ -589,7 +593,7 @@ def _summary(
             "check them. Each links to its statement and to what it means for "
             "this run.",
         ]
-        if report["sections"]["result"]["reported_tier"] == "first-order":
+        if report["sections"]["result"]["reported_tier"] == Assurance.FLOAT_BOUND:
             intro += [
                 " None of them covers the floating-point arithmetic of the "
                 "first-order bound (see ", _numerics_link(ctx), ").",
@@ -705,6 +709,15 @@ def _entries(block: OperatorBlock) -> list[Sequence[str | float]]:
 
 def _text(text: str) -> Rich:
     return [text]
+
+
+def _tier_shown(tier: str | None) -> str | None:
+    """Return a reported tier as the reader sees it: its label, or ``None``.
+
+    The report carries the identifier (``foundations/def:tiers``); the label
+    is the term list's (:func:`~certiqs_key.runs.report.glossary.tier_label`).
+    """
+    return None if tier is None else tier_label(tier)
 
 
 def _scalar_table(
@@ -1251,7 +1264,7 @@ def _setup(
             def box() -> None:
                 writer.table(
                     _header(["Acceptance category", "Honest probability",
-                             "Allowed frequency", "Allowed count"], ctx),
+                             "Allowed frequency (rounded)", "Allowed count"], ctx),
                     [[[row["outcome"]], [_probability(row["probability"])],
                       [_frequency_range(row["lower"], row["upper"])],
                       [_count_range(row["count_min"], row["count_max"],
@@ -1354,10 +1367,12 @@ def _how_computed(writer: Writer, report: KeyRateReport, ctx: _Context) -> None:
     sections = report["sections"]
     result = sections["result"]
     # The claim of the number the key length is computed from: on a run
-    # reported at the certified tier the certified corollary, not the
-    # first-order theorem, whose reading says the key rate rests on h_lb.
+    # reported at the enclosed_bound tier the certified corollary, not the
+    # theorem of the first-order bound, whose reading says the key rate rests
+    # on h_lb.
     bound_claim = (
-        CERTIFIED_CLAIM if result["reported_tier"] == "certified" else FIRSTORDER_CLAIM
+        CERTIFIED_CLAIM if result["reported_tier"] == Assurance.ENCLOSED_BOUND
+        else FIRSTORDER_CLAIM
     )
     refusal = result["refusal"]
     if refusal is not None:
@@ -1384,7 +1399,7 @@ def _how_computed(writer: Writer, report: KeyRateReport, ctx: _Context) -> None:
         ("rate per round", result["rate_per_round"]),
         ("rounds", result["rounds"]),
         *_alpha_rows(result["alpha"]),
-        ("reported tier", result["reported_tier"]),
+        ("reported tier", _tier_shown(result["reported_tier"])),
         ("security parameter", security["value"]),
         *((f"term {name}", value) for name, value in security["terms"].items()),
         ("authentication factor", security["auth_factor"]),
@@ -1696,7 +1711,7 @@ def _sweep_summary(
     ])
     writer.heading(3, "What the guarantee means", "guarantee")
     _guarantee(writer, common["guarantee"], ctx, sweep=True,
-               first_order=any(point["reported_tier"] == "first-order"
+               float_bound=any(point["reported_tier"] == Assurance.FLOAT_BOUND
                                for point in sweep["points"]))
     writer.heading(3, "Not counted", "not-counted")
     _flags(writer, common["not_counted"], ctx)
@@ -1740,7 +1755,7 @@ def _sweep_points(
             _value(point["key_length"]),
             _value(point["net_key_length"]),
             _value(point["rate_per_round"]),
-            _value(point["reported_tier"]),
+            _value(_tier_shown(point["reported_tier"])),
             _value(point["security_parameter"]),
             [point["outcome"]] if point["refusal"] is None
             else [point["outcome"], " ", Code(str(point["refusal"]["reason"]))],

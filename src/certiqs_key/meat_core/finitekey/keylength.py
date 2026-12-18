@@ -598,7 +598,7 @@ def _authentication_key_bits(k_auth: int) -> int:
 
 
 def check_security_statement(
-    eps_pa: float, eps_ev: float, eps_auth: float = 0.0
+    eps_pa: float | Fraction, eps_ev: float | Fraction, eps_auth: float = 0.0
 ) -> None:
     """Raise unless the budgets leave a security statement to make.
 
@@ -857,44 +857,49 @@ def key_length(
             "Phi[omega], so Pr[Omega_AT] = 0 for every attack and there is no "
             "run on which a key would be produced"
         )
-    # log2(1/eps) is written -log2(eps): the same real number, and it does not
-    # overflow for an eps below 2^-1024, where 1.0/eps would become inf and turn
-    # a finite deduction into a crash.
-    bound = (
-        rounds * h_low
-        - lambda_ec
-        - math.ceil(-math.log2(eps_ev))
-        - (alpha / (alpha - 1.0)) * (-math.log2(eps_pa))
-        + 1.0
+    # Formed over the rationals, as from a bound: a binary64 sum can round up
+    # across an integer and give one bit more than the expression.
+    return max(
+        0,
+        _exact_first_order_floor(
+            rounds, h_low, lambda_ec, eps_ev, eps_pa, alpha, ideal_hash
+        ),
     )
-    if not ideal_hash:
-        bound -= 1.0
-    return max(0, math.floor(bound))
 
 
-def _ceil_log2_reciprocal(epsilon: float) -> int:
-    """Return ``ceil(log2(1/eps))`` for a machine ``eps`` in ``(0, 1]``, exactly.
+def ceil_log2_reciprocal(epsilon: float | Fraction) -> int:
+    """Return ``ceil(log2(1/eps))`` for a rational ``eps`` in ``(0, 1]``, exactly.
 
-    ``math.frexp`` splits ``eps = f 2^k`` with ``f in [0.5, 1)``, EXACTLY -- it
-    is a bit-field read, not an approximation. Then
-    ``log2(eps) in [k-1, k)``, with the left end attained exactly when
-    ``f = 1/2``; in either case ``ceil(-log2(eps)) = 1 - k``, because ``1 - k``
-    is an integer, ``-log2(eps) <= 1 - k`` and ``-log2(eps) > -k``. No
-    logarithm is evaluated, so no rounding of one can move the ceiling across
-    an integer.
+    The length of the error-verification hash, wherever one is needed: every
+    key length, its recorded deduction and the report's instruction read this
+    one function. It compares powers of two (:func:`_ceil_log2`) and evaluates
+    no logarithm: for the largest binary64 number below ``2^-32`` a binary64
+    logarithm rounds to 32 before its ceiling is taken, one bit short of the
+    33 the budget needs.
     """
-    return 1 - math.frexp(epsilon)[1]
+    return _ceil_log2(1 / Fraction(epsilon))
 
 
-def _log2_reciprocal_upper(epsilon: float) -> Fraction:
+def _split_budget(epsilon: float | Fraction) -> tuple[int, Fraction]:
+    """Return ``(m, r)`` with ``eps = r / 2^m`` and ``r`` in ``[1, 2)``, exactly.
+
+    So ``log2(1/eps) = m - log2(r)``: an integer exactly when ``r = 1``, and
+    irrational otherwise, ``r`` being rational. It holds for every rational
+    ``eps`` in ``(0, 1]``, whatever its denominator.
+    """
+    exact = Fraction(epsilon)
+    exponent = _ceil_log2(1 / exact)
+    return exponent, exact * 2**exponent
+
+
+def _log2_reciprocal_upper(epsilon: float | Fraction) -> Fraction:
     """Return an exact rational at or ABOVE ``log2(1/eps)`` for ``eps`` in ``(0, 1]``.
 
-    Two branches, and the split is what keeps the first-order key length both
-    rigorous and tight:
+    Two branches on ``eps = r / 2^m`` (:func:`_split_budget`), and the split is
+    what keeps the key length from ``h_lb`` both rigorous and tight:
 
-    * ``eps = 2^{k-1}`` exactly -- which every declared budget in practice is,
-      and every frozen fixture -- gives ``log2(1/eps) = 1 - k`` EXACTLY, an
-      integer :func:`_ceil_log2_reciprocal` reads off ``math.frexp``. Using an
+    * ``r = 1``, a power of two -- which every declared budget in practice is,
+      and every frozen fixture -- gives ``log2(1/eps) = m`` EXACTLY. Using an
       enclosure here would throw away a whole key bit at every such parameter
       set, because the enclosure's upper endpoint sits strictly above an
       integer the true value attains.
@@ -902,9 +907,7 @@ def _log2_reciprocal_upper(epsilon: float) -> Fraction:
       needed is an UPPER bound, and this branch forms one in exact rational
       arithmetic on Python integers, trusting no libm (a ``math.log2``
       rounded up by one ulp would trust the platform's ``log2`` to one
-      ulp). With ``eps = p / 2^k``, ``p`` odd of bit length ``L``,
-      ``log2(1/eps) = k - (L - 1) - log2(r)`` for ``r = p / 2^(L-1)`` in
-      ``[1, 2)``; ``ln r = 2 atanh(z)`` with ``z = (r - 1) / (r + 1)`` in
+      ulp). ``ln r = 2 atanh(z)`` with ``z = (r - 1) / (r + 1)`` in
       ``[0, 1/3)``, whose series has positive terms, so a partial sum is a
       lower bound and the tail after ``J`` terms is at most
       ``2 z^(2J+1) / ((2J+1)(1 - z^2))``; the same series at ``z = 1/3``
@@ -919,14 +922,11 @@ def _log2_reciprocal_upper(epsilon: float) -> Fraction:
     rigorous, so it
     rests on no platform property.
     """
-    numerator, denominator = epsilon.as_integer_ratio()
-    shift = denominator.bit_length() - 1
-    if numerator == 1:
-        return Fraction(shift)
-    length = numerator.bit_length()
-    half = 1 << (length - 1)
-    ln_r_low = _two_atanh_bounds(Fraction(numerator - half, numerator + half))[0]
-    upper = shift - (length - 1) - ln_r_low / _LN2_UPPER
+    exponent, ratio = _split_budget(epsilon)
+    if ratio == 1:
+        return Fraction(exponent)
+    ln_r_low = _two_atanh_bounds((ratio - 1) / (ratio + 1))[0]
+    upper = exponent - ln_r_low / _LN2_UPPER
     scale = 1 << _LOG2_BITS
     return Fraction(-((-upper.numerator * scale) // upper.denominator), scale)
 
@@ -960,8 +960,8 @@ def _exact_first_order_floor(
     rounds: int,
     bound: float,
     lambda_ec: int,
-    eps_ev: float,
-    eps_pa: float,
+    eps_ev: float | Fraction,
+    eps_pa: float | Fraction,
     alpha: float,
     ideal_hash: bool,
 ) -> int:
@@ -973,7 +973,7 @@ def _exact_first_order_floor(
     Every term but one is exact rational data: ``bound`` is a machine number
     and hence a rational, ``n`` and ``lambda_EC`` are integers,
     ``alpha/(alpha-1)`` is a quotient of machine numbers, and
-    ``ceil(log2(1/eps_EV))`` is the integer :func:`_ceil_log2_reciprocal`
+    ``ceil(log2(1/eps_EV))`` is the integer :func:`ceil_log2_reciprocal`
     returns without evaluating a logarithm.
 
     The one possibly-transcendental term, ``log2(1/eps_PA)``, is SUBTRACTED, so
@@ -989,7 +989,7 @@ def _exact_first_order_floor(
     total = (
         rounds * Fraction(bound)
         - lambda_ec
-        - _ceil_log2_reciprocal(eps_ev)
+        - ceil_log2_reciprocal(eps_ev)
         - (Fraction(alpha) / (Fraction(alpha) - 1)) * _log2_reciprocal_upper(eps_pa)
         + 1
     )
@@ -1003,8 +1003,8 @@ def key_length_from_bound(
     rounds: int,
     h: float,
     lambda_ec: int,
-    eps_ev: float,
-    eps_pa: float,
+    eps_ev: float | Fraction,
+    eps_pa: float | Fraction,
     alpha: float,
     ideal_hash: bool = True,
     eps_auth: float = 0.0,
@@ -1112,8 +1112,8 @@ def certified_key_length(
     rounds: int,
     h: Fraction,
     lambda_ec: int,
-    eps_ev: float,
-    eps_pa: float,
+    eps_ev: float | Fraction,
+    eps_pa: float | Fraction,
     alpha: float,
     ideal_hash: bool = True,
     eps_auth: float = 0.0,
@@ -1121,13 +1121,17 @@ def certified_key_length(
 ) -> tuple[int, bool]:
     """Return ``l_max`` of ``def:max-key-length`` at ``max{0, h}``, exactly; the clamp.
 
-    ``meat-core/frank-wolfe/req:certified-evaluation`` (vi), for the certified
-    number ``h``: ``c = n h - lambda_EC - ceil(log2(1/eps_EV)) + 1`` exact (the
-    ceiling by :func:`_ceil_log2`), and ``tau = (alpha/(alpha - 1))
-    log2(1/eps_PA)`` exact where ``1/eps_PA`` is a power of two, otherwise
+    ``meat-core/frank-wolfe/req:certified-evaluation`` (vi), for ``h = h_cert``,
+    the ``enclosed_bound`` number:
+    ``c = n h - lambda_EC - ceil(log2(1/eps_EV)) + 1`` exact (the ceiling by
+    :func:`ceil_log2_reciprocal`), and ``tau = (alpha/(alpha - 1)) log2(1/eps_PA)``
+    exact where ``1/eps_PA`` is a power of two, otherwise
     enclosed in ``[L, U]`` by the ``atanh`` series and refined until
     ``floor(c - U) = floor(c - L)``, which is then ``floor(c - tau)``: ``tau``
-    is irrational there, so the refinement ends. The parameters are refused
+    is irrational there, so the refinement ends. Any rational budget is read
+    exactly, a ``Fraction`` such as ``1/10`` included: the requirement states
+    the refinement for a binary64 ``eps_PA``, and its argument holds for every
+    rational one (:func:`_split_budget`). The parameters are refused
     exactly as :func:`key_length_from_bound` refuses them; ``ideal_hash``
     false subtracts the one bit it subtracts there.
     """
@@ -1143,23 +1147,20 @@ def certified_key_length(
         k_auth=k_auth,
     )
     clamped = h < 0
-    c = rounds * max(Fraction(0), h) - lambda_ec - _ceil_log2(1 / Fraction(eps_ev)) + 1
+    c = rounds * max(Fraction(0), h) - lambda_ec - ceil_log2_reciprocal(eps_ev) + 1
     if not ideal_hash:
         c -= 1
     order = Fraction(alpha) / (Fraction(alpha) - 1)
-    numerator, denominator = Fraction(eps_pa).as_integer_ratio()
-    shift = denominator.bit_length() - 1
-    if numerator == 1:
-        return max(0, math.floor(c - order * shift)), clamped
-    length = numerator.bit_length()
-    half = 1 << (length - 1)
-    z = Fraction(numerator - half, numerator + half)
+    exponent, ratio = _split_budget(eps_pa)
+    if ratio == 1:
+        return max(0, math.floor(c - order * exponent)), clamped
+    z = (ratio - 1) / (ratio + 1)
     terms = _ATANH_TERMS
     while True:
         low_r, high_r = _two_atanh_bounds(z, terms)
         low_2, high_2 = _two_atanh_bounds(Fraction(1, 3), terms)
-        whole = shift - (length - 1)
-        low, high = order * (whole - high_r / low_2), order * (whole - low_r / high_2)
+        low = order * (exponent - high_r / low_2)
+        high = order * (exponent - low_r / high_2)
         if math.floor(c - high) == math.floor(c - low):
             return max(0, math.floor(c - high)), clamped
         terms *= 2

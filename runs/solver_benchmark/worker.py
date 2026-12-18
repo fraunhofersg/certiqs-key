@@ -1,7 +1,8 @@
 """One capped full-pipeline experiment, with the production certifier unchanged.
 
-Motivation: solver-reported success and a small search gap are not a certified
-key. Preserve the ordinary record and summarize the actual achieved tier.
+Motivation: solver-reported success and a small search gap are not a key at
+the ``enclosed_bound`` tier. Preserve the ordinary record and summarize the
+actual achieved tier.
 Native-effort comparisons must retain the instance's iteration defaults.
 """
 
@@ -18,6 +19,8 @@ import time
 import traceback
 from pathlib import Path
 from typing import Any
+
+from certiqs_key.foundations.assurance import Assurance
 
 from .common import (
     ROOT,
@@ -187,7 +190,7 @@ def summarize(payload: dict[str, Any]) -> dict[str, Any]:
         "search": compact_search(search),
         "statistics_consistency": payload.get("statistics_consistency"),
         "engine_provenance": payload.get("provenance"),
-        "certificate_valid": key.get("reported_tier") == "certified"
+        "certificate_valid": key.get("reported_tier") == Assurance.ENCLOSED_BOUND
         and certified.get("status") == "certified"
         and finite(certified.get("certified_bound")) is not None,
     }

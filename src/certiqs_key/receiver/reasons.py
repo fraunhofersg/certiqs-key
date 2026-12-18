@@ -23,9 +23,9 @@ THE TIER-FALLBACK STRING IS NOT IN THIS VOCABULARY.
 ``receiver_grams_not_enclosed`` would not be a refusal -- an artifact would be
 emitted, at a lower tier -- and Requirement ``req:evaluation-label`` says it is
 never produced (``refusals.tier_fallback``). IT IS NOT A MEMBER OF
-:class:`RefusalReason`. The ``certified`` rung it would answer a request down
-from is dropped by PRINCIPLES.md section 10, so no request can name that tier
-and no path of this module could emit the string.
+:class:`RefusalReason`. The rung above the floating-point one that it would
+answer a request down from is dropped by PRINCIPLES.md section 10, so no
+request can name that tier and no path of this module could emit the string.
 :data:`REASON_VOCABULARY` is the NINE: it is what this module can emit of the
 spellings the contract fixes, which is the whole of the refusal table and
 nothing else. An implementation that emitted a tenth string under one of these

@@ -2,7 +2,7 @@
 
 THE TARGET. The parity dataset is
 ``tests/oracles/data/slice2-n1to5/results.csv`` -- 105 rows, fig 1, photon
-cutoffs 1 to 5, three routes, seven QBERs, first-order tier, every row ``ok``.
+cutoffs 1 to 5, three routes, seven QBERs, float_bound tier, every row ``ok``.
 Its README says which of its columns can be checked without the solver: FOUR
 COLUMNS PLUS ``p_mc`` -- ``target_dimension``, ``constraint_entries``,
 ``constraint_floor_a`` and ``constraint_floor_b``; the key lengths need the

@@ -3,7 +3,7 @@
 % kind: req
 % title: "The first-order bound evaluated on the reference companion"
 % summary: >-
-%   Where a reference companion is admitted, the run's first-order number is
+%   Where a reference companion is admitted, the run's floating-point bound is
 %   the best bracket on the companion at the best points of the snapped search
 %   and of a short search continued on the companion from them, each assessed
 %   by the usual gate; the snapped bound is recorded as a diagnostic only.
@@ -16,7 +16,7 @@
 % provenance: newly-derived
 % implements: certiqs_key.solvers.frank_wolfe.reference:bracket_on_reference
 % lean:
-% notes: "The second cause of (iv), factor_enclosure_inconsistent, withdraws the bracket rather than only its certification because the first-order number reads the entrywise enclosure, which an inconsistency puts in doubt; the snapped bound reads neither enclosure. The polish's share of the wall budget is set aside before the search on D begins, so that a search stopped by its budget, where the snapped statistics also slow it, still leaves the polish its time, at the cost of a shorter search on D; its points enter the certified evaluation through (i) as the search's do, which is why it forms its acceptance-side iterate on the exact island."
+% notes: "The second cause of (iv), factor_enclosure_inconsistent, withdraws the bracket rather than only its certification because the floating-point bound reads the entrywise enclosure, which an inconsistency puts in doubt; the snapped bound reads neither enclosure. The polish's share of the wall budget is set aside before the search on D begins, so that a search stopped by its budget, where the snapped statistics also slow it, still leaves the polish its time, at the cost of a shorter search on D; its points enter the certified evaluation through (i) as the search's do, which is why it forms its acceptance-side iterate on the exact island."
 % ---
 
 The search runs on the snapped declaration; the bound is formed on the
@@ -39,17 +39,17 @@ bracket is large. Its points are points like any other, since
 Corollary~\ref{cor:fo-reference} reads of a point nothing but its
 hypotheses, and the gate decides them at each point whatever produced it:
 in exact arithmetic the points it adds can only raise a maximum of valid
-brackets. That is not the whole of it at the first-order tier. Where the
+brackets. That is not the whole of it at the \tref{\tierfloat} tier. Where the
 companion carries a positive radius, its first-order bracket is formed from
 the binary64 numbers nearest the centres of its enclosure, which are
 displaced from the companion itself by an amount no claim bounds
 (Remark~\ref{rem:fo-arithmetic}, Proposition~\ref{prop:optol-nobound}); a
 search that maximises that evaluation makes it more likely that such an
-unbudgeted excess reaches the first-order number than points found on
-another declaration do. The polish's points count at the first-order tier
+unbudgeted excess reaches the \tierfloat{} than points found on
+another declaration do. The polish's points count at the \tierfloat{} tier
 all the same, as the search's do; where every radius is zero only the
-rounding of the evaluation is exposed, as at any point; and the certified
-tier, formed from the exact centres and radii
+rounding of the evaluation is exposed, as at any point; and the
+\tref{\tierenclosed} tier, formed from the exact centres and radii
 (Requirement~\ref{req:certified-evaluation}), is unaffected. Which blocks then rest
 on no premise about the snap follows from what the companion carries, block
 by block (\xref{foundations/def:evaluated-off-snap}). It follows also from
@@ -62,8 +62,8 @@ carried then rest on the snap premise after all.
 \begin{requirement}\label{req:bracket-on-reference}
 Where the engine has admitted a compiled reference companion
 $\Decl^{\mathrm{ref}}$ beside the declaration $\Decl$ it searched on
-(Requirement~\ref{req:companion-admission}), it forms the run's first-order
-number as follows, after the search on $\Decl$ has ended.
+(Requirement~\ref{req:companion-admission}), it forms the run's
+\tref{\tierfloat} as follows, after the search on $\Decl$ has ended.
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
 \item \emph{The points.} It evaluates the points of two sets. The first
   holds at most five points of the search on $\Decl$: the at most four
@@ -120,11 +120,11 @@ number as follows, after the search on $\Decl$ has ended.
   contributes no bracket, with that requirement's reason.
 \item \emph{The number.} Where some evaluated point contributes and the
   bracket is not withdrawn by (iv), the run's
-  first-order number is $\hlb[\Decl^{\mathrm{ref}}]$, the largest bracket so
+  \tierfloat{} is $\hlb[\Decl^{\mathrm{ref}}]$, the largest bracket so
   formed, its clamp and key length are those of
   Requirement~\ref{req:first-order-clamp} and
   Corollary~\ref{cor:fo-keylength} at it, with the parameters of $\Decl$'s
-  run, and its tier is \emph{first-order}. The bound on $\Decl$,
+  run, and its tier is \emph{\tierfloat}. The bound on $\Decl$,
   $\hlb[\Decl]$, is recorded beside it with its brackets as a diagnostic,
   and no key length is formed from it. The difference
   $\hlb[\Decl^{\mathrm{ref}}]-\hlb[\Decl]$ is recorded with its sign, as a
@@ -133,19 +133,19 @@ number as follows, after the search on $\Decl$ has ended.
   the estimate of $\Decl$. A point of the second set that contributes
   counts as any evaluated point does: where no point of the first set
   contributes, it makes this item apply in place of the fallback of (iv),
-  so that the run's first-order number moves from $\hlb[\Decl]$ to the
+  so that the run's \tierfloat{} moves from $\hlb[\Decl]$ to the
   companion.
 \item \emph{The bracket withdrawn.} The bracket on the companion is
   withdrawn for one of two causes: no evaluated point contributes; or the
   certified evaluation finds the two enclosures of a block the companion
   carries inconsistent, the cause \iface{factor_enclosure_inconsistent}
   (Requirement~\ref{req:certified-evaluation}\,(iv)). An inconsistency shows
-  that a module carrying the enclosures is defective, and the first-order
-  number on the companion reads its entrywise enclosure, which may be the
+  that a module carrying the enclosures is defective, and the \tierfloat{}
+  on the companion reads its entrywise enclosure, which may be the
   defective one; the second cause is decided after that number was formed,
-  and the run then forms its first-order number again as this item says,
+  and the run then forms its \tierfloat{} again as this item says,
   before any key length is reported. Where the bracket is withdrawn, the
-  run's first-order number is $\hlb[\Decl]$, formed as without a
+  run's \tierfloat{} is $\hlb[\Decl]$, formed as without a
   companion, with the reason \iface{reference_bracket_withdrawn}, its cause
   and the reasons of every evaluated point; no block is then evaluated off its snap.
   The record names in the group \emph{reference bracket withdrawn}, with the
@@ -203,7 +203,7 @@ number as follows, after the search on $\Decl$ has ended.
   whether the companion
   carries the handed reference or the snapped block.
 \end{enumerate}
-A run with no admitted companion forms its first-order number on $\Decl$
+A run with no admitted companion forms its \tierfloat{} on $\Decl$
 alone, as the other requirements of this submodule state; a moved block on
 which a reference was handed, and a moved class of an emission beside which a
 companion that bypasses its normalizer was formed, then rest in the group

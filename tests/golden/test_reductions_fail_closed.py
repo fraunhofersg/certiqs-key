@@ -456,7 +456,7 @@ def _case_requested_assurance_unknown() -> Refusal | None:
     writer the platform rule keeps out of this package.
     """
     return rule_requested_assurance(
-        "a rung this ladder does not have", live_rungs=("estimate", "first-order")
+        "a rung this ladder does not have", live_rungs=("estimate", "float_bound")
     )
 
 

@@ -1,6 +1,6 @@
 id: meat-core/frank-wolfe
 kind: submodule
-version: 0.19.0
+version: 0.20.0
 title: "Frank-Wolfe first-order bound"
 abstract: >-
   The Frank-Wolfe submodule supplies the first-order lower bound on the core's
@@ -26,17 +26,17 @@ abstract: >-
   snapped declaration produced and at those of a short search continued on
   the companion from them ([[cor:fo-reference]]). The resulting bound
   feeds the core's key-length corollary; the objective at the returned point
-  remains an estimate, and for the first-order number the objective, the
+  remains an estimate, and for the floating-point bound the objective, the
   gradient and the data the engine computes from the declaration are
   evaluated in binary64 with no rounding-error certificate. At the run's final
   points the bound is formed again from enclosures of the gradient alone, the
   objective's homogeneity making a bracket the sum of its two lower bounds,
   every step from the declaration's data exact or rigorously enclosed; the
-  best certified bracket gives the key length at the certified tier, a run
+  best certified bracket gives the key length at the reliable bound tier, a run
   whose companion certifies no point can be certified on its searched
   declaration under the snap premise instead, unless it declares
   strict_snaps, and a run that certifies no
-  point keeps its first-order number with the reasons
+  point keeps its floating-point bound with the reasons
   ([[lem:certified-bracket]], [[cor:certified-keylength]]).
 depends_on: []               # it inherits meat-core's list; no sibling submodule and no foreign module of its own
 notation_version: "0.5.0"    # the spec/notation.md version this module pins
@@ -120,7 +120,7 @@ reading_groups:
     island, for a singleton or a polytope acceptance set ([[rem:acc-side]]).
     The remarks show that pairing over the acceptance support loses nothing
     and say what exact real arithmetic means for a printed bound, and which
-    of its terms a run still computes in binary64. A certified number rests on
+    of its terms a run still computes in binary64. A reliable bound rests on
     the claims, the declaration's modelling premises and the correctness of
     the implementation, and on no premise about arithmetic
     ([[rem:certified-scope]]).
@@ -186,16 +186,16 @@ reading_groups:
   start: req:certified-evaluation
   abstract: >-
     By default the engine forms the bracket again at the points of the run's
-    first-order number from the declaration's exact data, the maps in factor
+    floating-point bound from the declaration's exact data, the maps in factor
     form and every step exact or rigorously enclosed, and reports the best
-    certified bracket at the certified tier ([[req:certified-evaluation]]). An
+    certified bracket as the reliable bound ([[req:certified-evaluation]]). An
     element of a companion's measured family whose rank neither its entrywise
     enclosure nor an enclosed factor fixes, or a block not shown positive
     definite, leaves a point uncertified. Where a companion certifies no
     point, the evaluation runs once more on the searched declaration, and a
-    number certified there is reported at the certified tier, the blocks the
+    number certified there is reported as the reliable bound, the blocks the
     companion carried resting on the snap premise; a run with no certified
-    point keeps its first-order number with the reasons, or refuses under the
+    point keeps its floating-point bound with the reasons, or refuses under the
     strict option.
 order:
   - def:relaxed-feasible-set

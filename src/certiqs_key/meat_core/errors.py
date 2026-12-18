@@ -78,7 +78,7 @@ class SecurityStatementVacuousError(MeatError):
     THE ARITHMETIC IS UNTOUCHED. ``eq:keylength-h`` still computes what
     ``cor:keylength-bound`` says it computes, and the corner's value is still
     the claim's; what this refuses is the RUN that would advertise a
-    first-order key-length claim at a parameter point ``cor:keylength-bound``
+    key-length claim from ``h_lb`` at a parameter point ``cor:keylength-bound``
     (b) disowns in its own proof. A DISCLOSED SCOPE NARROWING, never a reading
     of a claim.
     """
@@ -95,7 +95,7 @@ class SecurityStatementVacuousError(MeatError):
 
 
 class CertificationRefusedError(MeatError):
-    """A ``strict`` run not reported at the certified tier: refused, no key length.
+    """A ``strict`` run not reported at ``enclosed_bound``: refused, no key length.
 
     ``meat-core/frank-wolfe/req:certified-evaluation`` (viii); :attr:`reason`
     is ``certification_refused`` (the core interface's refusal row), and the

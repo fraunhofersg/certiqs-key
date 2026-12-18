@@ -3,24 +3,24 @@
 % kind: req
 % title: "The certified evaluation of the first-order bound"
 % summary: >-
-%   The engine forms the bracket again at the final points, every step exact
-%   or rigorously enclosed, and reports the best at the certified tier;
+%   The engine re-forms the bracket at the final points, every step exact
+%   or rigorously enclosed, and reports the best as the reliable bound;
 %   if a companion certifies none, on the searched declaration under
-%   [[A-SNAP]] unless strict_snaps is set. Else the first-order number
+%   [[A-SNAP]] unless strict_snaps is set. Else the floating-point bound
 %   stays, or a strict run refuses.
 % user_statement: >-
 %   After the search, the engine recomputes the bound at the few points the
 %   reported number came from, in an arithmetic that encloses every rounding,
 %   from the declaration's data. Where that succeeds at some point, the key
-%   rate is certified: no step between the declaration and the number rests
+%   rate is a reliable bound: no step between the declaration and the number rests
 %   on floating-point arithmetic being accurate enough. Where it fails on the
 %   model the engine holds of your device, it is tried again on the moved
 %   measurement the search ran on, unless the run sets strict_snaps; a rate
-%   certified there is reported as certified, and the report names the
+%   certified there is a reliable bound, and the report names the
 %   premise that your device performs the moved measurement on the blocks
 %   concerned ([[A-SNAP]]). Where both fail, for instance because a detector
 %   element has a rank no enclosure fixes or a multiclick weight was computed
-%   in floating point, the report keeps the first-order number and says why;
+%   in floating point, the report keeps the floating-point bound and says why;
 %   a strict run is refused instead.
 % prominence: standard
 % status: implemented
@@ -31,10 +31,10 @@
 % provenance: newly-derived
 % implements: certiqs_key.solvers.frank_wolfe.certified:evaluate
 % lean:
-% notes: "The cross-check of (iv)(c) sets nothing aside that the claims allow: by (H-FAC) and the entrywise enclosure property the companion's block lies in both enclosures, so an inconsistency is a defect of a carrier, and it fails every point of the companion and withdraws the companion's bracket, since no rule can tell which of the two enclosures is wrong and the statistics and the first-order number read the entrywise one. Its fix is no change to the declaration: it is an engine defect in the carriers, to be reported. The fallback of (i) is not run under strict_snaps: a number it formed would rest on A-SNAP, which that option refuses, while the companion's first-order number rests on no snap premise for the blocks the companion carries. The factor rule of (iv) has no full-rank case through an enclosure of L W L*: an element of full rank is decided by the entrywise rule on every device measured, and the case adds code no measured run reads."
+% notes: "The cross-check of (iv)(c) sets nothing aside that the claims allow: by (H-FAC) and the entrywise enclosure property the companion's block lies in both enclosures, so an inconsistency is a defect of a carrier, and it fails every point of the companion and withdraws the companion's bracket, since no rule can tell which of the two enclosures is wrong and the statistics and the floating-point bound read the entrywise one. Its fix is no change to the declaration: it is an engine defect in the carriers, to be reported. The fallback of (i) is not run under strict_snaps: a number it formed would rest on A-SNAP, which that option refuses, while the companion's floating-point bound rests on no snap premise for the blocks the companion carries. The factor rule of (iv) has no full-rank case through an enclosure of L W L*: an element of full rank is decided by the entrywise rule on every device measured, and the case adds code no measured run reads."
 % ---
 
-The first-order number is formed in binary64, from maps, a frame and a
+The \tref{\tierfloat} is formed in binary64, from maps, a frame and a
 gradient that no claim bounds (Remark~\ref{rem:fo-arithmetic}). Lemma~\ref{lem:certified-bracket}
 needs, at a point, only enclosures of the gradient, and
 Corollary~\ref{cor:certified-keylength} turns the best certified bracket into
@@ -53,7 +53,7 @@ in ball arithmetic is \tref{rigorously enclosed}; it lies outside the
 the points, and the multipliers of its solves as candidates of which nothing
 is assumed; any point at which the lemma's hypotheses are established serves,
 and a point that fails anywhere is dropped, never repaired. Certifying only
-a few of the points the first-order number reads keeps the evaluation a
+a few of the points the \tierfloat{} reads keeps the evaluation a
 small fraction of the run's cost; a maximum over fewer certified brackets is
 still a lower bound. Where a
 companion certifies no point, the evaluation is made once more on the
@@ -64,13 +64,13 @@ never combined with the companion's. Remark~\ref{rem:certified-scope} says
 what the resulting number still rests on.
 
 \begin{requirement}\label{req:certified-evaluation}
-On every run that forms a first-order number, unless it sets the option
+On every run that forms \atierfloat{}, unless it sets the option
 \iface{certified_evaluation} to \iface{off}, its default being \iface{on},
-the engine forms a certified number as follows, after the first-order number
+the engine forms a certified bound as follows, after the \tierfloat{}
 is formed and before a key length is reported.
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
 \item \emph{The declaration and the points.} It works on the declaration the
-  run's first-order number is formed on, at the points that number is formed
+  run's \tierfloat{} is formed on, at the points that number is formed
   from: on an admitted reference companion where
   Requirement~\ref{req:bracket-on-reference}\,(iii) applies, at the at most
   five of the points part~(i) of that requirement evaluates, of the search
@@ -92,10 +92,10 @@ is formed and before a key length is reported.
   of the companion is certified, not where no companion's bracket counts, not
   where the companion's bracket is withdrawn by (iv), and not where the
   arithmetic the evaluation needs is not available. Where the companion's
-  bracket is withdrawn by (iv), the run's first-order number is formed on the
+  bracket is withdrawn by (iv), the run's \tierfloat{} is formed on the
   declaration the run searched (Requirement~\ref{req:bracket-on-reference}\,(iv)),
   and the evaluation works once more there, by the second case above, as on
-  any run whose first-order number is formed there. Each point
+  any run whose \tierfloat{} is formed there. Each point
   is taken exactly: its acceptance-side component as the exact rational
   iterate formed on the exact island
   (Requirement~\ref{req:acceptance-iterate-exact}), a point whose component
@@ -254,7 +254,7 @@ is formed and before a key length is reported.
   (\iface{factor_enclosure_inconsistent}), whatever joint pairs the block is a
   factor at, key-inert or not, and whichever rule would fix its rank, and the
   companion's bracket is withdrawn with that cause
-  (Requirement~\ref{req:bracket-on-reference}\,(iv)), its first-order number
+  (Requirement~\ref{req:bracket-on-reference}\,(iv)), its \tierfloat{}
   reading the entrywise enclosure, which may be the defective one. On a recentred
   enclosure, the entrywise rule leaves a block undecided exactly when its
   centre vanishes and some radius does not, its enclosure then deciding
@@ -333,12 +333,12 @@ is formed and before a key length is reported.
   point at which any of these is not established is not certified, with the
   reason named, and contributes nothing.
 \item \emph{The number, its key length and its tier.} Where some point is
-  certified, the run's certified number
+  certified, the run's \emph{certified bound}
   $\underline{h}^{\mathrm{cert}}_{\alpha}$ (\iface{certified_bound}) is the
   largest certified bracket, \eqref{eq:hcert}, an exact rational, entering
   every binary64 use rounded toward $-\infty$ as
   \xref{foundations/req:rounding-direction} rounds an emitted bound; the run
-  reports it at the \tref{certified} tier (\xref{foundations/req:tiers}).
+  reports it at the \tref{\tierenclosed} tier (\xref{foundations/req:tiers}).
   The key length it reports is that of
   Corollary~\ref{cor:certified-keylength} (on a reference companion, for the
   protocol it declares, Corollary~\ref{cor:certified-keylength-reference}) at
@@ -364,23 +364,23 @@ is formed and before a key length is reported.
   Requirement~\ref{req:reported-key-length} is met as written. The clamp is
   recorded as
   Requirement~\ref{req:first-order-clamp} records it. The
-  first-order number and the key length formed from it, by
+  \tierfloat{} and the key length formed from it, by
   Requirement~\ref{req:bracket-on-reference}\,(iii) or without a companion,
   are recorded beside it (\iface{first_order_key_length}). In the fallback
-  of (i), the certified number is the largest certified bracket on the
+  of (i), the certified bound is the largest certified bracket on the
   declaration the run searched, a lower bound on that declaration's value
   and not on the companion's, and its key length is that of
   Corollary~\ref{cor:certified-keylength} on that declaration, never that of
   Corollary~\ref{cor:certified-keylength-reference}; it is reported at the
-  certified tier, and the blocks that
+  \tierenclosed{} tier, and the blocks that
   Requirement~\ref{req:bracket-on-reference}\,(v) names for the fallback
   rest on \xref{foundations/ass:snapped-measurement}. The companion's
-  first-order number stays the run's first-order number, recorded beside it
+  \tierfloat{} stays the run's \tierfloat{}, recorded beside it
   with its key length, and no number is formed from the two together: the
-  key length is that of the fallback's certified number alone, whether the
-  companion's first-order number gives a larger key length or a smaller one.
-  Where the companion's bracket is withdrawn by (iv), the run's first-order
-  number is that of Requirement~\ref{req:bracket-on-reference}\,(iv) on the
+  key length is that of the fallback's certified bound alone, whether the
+  companion's \tierfloat{} gives a larger key length or a smaller one.
+  Where the companion's bracket is withdrawn by (iv), the run's
+  \tierfloat{} is that of Requirement~\ref{req:bracket-on-reference}\,(iv) on the
   declaration the run searched, a number certified there is a lower bound on
   that declaration's value with the key length of
   Corollary~\ref{cor:certified-keylength}, and the blocks the companion
@@ -392,7 +392,7 @@ is formed and before a key length is reported.
   key length and tier are those it has without this requirement, recorded
   with the reason \iface{not_certified} and the reasons of every point.
 \item \emph{Premises and evaluations upstream of the declaration.} A run is
-  not reported at the certified tier where (a) an assumption of the category
+  not reported at the \tierenclosed{} tier where (a) an assumption of the category
   numerical-trust is invoked on it, reason
   \iface{numerical_trust_premise}: an assumption of its assumption closure
   counts as invoked unless the module that owns it records that it was
@@ -404,14 +404,14 @@ is formed and before a key length is reported.
   enters that the receiver's artifact records as evaluated in floating point
   (\xref{receiver/req:evaluation-label}), the uniform weight of a slot entry
   counting the weight of every setting as entering it, reason
-  \iface{receiver_weight_floating_point}. Its certified number is then
+  \iface{receiver_weight_floating_point}. Its certified bound is then
   recorded with the reason, and the run's number, key length and tier are
   those it has without this requirement.
 \item \emph{The strict option.} A run that sets
   \iface{certified_evaluation} to \iface{strict} and is not reported at the
-  certified tier by (vi) and (vii) refuses
+  \tierenclosed{} tier by (vi) and (vii) refuses
   (\iface{certification_refused}), naming the reasons, and reports no key
-  length. A run reported at the certified tier through the fallback of (i)
+  length. A run reported at the \tierenclosed{} tier through the fallback of (i)
   is so reported under this option too and does not refuse: the premise it
   rests on there, \xref{foundations/ass:snapped-measurement}, is named in its
   record, and the option that refuses a run resting on it is
@@ -424,14 +424,14 @@ is formed and before a key length is reported.
   precision (\iface{working_precision_bits}), the library of the
   rigorous arithmetic with its version (\iface{arithmetic_library}), and,
   as a diagnostic, $\underline{h}^{\mathrm{cert}}_{\alpha}$ less the
-  first-order number on the same declaration, with its sign
+  \tierfloat{} on the same declaration, with its sign
   (\iface{certified_minus_first_order}), which in the fallback is the bound
   on the searched declaration that
   Requirement~\ref{req:bracket-on-reference}\,(iii) records and is absent
   where that declaration has none. It records further the declaration the
   per-point entries were evaluated on (\iface{declaration}:
   \iface{reference_companion} or \iface{searched}); the premise at the
-  snap the certified number rests on (\iface{premises}): the short id of
+  snap the certified bound rests on (\iface{premises}): the short id of
   \xref{foundations/ass:snapped-measurement} wherever a moved block or class
   of the declaration the number is formed on rests on that assumption
   (\xref{foundations/req:snap-reference}\,(iii)), among them, on the
@@ -451,13 +451,13 @@ is formed and before a key length is reported.
   (\iface{companion_points}), which say why. The fields \iface{premises}
   and \iface{resting_blocks} describe the declaration that
   \iface{declaration} names, whatever the status: they name what a number
-  certified there rests on, also where none is reported at the certified
-  tier. In a fallback not reported at the certified tier, the status being
+  certified there rests on, also where none is reported at the \tierenclosed{}
+  tier. In a fallback not reported at the \tierenclosed{} tier, the status being
   \iface{withheld} or \iface{not_certified}, they therefore name the blocks
   of Requirement~\ref{req:bracket-on-reference}\,(v) with the cause
   \iface{companion_not_certified}, under which that item names them where
   the fallback's number forms the key length, while the run's key length is
-  formed from the companion's first-order number and the record of the run
+  formed from the companion's \tierfloat{} and the record of the run
   names those blocks as evaluated off their snap. None of these but
   $\underline{h}^{\mathrm{cert}}_{\alpha}$ enters a number.
 \end{enumerate}

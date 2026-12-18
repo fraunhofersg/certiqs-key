@@ -6,9 +6,8 @@ first-order search of the dropped program for the dropped set of every pair
 (``meat-core/prop:minimal-divergence``) at the order ``alpha_0``, with the
 method, iteration cap and gap target of one of the run's own evaluations and
 the share ``STATISTICS_CHECK_BUDGET_SHARE`` of its wall budget; then the
-first-order number
-of that program (``frank-wolfe/cor:fo-dropped``) and, unless the run sets
-``certified_evaluation`` to ``off``, its certified evaluation on the same
+first-order bound of that program (``frank-wolfe/cor:fo-dropped``) and, unless
+the run sets ``certified_evaluation`` to ``off``, its certified evaluation on the same
 declaration at the solve's points (``frank-wolfe/req:certified-evaluation``
 (ii)-(v), ``frank-wolfe/lem:certified-bracket`` (iv)). No other solver is
 needed: with every pair dropped the objective is the scaled divergence
@@ -16,7 +15,7 @@ needed: with every pair dropped the objective is the scaled divergence
 
 WHAT DIFFERS FROM A RUN'S OWN SOLVE, AND WHY.
 
-* No refusal. A withdrawn first-order number, a solve that did not complete,
+* No refusal. A withdrawn first-order bound, a solve that did not complete,
   or an order outside ``(1, infinity)`` forms no bound and refuses nothing:
   the run proceeds with the reason recorded (item (ii)). ``strict``
   certification does not refuse here either: the check is a diagnostic of
@@ -54,8 +53,8 @@ WHAT DIFFERS FROM A RUN'S OWN SOLVE, AND WHY.
 * No reference companion. The bound is formed on the searched declaration
   (item (ii): "whatever declaration the run's key length is formed on").
 * Item (vii) of the certified evaluation does not apply: the parts are
-  (ii)-(v), so a certified point gives the certified number whatever
-  upstream reason would withhold a run's certified tier.
+  (ii)-(v), so a certified point gives the ``enclosed_bound`` number whatever
+  upstream reason would withhold a run's ``enclosed_bound`` tier.
 """
 
 from __future__ import annotations
@@ -65,6 +64,7 @@ import time
 from dataclasses import replace
 from fractions import Fraction
 
+from certiqs_key.foundations.assurance import Assurance
 from certiqs_key.meat_core.declaration.general import GeneralDeclaration
 from certiqs_key.meat_core.finitekey.consistency import (
     STATISTICS_CHECK_BUDGET_SHARE,
@@ -263,10 +263,10 @@ def bound_minimal_divergence(
             tier=None,
             no_bound_reason=NoBoundReason.FIRST_ORDER_WITHDRAWN,
             detail=(
-                "the first-order number of the dropped program is withdrawn "
+                "the first-order bound of the dropped program is withdrawn "
                 f"({run.withdrawal}): no iterate contributed a bracket"
                 if first_order is None
-                else f"the first-order number of the dropped program is "
+                else f"the first-order bound of the dropped program is "
                 f"{first_order!r}, not a finite number"
             ),
             seconds=time.perf_counter() - started,
@@ -289,7 +289,7 @@ def bound_minimal_divergence(
     return DivergenceBound(
         **common,  # type: ignore[arg-type]
         bound=Fraction(first_order) if certified is None else certified,
-        tier="first-order" if certified is None else "certified",
+        tier=Assurance.FLOAT_BOUND if certified is None else Assurance.ENCLOSED_BOUND,
         certification=record,
         seconds=time.perf_counter() - started,
     )

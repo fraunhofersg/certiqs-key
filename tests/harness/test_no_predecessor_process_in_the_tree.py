@@ -70,7 +70,7 @@ def _shipped(base: str) -> list[Path]:
 #: review, round 2 (F-19): domain/assurance.py (now foundations/assurance.py)
 #: carried two module constants
 #: saying that "the certified path is what supplies a lower bound", which
-#: spec/architecture.md 2.8 gives to `first-order`.
+#: spec/architecture.md 2.8 gives to `float_bound`.
 DROPPED_TIER = ("the certified path", "certificate post-processing")
 
 

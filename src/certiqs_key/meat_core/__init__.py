@@ -72,11 +72,12 @@ Every run reports the objective at the point the optimiser returned -- a
 diagnostic, never a bound -- and, where the hypotheses held, the first-order
 lower bound; where the certified evaluation forms that bound again with every
 arithmetic step exact or rigorously enclosed
-(``frank-wolfe/req:certified-evaluation``), the certified number beside it.
+(``frank-wolfe/req:certified-evaluation``), that number ``h_cert`` beside it.
 ``reported_tier`` names which carries the claim. THE TIER IS ACHIEVED AND NEVER
-REQUESTED. The certified tier is a narrow a-posteriori verification of the
-first-order bound at a run's final points (PRINCIPLES.md section 10): no
-interval-arithmetic library is a premise, its correctness being the code's.
+REQUESTED. The ``enclosed_bound`` tier rests on a narrow a-posteriori
+verification of the first-order bound at a run's final points (PRINCIPLES.md
+section 10): no interval-arithmetic library is a premise, its correctness being
+the code's.
 """
 
 from __future__ import annotations

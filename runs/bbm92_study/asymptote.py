@@ -36,9 +36,11 @@ floored at 0, with ``h`` the binary entropy:
    but the engine bounds the worst state the data admit.
 3. Bob's bit differs from Alice's with probability Q, so error correction
    costs ``f_EC h(Q)`` per key round.
-4. As ``n -> infinity`` the finite-size terms of the key length vanish and the
-   searched Renyi order tends to 1, where the Renyi entropy bound meets the
-   von Neumann rate; the test fraction stays the run's.
+4. As ``n -> infinity`` with a Renyi order tending to 1 slowly enough, the
+   finite-size terms of the key length vanish and the Renyi entropy bound meets
+   the von Neumann rate; the test fraction stays the run's. The study's search
+   stops at ``alpha - 1 = 1e-5``, so its runs approach this rate and cannot
+   reach it at any n.
 
 WHAT CHECKS IT. The engine's ideal-device draft runs lie below this rate at
 every point and approach it as n grows: the ratio is 0.9998 at 0 dB and

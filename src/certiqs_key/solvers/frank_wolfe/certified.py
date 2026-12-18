@@ -4,13 +4,13 @@
 (``lem:certified-bracket-enclosed`` over a companion's enclosures) and
 ``cor:certified-keylength`` (``cor:certified-keylength-reference`` on a
 reference companion). The search stays in binary64; after it the
-bracket is formed again at the at most five points the run's first-order number
+bracket is formed again at the at most five points the run's first-order bound
 came from (on a reference companion, the five best contributing points of the
 search's and the polish's sets together:
 :meth:`~certiqs_key.solvers.frank_wolfe.reference.ReferenceBracket.certification_points`),
 every number between the declaration's data and the bracket exact
 or rigorously enclosed (:mod:`certiqs_key.foundations.balls`), and the best
-certified bracket is the run's certified number. A point failing anywhere is
+certified bracket is the run's h_cert. A point failing anywhere is
 dropped with its reason, never repaired.
 
 WHAT IS READ (item (ii)). The declaration's data exactly: Alice's slot and
@@ -1124,16 +1124,16 @@ def evaluate(
     withheld: Sequence[str] = (),
     precision: int = WORKING_PRECISION,
 ) -> CertifiedEvaluation:
-    """Form the run's certified number: ``req:certified-evaluation`` (i)-(vii).
+    """Form the run's h_cert: ``req:certified-evaluation`` (i)-(vii).
 
-    ``maps`` are those of the declaration the first-order number is formed on
+    ``maps`` are those of the declaration the first-order bound is formed on
     (a companion's built from its slots, ``companion`` its compilation), the
     points those item (i) selects, at most five, each with its solve: on a
     companion the five best contributing points of the search and the polish
     together, otherwise the best four of the search and its last.
     ``withheld`` holds item
     (vii)'s reasons the run tier found upstream of the declaration. The
-    certified number is the largest certified bracket (``eq:hcert``); no point
+    h_cert is the largest certified bracket (``eq:hcert``); no point
     certified, or no arithmetic, leaves the run's numbers as they are.
     """
     if option == "off":

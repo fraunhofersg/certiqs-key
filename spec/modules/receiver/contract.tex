@@ -3,7 +3,7 @@
 % Produced by harness/assemble_contract.py from module.yaml and claims/*.tex.
 % Edit the claim files and regenerate; `--check` fails if this file is stale.
 \documentclass[11pt,a4paper]{article}
-\pdftrailerid{0c488c0e399615b38612ea17e9de5b03}
+\pdftrailerid{a7e458c85a00d9520a0a3f38aca7d76c}
 %% --- 1. Mathematics (order matters: physics after braket wins \ket, \tr) ---
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -309,7 +309,7 @@
 \newcommand{\termdef}[2]{\hypertarget{#1}{}\emph{#2}\index{#2}}
 \newcommand{\termref}[2]{\hyperlink{#1}{#2}}
 \newcommand{\exttermref}[3]{\hyperref{#1}{}{#2}{#3}}
-\hypersetup{pdftitle={Receiver POVM (receiver) -- contract 0.11.0}}
+\hypersetup{pdftitle={Receiver POVM (receiver) -- contract 0.12.0}}
 
 % Claims of other contracts cited here (\xref, [[...]]).
 \DeclareXref{foundations/ass:snapped-measurement}{Assumption}{The device measures the snapped family where the run reads the snap}{../foundations/contract.pdf}
@@ -345,7 +345,7 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Receiver POVM (receiver)}\\[4pt]
-{\large Contract, version 0.11.0}
+{\large Contract, version 0.12.0}
 \end{center}
 \begin{overview}
 This contract turns a declared passive optical receiver into the click-pattern measurement it performs and into lower bounds on its multiclick weight on every photon-number block above a cutoff N; both are recorded in the receiver's artifact, which the flag-state squasher of the reductions module consumes. A receiver may be declared by its port Grams (route (i)), by an \termref{term-instrument-matrix}{instrument matrix} (route (ii)) or by a graph of catalogue components (route (iii)); the three routes converge on the port Gram family, which determines the click statistics exactly. A receiver fed by its own probe source as well as by the channel needs a submodule that constructs its \termref{term-setting-family}{setting family} and is otherwise refused. The main results of this core module are the click-pattern POVM, which follows by inclusion and exclusion and is block diagonal in the total input photon number (\hyperlink{claim-receiver/thm:click-povm}{Theorem~\ref*{thm:click-povm}}); its \termref{term-declared-coarse-graining}{declared coarse-graining} into the protocol's alphabet, under which lower bounds on disjoint raw outcomes add (\hyperlink{claim-receiver/thm:coarse-graining}{Theorem~\ref*{thm:coarse-graining}}); the weight in [0, 1] emitted for each probe setting, which bounds that setting's \termref{term-multiclick-element}{multiclick element} from below on every block of channel photon number above N (\hyperlink{claim-receiver/thm:emitted-bound}{Theorem~\ref*{thm:emitted-bound}}); and the range of the weights the artifact carries in its \termref{term-strengthening-slot}{strengthening slot}, one per outcome set and setting, which are non-negative and sum to at most one at every setting (\hyperlink{claim-receiver/prop:slotvalid}{Proposition~\ref*{prop:slotvalid}}). The weight comes from an analytic lower bound on the smallest eigenvalue of every multiclick block, made uniform over all blocks above N either by a collapse lemma, which reduces the non-negative part of the infimum over those blocks to that of the value at the first of them, or by the minimum over a finite window of blocks capped by an analytic term for the tail beyond it; an optional exact window uses lower bounds on the smallest eigenvalues of finitely many blocks. Every statement is exact unless it names a receiver tolerance or the \termref{term-eigenvalue-slack}{eigenvalue slack}: where the declaration defines an admissible receiver exactly, the weights are evaluated rigorously, in exact rational arithmetic from enclosures of the model taken on the conservative side, and are lower bounds by theorem with no premise about arithmetic (\hyperlink{claim-receiver/thm:enclosed-weight}{Theorem~\ref*{thm:enclosed-weight}}), while elsewhere they are evaluated in binary64 floating point, residuals diagnose the evaluation, and an exact window rests on the assumption that each computed eigenvalue less a declared slack does not exceed the exact one. Separately, for every declaration that defines an admissible receiver exactly, whatever its parameters, the photon-number blocks are enclosed rigorously in exact rational arithmetic, from enclosures of the square roots, cosines and sines the construction takes (\hyperlink{claim-receiver/thm:enclosed-blocks}{Theorem~\ref*{thm:enclosed-blocks}}); where the port Grams are Gaussian-rational the blocks of at most one photon are known exactly (\hyperlink{claim-receiver/thm:exact-blocks}{Theorem~\ref*{thm:exact-blocks}}), and, read through a \termref{term-port-dilation}{port dilation}, a block of a receiver without probe inputs can be given besides in enclosed factor form, which fixes its rank where the Gram matrix of its columns has a positive floor, as no entrywise box with positive radii can for a block of lower rank whose support no coordinate vectors span (\hyperlink{claim-receiver/thm:factor-blocks}{Theorem~\ref*{thm:factor-blocks}}). These enclosures are the reference a snap of the emitted blocks is certified against. The results are conditional on the device assumptions of the Assumptions section, among them a trusted, exactly characterised, passive device whose declared modes carry every path to a detector: the main results rest only on the few of these their proofs use, and the others enter the weight through the corollaries that apply \hyperlink{claim-receiver/thm:emitted-bound}{Theorem~\ref*{thm:emitted-bound}} to each setting family. Detector imperfections and the \termref{term-component-catalogue}{component catalogue} are submodules, each with main results of its own.
@@ -354,7 +354,7 @@ This contract turns a declared passive optical receiver into the click-pattern m
 \noindent{\small\textcolor{nnGrey}{\itshape Grey text}, here and throughout, is non-normative: it explains, and nothing in it is assumed or proved.}
 
 \smallskip
-\noindent{\small The \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/spec/modules/receiver/design.md}{design notes} (non-normative) explain why the module is built as it is and draw its processing flowchart. The dependencies between the sections are drawn in \href{graphs/overview.svg}{the section dependency matrix}, and \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/spec/modules/receiver/graphs/README.md}{the graph index} opens every section's dependency graph. The \href{digest.pdf}{statements digest} holds every definition, assumption, result and requirement without the proofs. \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/harness/contract-reading.md}{How to read a contract} explains this layout and its links.}
+\noindent{\small The \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/spec/modules/receiver/design.md}{design notes} (non-normative) explain why the module is built as it is and draw its processing flowchart. The dependencies between the sections are drawn in \href{graphs/overview.svg}{the section dependency matrix}, and \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/spec/modules/receiver/graphs/README.md}{the graph index} opens every section's dependency graph. The \href{digest.pdf}{statements digest} holds every definition, assumption, result and requirement without the proofs. \href{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/harness/contract-reading.md}{How to read a contract} explains this layout and its links.}
 
 {\small\tableofcontents}
 
@@ -454,8 +454,6 @@ Term & Meaning & Defined in\\
 \termref{term-bound-function}{bound function} & The function 1 + (K-1)\ensuremath{\gamma}c\ensuremath{^{n}} - \ensuremath{\Sigma}\ensuremath{_{k}} \ensuremath{\beta}\ensuremath{_{k}}d\ensuremath{_{k}}\ensuremath{^{n}} of the photon number n, built from admissible bound data. & \mref{Definition}{def:bounddata}\\
 \addlinespace[2pt]
 \termref{term-catalogue-entries}{catalogue entries} & The ten entry types C1 to C10 of the component catalogue, each with a support, a parameter domain and a matrix. & \mref{Definition}{def:catalogue-entries}\\
-\addlinespace[2pt]
-\exttermref{../foundations/contract.pdf}{term-certified}{certified} & the tier of a lower bound on the minimum of the objective of a declaration, formed with every arithmetic step from that declaration's data exact or rigorously enclosed, so that none of its hypotheses concerns arithmetic & \extref{../foundations/contract.pdf}{foundations/def:tiers}\\
 \addlinespace[2pt]
 \termref{term-channel-input-space}{channel input space} & The D-dimensional space whose Fock space a setting family acts on. & \mref{Definition}{def:setting-family}\\
 \addlinespace[2pt]
@@ -599,13 +597,15 @@ Term & Meaning & Defined in\\
 \addlinespace[2pt]
 \exttermref{../foundations/contract.pdf}{term-reference}{reference} & a family of Hermitian positive semidefinite block lists complete at the constant on every block, read together with an entrywise enclosure of every block of every element & \extref{../foundations/contract.pdf}{foundations/def:exact-reference}\\
 \addlinespace[2pt]
+\exttermref{../foundations/contract.pdf}{term-reliable-bound}{reliable bound} & the tier of a lower bound on the minimum of the objective of a declaration, formed with every arithmetic step from that declaration's data exact or rigorously enclosed, so that none of its hypotheses concerns arithmetic & \extref{../foundations/contract.pdf}{foundations/def:tiers}\\
+\addlinespace[2pt]
 \termref{term-residuals}{residuals} & The six consistency checks on the floating-point evaluation of this contract, each exactly zero in exact arithmetic. & \mref{Definition}{def:residuals}\\
 \addlinespace[2pt]
 \termref{term-retarder}{Retarder} & Entry C3: a wave plate with a retardance, a fast-axis angle and a scalar loss, with half-wave and quarter-wave presets. & \mref{Definition}{def:catalogue-entries}\\
 \addlinespace[2pt]
 \termref{term-rigorous-window-bounds}{rigorous window bounds} & Reals at most the exact block bound of a setting at each index of its exact window. & \mref{Definition}{def:enclosed-weight}\\
 \addlinespace[2pt]
-\exttermref{../foundations/contract.pdf}{term-rigorously-enclosed}{rigorously enclosed} & said of a computation each of whose operations returns a set of numbers, such as an interval or a ball, containing the exact result of the operation at every value its inputs' sets contain & \extref{../foundations/contract.pdf}{foundations/def:tiers}\\
+\exttermref{../foundations/contract.pdf}{term-rigorously-enclosed}{rigorously enclosed} & said of a computation each of whose operations returns a set of numbers, such as an interval, a ball or a half-line, containing the exact result of the operation at every value its inputs' sets contain & \extref{../foundations/contract.pdf}{foundations/def:tiers}\\
 \addlinespace[2pt]
 \termref{term-rotator}{rotator} & Entry C4: the circular retarder, a real rotation of the two polarization modes of one path. & \mref{Definition}{def:catalogue-entries}\\
 \addlinespace[2pt]
@@ -755,7 +755,7 @@ Let $\hat\Gmat,\hat\Gmat'$ be \termref{term-global-embedding}{global embeddings}
 \metasep \metalabel{Used by}\mref{Thm.}{thm:compilation-well-defined}, \mref{Thm.}{thm:efficiency}, \mref{Def.}{def:normalized-station}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) In the block decomposition $\mathbb{C}^{\Modes}=\mathbb{C}^{\Sigma}\oplus
@@ -837,8 +837,8 @@ $\mathcal{K}_0$. Then, with $\Fock$ as in \eqref{eq:fockfunctor}:
 \metasep \metalabel{Used by}\mref{Lem.}{lem:fock-maps}, \mref{Rem.}{rem:migdal}, \mref{Lem.}{lem:fock-block-spectrum}, \mref{Lem.}{lem:fock-monotone}, \mref{Prop.}{prop:normord}, \mref{Rem.}{rem:konig}, \mref{Rem.}{rem:whyprojector}, \mref{Def.}{def:physmodel}, \mref{Lem.}{lem:vacelim}, \mref{Thm.}{thm:port-grams}, \mref{Thm.}{thm:click-povm}, \mref{Lem.}{lem:exactbasic}, \mref{Lem.}{lem:fock-permanent}, \mref{Thm.}{thm:factor-blocks}, \mref{Ex.}{ex:bb84exact}, \mref{Prop.}{prop:noise-floor}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/fock.py}{certiqs_key.receiver.fock:fock_block}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/fock.py}{certiqs_key.receiver.fock:fock_block}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) For a permutation $\pi$ of $n$ factors let $\Pi_\pi$ be the corresponding
@@ -1034,8 +1034,8 @@ both bounds being attained as eigenvalues.
 \metasep \metalabel{Used by}\mref{Prop.}{prop:normord}, \mref{Thm.}{thm:coarse-graining}, \mref{Def.}{def:bounddata}, \mref{Thm.}{thm:multiclick-bound}, \mref{Lem.}{lem:exactbasic}, \mref{Rem.}{rem:rmintrap}, \mref{Prop.}{prop:noise-floor}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/fock.py}{certiqs_key.receiver.fock:block_spectrum_from_eigenvalues}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/fock.py}{certiqs_key.receiver.fock:block_spectrum_from_eigenvalues}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 Diagonalize $A=U^\dagger\Lambda U$ with $U$ unitary and
@@ -1072,7 +1072,7 @@ $\Fock(\id-A)\succeq\Fock(\id-A')$.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:positivity}, \mref{Lem.}{lem:exactbasic}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 Telescoping,
@@ -1277,7 +1277,7 @@ $\varepsilon_2$, by Definition~\ref{def:tolmap}\,(i).
 \metasep \metalabel{Used by}\mref{Thm.}{thm:port-grams}, \mref{Lem.}{lem:deficiency}, \mref{Thm.}{thm:representation-independence}, \mref{Cor.}{cor:unconditioned-family}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Def.}{def:port-dilation}, \mref{Thm.}{thm:factor-blocks}, \mref{Def.}{def:exact-route}, \mref{Def.}{def:tolmap}, \mref{Rem.}{rem:bound-data-band}, \mref{Req.}{req:exact-route-decision}, \mref{Lem.}{lem:catalogue-dilations}, \mref{Def.}{def:normalized-station}, \mref{Prop.}{prop:efficiency-normalization}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/grams.py}{certiqs_key.receiver.grams:GramFamily}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/grams.py}{certiqs_key.receiver.grams:GramFamily}}
 
 % claim receiver/def:probe
 \claimsummary{receiver/def:probe}{A probe declaration is a finite alphabet of probe settings, vacuum among them, with a declared probe state per setting that is diagonal in the occupation basis. In the Gaussian tier each state is a product of thermal states given by their mean photon numbers.}
@@ -1545,7 +1545,7 @@ $e_1,\dots,e_L$ of $V$ with $e_i\preceq_\Grph e_j\implies i\le j$.
 \metasep \metalabel{Used by}\mref{Def.}{def:compile}, \mref{Thm.}{thm:compilation-well-defined}, \mref{Cor.}{cor:compiled-instrument}, \mref{Rem.}{rem:noloops}, \mref{Def.}{def:tolmap}, \mref{Req.}{req:graph-refusal}, \mref{Thm.}{thm:catalogue-admissibility}, \mref{Lem.}{lem:catalogue-dilations}, \mref{Rem.}{rem:out}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/graph.py}{certiqs_key.receiver.graph:ElementGraph}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/graph.py}{certiqs_key.receiver.graph:ElementGraph}}
 
 % claim receiver/def:compile
 \claimsummary{receiver/def:compile}{The compiled instrument matrix is the product of the embedded elements along a linear extension, later elements multiplying from the left, followed by the terminal detector-efficiency layer. This fixes the matrix convention of the whole receiver contract.}
@@ -1581,7 +1581,7 @@ Definition~\ref{def:instrument} and its closing notation.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:compilation-well-defined}, \mref{Cor.}{cor:compiled-instrument}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Req.}{req:exact-route-decision}, \mref{Thm.}{thm:catalogue-admissibility}, \mref{Lem.}{lem:catalogue-dilations}, \mref{Rem.}{rem:layers}, \mref{Ex.}{ex:bb84}, \mref{Ex.}{ex:bb84bound}, \mref{Ex.}{ex:bb84exact}, \mref{Thm.}{thm:efficiency}, \mref{Def.}{def:normalized-station}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/graph.py}{certiqs_key.receiver.graph:compile_element_graph}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/graph.py}{certiqs_key.receiver.graph:compile_element_graph}}
 
 % claim receiver/thm:compilation-well-defined
 \claimsummary{receiver/thm:compilation-well-defined}{Every linear extension of a well-formed graph compiles to the same contraction before the efficiency layer, which is unitary exactly when every element is lossless, and well-formedness is decidable by finite inspection. A well-formed route-(iii) graph therefore determines its instrument matrix.}
@@ -1627,8 +1627,8 @@ Then:
 \metasep \metalabel{Used by}\mref{Cor.}{cor:compiled-instrument}, \mref{Req.}{req:graph-refusal}, \mref{Req.}{req:exact-route-decision}, \mref{Thm.}{thm:catalogue-admissibility}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/graph.py}{certiqs_key.receiver.graph:compile_element_graph}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/graph.py}{certiqs_key.receiver.graph:compile_element_graph}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) Induction on $L=|V|$. For $L\le1$ there is nothing to prove. Let $\sigma$
@@ -1900,8 +1900,8 @@ Definition~\ref{def:gram}.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:click-povm}, \mref{Thm.}{thm:representation-independence}, \mref{Cor.}{cor:unconditioned-family}, \mref{Rem.}{rem:bound-data-band}, \mref{Req.}{req:exact-route-decision}, \mref{Ex.}{ex:bb84}, \mref{Prop.}{prop:noise-floor}, \mref{Prop.}{prop:efficiency-normalization}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/grams.py}{certiqs_key.receiver.grams:check_gram_family_admissible}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/grams.py}{certiqs_key.receiver.grams:check_gram_family_admissible}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) $A_k=(\Emd{\{k\}}\Gmat_{\Inp})^\dagger(\Emd{\{k\}}\Gmat_{\Inp})\succeq0$
@@ -1982,7 +1982,7 @@ and both summands are positive semidefinite.
 \metasep \metalabel{Used by}\mref{Def.}{def:residuals}, \mref{Thm.}{thm:efficiency}, \mref{Rem.}{rem:wrongcheck}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 The ports and the unmonitored declared modes partition $\Modes$, so
@@ -2092,8 +2092,8 @@ Then:
 \metasep \metalabel{Used by}\mref{Rem.}{rem:positivity}, \mref{Rem.}{rem:normordelements}, \mref{Rem.}{rem:small-k}, \mref{Rem.}{rem:blockmeaning}, \mref{Thm.}{thm:representation-independence}, \mref{Def.}{def:coarse}, \mref{Thm.}{thm:coarse-graining}, \mref{Rem.}{rem:k-minus-1}, \mref{Def.}{def:exactbnd}, \mref{Cor.}{cor:unconditioned-family}, \mref{Rem.}{rem:notsharp}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Thm.}{thm:factor-blocks}, \mref{Thm.}{thm:exact-blocks}, \mref{Thm.}{thm:dark-counts}, \mref{Prop.}{prop:dark-slack-bound}, \mref{Rem.}{rem:d2slack}, \mref{Prop.}{prop:noise-floor}, \mref{Prop.}{prop:efficiency-normalization}, \mref{Rem.}{rem:normalization-gain}, \extref{../reductions/contract.pdf}{reductions/req:recv-row-provenance}, \extref{../reductions/contract.pdf}{reductions/wpfss/cor:normalized-flat}, \extref{../reductions/contract.pdf}{reductions/wpfss/prop:route}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:receiver-imports}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/povm.py}{certiqs_key.receiver.povm:unconditioned_family}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/povm.py}{certiqs_key.receiver.povm:unconditioned_family}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) The $\Pi^0_k$ are orthogonal projectors (Lemma~\ref{lem:fock-functor}\,(iv))
@@ -2262,8 +2262,8 @@ $\mathbb{C}^{\Inp}$ with the same number of ports $K$.
 \metasep \metalabel{Used by}\mref{Cor.}{cor:phases}, \mref{Rem.}{rem:rankone}, \mref{Def.}{def:exact-route}, \mref{Def.}{def:residuals}, \mref{Req.}{req:one-mode-per-port}, \mref{Ex.}{ex:bb84}, \mref{Thm.}{thm:efficiency}, \mref{Rem.}{rem:effrank}, \mref{Def.}{def:normalized-station}, \extref{../reductions/contract.pdf}{reductions/req:recv-row-provenance}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/grams.py}{certiqs_key.receiver.grams:realizing_instrument}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/grams.py}{certiqs_key.receiver.grams:realizing_instrument}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 \emph{Idea.} The \termref{term-joint-no-click-elements}{joint no-click elements} are lifts of $\id-A_J$, and the
@@ -2445,7 +2445,7 @@ Theorem~\ref{thm:click-povm} (\eqref{eq:MSdef}), the \termdef{term-emitted-povm}
 \metasep \metalabel{Used by}\mref{Thm.}{thm:enclosed-blocks}, \mref{Thm.}{thm:factor-blocks}, \mref{Def.}{def:dark-composed}, \mref{Prop.}{prop:noise-floor}, \mref{Prop.}{prop:efficiency-normalization}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/coarse.py}{certiqs_key.receiver.coarse:CoarseGraining}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/coarse.py}{certiqs_key.receiver.coarse:CoarseGraining}}
 
 % claim receiver/thm:coarse-graining
 \claimsummary{receiver/thm:coarse-graining}{The emitted POVM of a declared coarse-graining is a POVM, block diagonal in the photon number, and lower bounds on disjoint raw outcomes add. A bound on a merged outcome gives nothing about the click patterns it merges.}
@@ -2482,8 +2482,8 @@ Let $\cg$ be a \termref{term-declared-coarse-graining}{declared coarse-graining}
 \metasep \metalabel{Used by}\mref{Thm.}{thm:enclosed-blocks}, \mref{Thm.}{thm:exact-blocks}, \mref{Def.}{def:residuals}, \mref{Prop.}{prop:res5}, \extref{../reductions/contract.pdf}{reductions/req:recv-row-provenance}, \extref{../reductions/contract.pdf}{reductions/wpfss/cor:normalized-flat}, \extref{../reductions/contract.pdf}{reductions/wpfss/prop:route}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:receiver-imports}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/coarse.py}{certiqs_key.receiver.coarse:coarse_block}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/coarse.py}{certiqs_key.receiver.coarse:coarse_block}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) Each $F_v$ is a finite sum of positive operators, hence positive; the
@@ -2552,7 +2552,7 @@ enters \eqref{eq:beta} unclamped.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:multiclick-bound}, \mref{Lem.}{lem:collapse}, \mref{Rem.}{rem:collapsesharp}, \mref{Lem.}{lem:windowtail}, \mref{Def.}{def:setting-family}, \mref{Def.}{def:pmc}, \mref{Rem.}{rem:noslack}, \mref{Rem.}{rem:exacteig}, \mref{Def.}{def:enclosed-weight}, \mref{Thm.}{thm:enclosed-weight}, \mref{Def.}{def:tolmap}, \mref{Rem.}{rem:bound-data-band}, \mref{Rem.}{rem:cdirection}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Rem.}{rem:ia}, \mref{Rem.}{rem:d2slack}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:BoundData}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:BoundData}}
 
 % claim receiver/thm:multiclick-bound
 \claimsummary{receiver/thm:multiclick-bound}{For no-click operators of prefactor form, every n-photon block of the multiclick combination is bounded below by the bound function at n, built from extreme eigenvalues of the mode operators B and B\ensuremath{_{k}}. The bound is at most one.}
@@ -2595,8 +2595,8 @@ Moreover $\Bnd(n)\le1$ for every $n$.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:kamin}, \mref{Def.}{def:exactbnd}, \mref{Lem.}{lem:exactbasic}, \mref{Rem.}{rem:exactpositivity}, \mref{Lem.}{lem:exactwindow}, \mref{Def.}{def:setting-family}, \mref{Cor.}{cor:unconditioned-family}, \mref{Rem.}{rem:exacteig}, \mref{Thm.}{thm:enclosed-weight}, \mref{Thm.}{thm:emitted-bound}, \mref{Def.}{def:tolmap}, \mref{Rem.}{rem:bound-data-band}, \mref{Rem.}{rem:tolerancedomain}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Rem.}{rem:ia}, \mref{Req.}{req:rigorous-weight}, \mref{Ex.}{ex:bb84exact}, \mref{Prop.}{prop:noise-floor}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:setting_bound}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:setting_bound}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 \emph{Admissibility of the data.} $0\preceq B\preceq\id$ gives
@@ -2704,7 +2704,7 @@ automatically when $\gamma=\beta_k=1$, where it reads $K\ge K$.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:n0}, \mref{Rem.}{rem:collapsesharp}, \mref{Lem.}{lem:windowtail}, \mref{Lem.}{lem:exactwindow}, \mref{Rem.}{rem:exactscope}, \mref{Def.}{def:setting-family}, \mref{Cor.}{cor:unconditioned-family}, \mref{Def.}{def:pmc}, \mref{Rem.}{rem:pmc-branch-choice}, \mref{Rem.}{rem:noslack}, \mref{Def.}{def:pmcex}, \mref{Rem.}{rem:exact-window-remainders}, \mref{Prop.}{prop:exactnoworse}, \mref{Rem.}{rem:noworsefl}, \mref{Thm.}{thm:enclosed-weight}, \mref{Thm.}{thm:emitted-bound}, \mref{Rem.}{rem:notsharp}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Rem.}{rem:ia}, \mref{Ex.}{ex:bb84bound}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:collapse_slack}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:collapse_slack}}
 
 \begin{proof}
 \emph{Idea.} The increment $\Bnd(n+1)-\Bnd(n)$ is non-negative exactly when
@@ -2884,7 +2884,7 @@ single index $N+1$. Then:
 \metasep \metalabel{Used by}\mref{Def.}{def:exactbnd}, \mref{Lem.}{lem:exactwindow}, \mref{Rem.}{rem:exactscope}, \mref{Def.}{def:pmc}, \mref{Rem.}{rem:pmc-branch-choice}, \mref{Rem.}{rem:noslack}, \mref{Def.}{def:pmcex}, \mref{Rem.}{rem:exact-window-remainders}, \mref{Prop.}{prop:exactnoworse}, \mref{Rem.}{rem:exacteig}, \mref{Def.}{def:enclosed-weight}, \mref{Thm.}{thm:enclosed-weight}, \mref{Thm.}{thm:emitted-bound}, \mref{Rem.}{rem:notsharp}, \mref{Def.}{def:tolmap}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Rem.}{rem:ia}, \mref{Req.}{req:residual-refusal}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:window_floor}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:window_floor}}
 
 \begin{proof}
 (i) For $N<n\le m$ the value $\Bnd(n)$ appears in $W_{N,m}$. For $n>m$,
@@ -2971,7 +2971,7 @@ evaluated at an index above the cutoff instead of below it.
 \metasep \metalabel{Used by}\mref{Lem.}{lem:exactbasic}, \mref{Def.}{def:pmcex}, \mref{Def.}{def:enclosed-weight}, \mref{Thm.}{thm:enclosed-weight}, \mref{Thm.}{thm:emitted-bound}, \mref{Rem.}{rem:notsharp}, \mref{Ass.}{ass:eig}, \mref{Req.}{req:rigorous-weight}, \mref{Ex.}{ex:bb84exact}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:exact_block_bound}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:exact_block_bound}}
 
 % claim receiver/lem:exactbasic
 \claimsummary{receiver/lem:exactbasic}{The exact block bound lies between the analytic bound and one on every photon-number block, and it is non-negative when the multiclick element is positive. That positivity holds at every setting of a setting family but does not follow from the multiclick bound's hypotheses.}
@@ -3110,7 +3110,7 @@ Three choices are admissible:
 \metasep \metalabel{Used by}\mref{Rem.}{rem:exactscope}, \mref{Def.}{def:pmcex}, \mref{Rem.}{rem:exact-window-remainders}, \mref{Rem.}{rem:exacteig}, \mref{Thm.}{thm:enclosed-weight}, \mref{Thm.}{thm:emitted-bound}, \mref{Rem.}{rem:notsharp}, \mref{Thm.}{thm:exact-and-evaluated}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:exact_composite}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:exact_composite}}
 
 \begin{proof}
 \emph{Step 1 (range of $P$).} $0\le P$ is the outer maximum. For $P\le1$:
@@ -3378,7 +3378,7 @@ computed, and Assumption~\ref{ass:eig} is not invoked.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:pmc-branch-choice}, \mref{Rem.}{rem:flag-instances}, \mref{Rem.}{rem:noslack}, \mref{Def.}{def:pmcex}, \mref{Rem.}{rem:exact-window-remainders}, \mref{Prop.}{prop:exactnoworse}, \mref{Rem.}{rem:noworsefl}, \mref{Def.}{def:enclosed-weight}, \mref{Thm.}{thm:enclosed-weight}, \mref{Thm.}{thm:emitted-bound}, \mref{Cor.}{cor:emitted-unconditioned}, \mref{Def.}{def:tolmap}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Req.}{req:window-declaration}, \mref{Req.}{req:exact-window-declaration}, \mref{Req.}{req:rigorous-weight}, \mref{Req.}{req:residual-refusal}, \mref{Ex.}{ex:bb84bound}, \mref{Ex.}{ex:bb84exact}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:SettingBound}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:SettingBound}}
 
 % claim receiver/rem:pmc-branch-choice
 \claimsummary{receiver/rem:pmc-branch-choice}{The collapse branch is taken only where predicate (X) holds, because it can overstate the bound where the collapse hypothesis fails, while the window branch is valid always. A computed margin test would never fire, since the collapse slack is never positive.}
@@ -3547,7 +3547,7 @@ one.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:flag-instances}, \mref{Rem.}{rem:exact-window-remainders}, \mref{Prop.}{prop:exactnoworse}, \mref{Rem.}{rem:exacteig}, \mref{Def.}{def:enclosed-weight}, \mref{Thm.}{thm:enclosed-weight}, \mref{Thm.}{thm:emitted-bound}, \mref{Cor.}{cor:emitted-unconditioned}, \mref{Rem.}{rem:notsharp}, \mref{Def.}{def:residuals}, \mref{Def.}{def:tolmap}, \mref{Rem.}{rem:tolerancedomain}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Rem.}{rem:ia}, \mref{Ass.}{ass:eig}, \mref{Req.}{req:exact-window-declaration}, \mref{Req.}{req:rigorous-weight}, \mref{Ex.}{ex:bb84exact}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:ExactWindowRecord}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:ExactWindowRecord}}
 
 % claim receiver/rem:exact-window-remainders
 \claimsummary{receiver/rem:exact-window-remainders}{The exact window covers finitely many blocks, so each branch keeps an admissible remainder above it: branch 1 the bound function one past the depth, branch 2 its own analytic window and tail. Neither remainder is new or weakened.}
@@ -3788,7 +3788,7 @@ $\big(\gamma,\{\beta_k\},c,\{d_k\}\big)$ for the
 \metasep \metalabel{Used by}\mref{Thm.}{thm:enclosed-weight}, \mref{Thm.}{thm:emitted-bound}, \mref{Cor.}{cor:emitted-unconditioned}, \mref{Def.}{def:evaluation-model}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Req.}{req:rigorous-weight}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/rigorous.py}{certiqs_key.receiver.rigorous:enclosed_weight}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/rigorous.py}{certiqs_key.receiver.rigorous:enclosed_weight}}
 
 % claim receiver/thm:enclosed-weight
 \claimsummary{receiver/thm:enclosed-weight}{Bounds on the four inputs and on the window blocks, taken on the conservative side and clipped to [0, 1], give enclosed bound data, and the enclosed weight bounds its setting's multiclick element on every block above the cutoff. No premise about arithmetic enters, so no eigenvalue slack.}
@@ -3850,7 +3850,7 @@ $\operatorname{clip}(x)\coloneqq\min\{1,\max\{0,x\}\}$ for real $x$.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:emitted-bound}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Req.}{req:rigorous-weight}, \extref{../reductions/contract.pdf}{reductions/req:recv-row-provenance}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/rigorous.py}{certiqs_key.receiver.rigorous:rigorous_weights}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/rigorous.py}{certiqs_key.receiver.rigorous:rigorous_weights}}
 
 \begin{proof}
 Two facts about the setting are used throughout. By
@@ -4037,8 +4037,8 @@ $m_t$ and $m^{\ast}_t$; and $\pmc$ by finitely many comparisons among them.
 \metasep \metalabel{Used by}\mref{Cor.}{cor:emitted-unconditioned}, \mref{Prop.}{prop:slotvalid}, \mref{Rem.}{rem:tolerancedomain}, \mref{Thm.}{thm:exact-and-evaluated}, \extref{../reductions/contract.pdf}{reductions/wpfss/prop:route}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:minweight}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:receiver-imports}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:emitted_weights}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:emitted_weights}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 \emph{Idea.} At a fixed setting, Theorem~\ref{thm:multiclick-bound} bounds the
@@ -4146,7 +4146,7 @@ $\{(\MCK,\pmc)\}$ satisfies the guarantee of Definition~\ref{def:slot}.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:normalization-gain}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:emitted_weight}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:emitted_weight}}
 
 \begin{proof}
 By Corollary~\ref{cor:unconditioned-family} the receiver is a setting
@@ -4199,7 +4199,7 @@ one-setting family that entry is $(\MCK,\pmc)$.
 \metasep \metalabel{Used by}\mref{Cor.}{cor:emitted-unconditioned}, \mref{Prop.}{prop:slotvalid}, \mref{Ass.}{ass:eig}, \mref{Req.}{req:rigorous-weight}, \extref{../reductions/contract.pdf}{reductions/req:recv-row-provenance}, \extref{../reductions/contract.pdf}{reductions/wpfss/prop:route}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:absorbneeded}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:minweight}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:receiver-imports}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:StrengtheningSlot}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/bound.py}{certiqs_key.receiver.bound:StrengtheningSlot}}
 
 % claim receiver/prop:slotvalid
 \claimsummary{receiver/prop:slotvalid}{At every setting the strengthening slot's weights (high-photon lower bounds on disjoint sets of raw outcomes) are non-negative and sum to at most one, as are their minima over the settings, and each emitted multiclick weight lies in [0, 1]. That the emitted weights are valid bounds is \hyperlink{claim-receiver/thm:emitted-bound}{Theorem~\ref*{thm:emitted-bound}}.}
@@ -4320,7 +4320,7 @@ $\sin\theta$, both exact where $\theta=c\pi$ with $2c$ an integer.
 \metasep \metalabel{Used by}\mref{Lem.}{lem:enclosure-arithmetic}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Thm.}{thm:factor-blocks}, \mref{Thm.}{thm:exact-blocks}, \mref{Def.}{def:evaluation-model}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Req.}{req:rigorous-weight}, \mref{Req.}{req:exact-route-decision}, \mref{Cor.}{cor:exact-dark-composed}, \mref{Rem.}{rem:noise-floor-receiver}, \mref{Req.}{req:dark-composed-reference}, \mref{Req.}{req:snap-fix}, \extref{../reductions/contract.pdf}{reductions/cor:reference-companion}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/enclosure.py}{certiqs_key.receiver.enclosure:Ball}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/enclosure.py}{certiqs_key.receiver.enclosure:Ball}}
 
 % claim receiver/lem:enclosure-arithmetic
 \claimsummary{receiver/lem:enclosure-arithmetic}{Sums, products, conjugates and reciprocals of enclosed numbers are enclosed by explicit rational rules, so any finite expression in enclosed numbers is enclosed and stays exact where its inputs are. Averaging a Hermitian matrix's enclosure with its adjoint makes the centre Hermitian.}
@@ -4375,7 +4375,7 @@ enclosures} of complex numbers $x$ and $y$
 \metasep \metalabel{Used by}\mref{Thm.}{thm:enclosed-blocks}, \mref{Thm.}{thm:factor-blocks}, \mref{Thm.}{thm:exact-blocks}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Req.}{req:rigorous-weight}, \mref{Req.}{req:exact-route-decision}, \mref{Cor.}{cor:exact-dark-composed}, \mref{Req.}{req:dark-composed-reference}, \mref{Req.}{req:snap-fix}, \extref{../reductions/contract.pdf}{reductions/cor:reference-companion}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/enclosure.py}{certiqs_key.receiver.enclosure:Ball}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/enclosure.py}{certiqs_key.receiver.enclosure:Ball}}
 
 \begin{proof}
 (i) $\lvert(x+y)-(x_c+y_c)\rvert\le\lvert x-x_c\rvert+\lvert y-y_c\rvert
@@ -4456,7 +4456,7 @@ the empty matrix.
 \metasep \metalabel{Used by}\mref{Lem.}{lem:fock-permanent-maps}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Thm.}{thm:exact-blocks}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/generic.py}{certiqs_key.receiver.generic:fock_block}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/generic.py}{certiqs_key.receiver.generic:fock_block}}
 
 \begin{proof}
 (i) Write $P_{\Symn{n}}=\frac{1}{n!}\sum_\pi\Pi_\pi$ for the orthogonal
@@ -4541,7 +4541,7 @@ the lift of Definition~\ref{def:fock}.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:factor-blocks}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/factor.py}{certiqs_key.receiver.factor:_column}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/factor.py}{certiqs_key.receiver.factor:_column}}
 
 \begin{proof}
 (i) On $\Symn{n}(\mathbb{C}^{I})$ the lift $\Fock(X)$ is the restriction of
@@ -4680,7 +4680,7 @@ Lemma~\ref{lem:enclosure-arithmetic}\,(i)--(iv).
 \metasep \metalabel{Used by}\mref{Thm.}{thm:exact-blocks}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Req.}{req:rigorous-weight}, \mref{Req.}{req:exact-route-decision}, \mref{Cor.}{cor:exact-dark-composed}, \mref{Req.}{req:dark-composed-reference}, \mref{Req.}{req:snap-fix}, \extref{../reductions/contract.pdf}{reductions/req:recv-row-provenance}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/generic.py}{certiqs_key.receiver.generic:element_blocks}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/generic.py}{certiqs_key.receiver.generic:element_blocks}}
 
 \begin{proof}
 (i) Every entry of a product or a sum of matrices is a sum of products of
@@ -4780,7 +4780,7 @@ pattern} of an occupation vector $\vec m\in\mathbb{N}_0^{\mathbb{O}}$
 \metasep \metalabel{Used by}\mref{Thm.}{thm:factor-blocks}, \mref{Lem.}{lem:catalogue-dilations}, \mref{Req.}{req:dark-composed-reference}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/factor.py}{certiqs_key.receiver.factor:PortDilation}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/factor.py}{certiqs_key.receiver.factor:PortDilation}}
 
 % claim receiver/thm:factor-blocks
 \claimsummary{receiver/thm:factor-blocks}{Read through a port dilation, a non-negative combination of click-pattern blocks is a weighted sum of rank-one terms whose columns are permanents of the dilation, enclosed by the same rules as the blocks. With rational weights, columns and weights are a factor enclosure of the block.}
@@ -4884,7 +4884,7 @@ Lemma~\ref{lem:enclosure-arithmetic}\,(i)--(iv).
 \metasep \metalabel{Used by}\mref{Req.}{req:dark-composed-reference}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/factor.py}{certiqs_key.receiver.factor:factor_enclosures}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/factor.py}{certiqs_key.receiver.factor:factor_enclosures}}
 
 \begin{proof}
 \emph{(i).} By Lemma~\ref{lem:fock-permanent-maps}\,(i), $\Fock(\Omega)$ maps
@@ -5042,7 +5042,7 @@ instrument matrix, and admissible exactly.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:exact-blocks}, \mref{Def.}{def:evaluation-model}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Req.}{req:exact-route-decision}, \mref{Rem.}{rem:noise-floor-receiver}, \mref{Req.}{req:snap-fix}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/reference.py}{certiqs_key.receiver.reference:ExactRouteDecision}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/reference.py}{certiqs_key.receiver.reference:ExactRouteDecision}}
 
 % claim receiver/thm:exact-blocks
 \claimsummary{receiver/thm:exact-blocks}{With Gaussian-rational port Grams, every block entry whose two occupation vectors have factorial products forming a square, every entry of a block of at most one photon among them, is Gaussian-rational and enclosed exactly. Up to one photon the reference is then exact.}
@@ -5207,7 +5207,7 @@ one (Theorem~\ref{thm:exact-and-evaluated}\,(ii)).
 \metasep \metalabel{Used by}\mref{Prop.}{prop:res5}, \mref{Rem.}{rem:res5why}, \mref{Def.}{def:tolmap}, \mref{Rem.}{rem:tolerancedomain}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Req.}{req:residual-emission}, \mref{Req.}{req:residual-refusal}, \mref{Rem.}{rem:wrongcheck}, \mref{Def.}{def:darktol}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/residuals.py}{certiqs_key.receiver.residuals:evaluate_residuals}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/residuals.py}{certiqs_key.receiver.residuals:evaluate_residuals}}
 
 % claim receiver/prop:res5
 \claimsummary{receiver/prop:res5}{The defect of a matrix vanishes exactly when it is Hermitian and positive semidefinite, and bounds how far its expectation values stray below zero or off the real axis. Every emitted block before the dark counts has defect zero exactly, so the fifth residual measures the evaluation alone.}
@@ -5241,7 +5241,7 @@ Let $X$ be a complex $D\times D$ matrix and $\varrho(X)$ its
 \metasep \metalabel{Used by}\mref{Req.}{req:residual-emission}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/numerics.py}{certiqs_key.receiver.numerics:hermiticity_positivity_defect}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/numerics.py}{certiqs_key.receiver.numerics:hermiticity_positivity_defect}}
 
 \begin{proof}
 Write $H\coloneqq\tfrac12(X+X^\dagger)$ and $S\coloneqq X-X^\dagger$, so that
@@ -5438,7 +5438,7 @@ of them adds a threshold this definition has not named:
 \metasep \metalabel{Used by}\mref{Def.}{def:exact-route}, \mref{Rem.}{rem:bound-data-band}, \mref{Rem.}{rem:tolerancedomain}, \mref{Rem.}{rem:ranktwosided}, \mref{Rem.}{rem:cdirection}, \mref{Thm.}{thm:exact-and-evaluated}, \mref{Rem.}{rem:ia}, \mref{Req.}{req:tolerance-tests}, \mref{Req.}{req:exact-route-decision}, \mref{Def.}{def:c10-tolerance}, \mref{Def.}{def:darkadm}, \mref{Def.}{def:darktol}, \mref{Prop.}{prop:dark-slack-bound}, \mref{Rem.}{rem:rmintrap}, \mref{Rem.}{rem:d2slack}, \mref{Rem.}{rem:corrdark}, \mref{Req.}{req:dark-composed-reference}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/numerics.py}{certiqs_key.receiver.numerics:tolerances_from_declaration}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/numerics.py}{certiqs_key.receiver.numerics:tolerances_from_declaration}}
 
 % claim receiver/rem:bound-data-band
 \claimsummary{receiver/rem:bound-data-band}{Where the contractivity test at \ensuremath{\varepsilon}\ensuremath{_{1}} admits and the bound-data test at \ensuremath{\varepsilon}\ensuremath{_{2}} refuses, the bound-data test decides: an exact implication between the two conditions transports no admission between computed numbers. Admitting the band would make a stated error term false on admitted values.}
@@ -5901,7 +5901,7 @@ For the evaluation model of Definition~\ref{def:evaluation-model}:
 \metasep \metalabel{Used by}\mref{Rem.}{rem:bound-data-band}, \mref{Req.}{req:evaluation-label}
 \metasep newly derived
 \metasep accepted
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) By inspection of the statements: each is a Löwner-order or scalar
@@ -6097,7 +6097,7 @@ arithmetic, from the enclosures of the port Grams behind the reference of the
 blocks (Theorem~\ref{thm:enclosed-blocks}), which are proved and need no
 interval-arithmetic assumption, and from the least-eigenvalue bounds of the
 foundations contract (Requirement~\ref{req:rigorous-weight}). A weight so
-evaluated can carry a run to the \exttermref{../foundations/contract.pdf}{term-certified}{certified} tier
+evaluated can carry a run to the \exttermref{../foundations/contract.pdf}{term-reliable-bound}{reliable bound} tier
 (\xref{foundations/def:tiers}) where the run's own certified evaluation
 succeeds; a weight evaluated in floating point cannot. There are four
 directions, not two. Reading
@@ -6510,7 +6510,7 @@ emitted, and no ordering is invented to repair it. The refusal follows the
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:graph}, \mref{Thm.}{thm:compilation-well-defined}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/graph.py}{certiqs_key.receiver.graph:check_element_graph}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/graph.py}{certiqs_key.receiver.graph:check_element_graph}}
 
 % claim receiver/req:probe-diagonal-admission
 \claimsummary{receiver/req:probe-diagonal-admission}{The engine admits declared probe states of the Gaussian tier only, which are occupation-diagonal by construction, and refuses any other. Conditioning on an admitted probe therefore keeps the channel photon-number blocks.}
@@ -6529,7 +6529,7 @@ state outside it under the \iface{fail_closed} convention.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:probe}, \mref{Rem.}{rem:blockmeaning}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/settings.py}{certiqs_key.receiver.settings:check_probe_declaration}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/settings.py}{certiqs_key.receiver.settings:check_probe_declaration}}
 
 % claim receiver/req:declared-port-map
 \claimsummary{receiver/req:declared-port-map}{The port map is an input of the declaration and is never inferred from the instrument matrix. Which output modes lie in a port has no observable content beyond the port Grams it produces.}
@@ -6564,7 +6564,7 @@ Requirement~\ref{req:tolerance-tests} fixes.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:representation-independence}, \mref{Rem.}{rem:rankone}, \mref{Req.}{req:tolerance-tests}, \mref{Rem.}{rem:effrank}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/grams.py}{certiqs_key.receiver.grams:one_mode_per_port}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/grams.py}{certiqs_key.receiver.grams:one_mode_per_port}}
 
 % claim receiver/req:declared-alphabet
 \claimsummary{receiver/req:declared-alphabet}{The engine takes the emitted outcome alphabet and the coarse-graining onto it as declared inputs and never fixes an alphabet internally. The optical profile's six outcomes at four detectors are one declared instance, not the definition.}
@@ -6615,7 +6615,7 @@ an error.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:pmc}, \mref{Rem.}{rem:flag-instances}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/validation.py}{certiqs_key.receiver.validation:check_tail_window}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/validation.py}{certiqs_key.receiver.validation:check_tail_window}}
 
 % claim receiver/req:exact-window-declaration
 \claimsummary{receiver/req:exact-window-declaration}{A declaration carrying an exact-window depth must also declare the eigenvalue slack and the window-consistency threshold, and a missing one is refused, never defaulted. A depth at or below the cutoff, or above the declared window where predicate (X) fails, is refused.}
@@ -6634,7 +6634,7 @@ setting where \termref{term-predicate-x}{predicate (X)} of Definition~\ref{def:p
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:pmc}, \mref{Def.}{def:pmcex}, \mref{Def.}{def:residuals}, \mref{Req.}{req:window-declaration}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/validation.py}{certiqs_key.receiver.validation:check_exact_window}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/validation.py}{certiqs_key.receiver.validation:check_exact_window}}
 
 % claim receiver/req:exact-window-record
 \claimsummary{receiver/req:exact-window-record}{The artifact carries every computed block eigenvalue of an exact window exactly as computed, and the eigenvalue slack enters only as the slack the window value subtracts. Nothing is clamped, so a reader can recompute each window value and see what the slack cost.}
@@ -6770,11 +6770,11 @@ enclosure of a matrix into bounds on its extreme eigenvalues.
   follows Requirement~\ref{req:evaluation-label}.
 \end{enumerate}
 \end{requirement}
-\claimreading{Wherever your receiver declaration describes a valid receiver exactly, the engine computes each high-photon multiclick weight it can from rational enclosures of the receiver's model, every bound taken on the safe side, and emits that weight rounded down: no floating-point eigenvalue is trusted and no eigenvalue slack is subtracted. The artifact records, setting by setting, whether it did. Where the declaration is valid only within the receiver tolerances, or a needed enclosure cannot be formed at a setting, the engine emits the floating-point weight there instead and records why; a key rate that reads such a weight is not certified.}
+\claimreading{Wherever your receiver declaration describes a valid receiver exactly, the engine computes each high-photon multiclick weight it can from rational enclosures of the receiver's model, every bound taken on the safe side, and emits that weight rounded down: no floating-point eigenvalue is trusted and no eigenvalue slack is subtracted. The artifact records, setting by setting, whether it did. Where the declaration is valid only within the receiver tolerances, or a needed enclosure cannot be formed at a setting, the engine emits the floating-point weight there instead and records why; a key rate that reads such a weight is not a reliable bound.}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:multiclick-bound}, \mref{Def.}{def:exactbnd}, \mref{Def.}{def:setting-family}, \mref{Cor.}{cor:unconditioned-family}, \mref{Def.}{def:pmc}, \mref{Def.}{def:pmcex}, \mref{Def.}{def:enclosed-weight}, \mref{Thm.}{thm:enclosed-weight}, \mref{Def.}{def:slot}, \mref{Def.}{def:complex-enclosure}, \mref{Lem.}{lem:enclosure-arithmetic}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Def.}{def:evaluation-model}, \mref{Rem.}{rem:ia}, \mref{Ass.}{ass:eig}, \mref{Req.}{req:exact-window-record}, \mref{Req.}{req:evaluation-label}, \mref{Req.}{req:exact-route-decision}, \mref{Req.}{req:eig-ledger-row}, \extref{../foundations/contract.pdf}{foundations/cor:least-eigenvalue-over-enclosure}, \extref{../foundations/contract.pdf}{foundations/def:exact-reference}, \extref{../foundations/contract.pdf}{foundations/lem:least-eigenvalue-bound}, \extref{../foundations/contract.pdf}{foundations/req:rounding-direction}
 \metasep \metalabel{Used by}\mref{Req.}{req:weight-provenance}, \mref{Req.}{req:evaluation-label}, \mref{Req.}{req:eig-ledger-row}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/rigorous.py}{certiqs_key.receiver.rigorous:rigorous_weights}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/rigorous.py}{certiqs_key.receiver.rigorous:rigorous_weights}}
 
 \section{Requirements: residuals, tolerances and the evaluation label}\label{group-receiver/req:residual-emission}
 \sectionintro{These requirements say which residuals the engine emits, and that a residual or an admission test that fails refuses while nothing is repaired or clamped. The \termref{term-receiver-tolerances}{receiver tolerances} have a declared domain, and every artifact carries an evaluation label, the rigorous one only where every weight was evaluated rigorously. Whether a declaration defines an admissible receiver exactly, and whether it is on the \termref{term-exact-route}{exact route}, is decided in exact arithmetic and recorded with its cause, and the port Grams of every such declaration are enclosed.}
@@ -6810,7 +6810,7 @@ it is unused and not an error.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:residuals}, \mref{Prop.}{prop:res5}, \mref{Req.}{req:dark-composed-reference}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/construct.py}{certiqs_key.receiver.construct:emitted_residuals}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/construct.py}{certiqs_key.receiver.construct:emitted_residuals}}
 
 % claim receiver/req:residual-refusal
 \claimsummary{receiver/req:residual-refusal}{Each emitted residual, and the residual gap of a declared window, is compared with its receiver tolerance, and one above it refuses the request. No block is Hermitized, symmetrized, projected, clamped or otherwise repaired: the artifact carries the computed block and its own defect.}
@@ -6839,7 +6839,7 @@ states the direction of failure it is blind to).
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Lem.}{lem:windowtail}, \mref{Def.}{def:pmc}, \mref{Rem.}{rem:exacteig}, \mref{Def.}{def:residuals}, \mref{Rem.}{rem:res5why}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/residuals.py}{certiqs_key.receiver.residuals:check_residuals}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/residuals.py}{certiqs_key.receiver.residuals:check_residuals}}
 
 % claim receiver/req:tolerance-tests
 \claimsummary{receiver/req:tolerance-tests}{The engine decides each exact condition of \hyperlink{claim-receiver/def:tolmap}{Definition~\ref*{def:tolmap}} by the test given there, every rank by the \ensuremath{\varepsilon}\ensuremath{_{2}}-rank and by no other rule. Bound data failing their admission test are refused and no artifact is emitted.}
@@ -6865,7 +6865,7 @@ covering this check.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Thm.}{thm:representation-independence}, \mref{Def.}{def:tolmap}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/construct.py}{certiqs_key.receiver.construct:construct_receiver}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/construct.py}{certiqs_key.receiver.construct:construct_receiver}}
 
 % claim receiver/req:tolerance-domain
 \claimsummary{receiver/req:tolerance-domain}{Each receiver tolerance is validated at input against its declared domain [0, 1), and a value outside it is refused. At one or more every test the tolerance decides would be vacuous or degenerate (\hyperlink{claim-receiver/rem:tolerancedomain}{Remark~\ref*{rem:tolerancedomain}}).}
@@ -6881,7 +6881,7 @@ reason \iface{tolerance_outside_declared_domain}.
 \metasep accepted}
 
 % claim receiver/req:evaluation-label
-\claimsummary{receiver/req:evaluation-label}{Every receiver artifact says whether its weights were all evaluated rigorously or not, and no path produces another label. A run whose declaration reads a per-setting weight evaluated in floating point, directly or through a uniform weight, reports at most a first-order tier.}
+\claimsummary{receiver/req:evaluation-label}{Every receiver artifact says whether its weights were all evaluated rigorously or not, and no path produces another label. A run whose declaration reads a per-setting weight evaluated in floating point, directly or through a uniform weight, reports at most a floating-point bound.}
 \claimbookmark{receiver/req:evaluation-label}{Requirement}{req:evaluation-label}{The evaluation label on every artifact}
 \claimleadin{%
 This contract claims no enclosure of any quantity it computes in floating
@@ -6899,15 +6899,16 @@ and \iface{floating_point} otherwise, an artifact with a weight resting on
 Assumption~\ref{ass:eig} among them; which evaluation formed each setting's
 weight is recorded as Requirement~\ref{req:rigorous-weight}\,(vi) says. No
 path in this module produces another label
-(Theorem~\ref{thm:exact-and-evaluated}\,(iii)): the label \iface{certified},
-which would name a tier and not an evaluation, and the retired fallback reason
+(Theorem~\ref{thm:exact-and-evaluated}\,(iii)): a tier value such as
+\iface{enclosed_bound}, which would name a tier and not an evaluation, and the
+retired fallback reason
 \iface{receiver_grams_not_enclosed} are never produced. A run whose
 declaration carries a weight into which a \termref{term-per-setting-weight}{per-setting weight} enters
 that the record of Requirement~\ref{req:rigorous-weight}\,(vi) names as
 evaluated in floating point, the
 \termref{term-uniform-weight-of-an-entry}{uniform weight} of a slot entry counting
-the weight of every setting as entering it, is not reported at the certified
-tier
+the weight of every setting as entering it, is not reported at the
+\exttermref{../foundations/contract.pdf}{term-reliable-bound}{reliable bound} tier
 (\xref{meat-core/frank-wolfe/req:certified-evaluation}\,(vii)); in every other
 respect the tier a run reports from these artifacts follows
 \xref{foundations/req:tiers}.
@@ -7018,7 +7019,7 @@ comparisons.
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:gram}, \mref{Def.}{def:compile}, \mref{Thm.}{thm:compilation-well-defined}, \mref{Thm.}{thm:port-grams}, \mref{Def.}{def:complex-enclosure}, \mref{Lem.}{lem:enclosure-arithmetic}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Def.}{def:exact-route}, \mref{Thm.}{thm:exact-blocks}, \mref{Def.}{def:tolmap}, \mref{Def.}{def:evaluation-model}, \mref{Def.}{def:catalogue-entries}, \mref{Thm.}{thm:catalogue-admissibility}, \mref{Req.}{req:dark-composed-reference}, \extref{../foundations/contract.pdf}{foundations/def:binary64}
 \metasep \metalabel{Used by}\mref{Req.}{req:rigorous-weight}, \mref{Req.}{req:dark-composed-reference}, \mref{Req.}{req:snap-fix}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/reference.py}{certiqs_key.receiver.reference:enclose_port_grams}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/reference.py}{certiqs_key.receiver.reference:enclose_port_grams}}
 
 \section{Requirements: the assumptions}\label{group-receiver/req:decidable-assumptions}
 \sectionintro{The engine validates, where it is decidable, every clause of an assumption that constrains the declared data, and it refuses a non-zero parameter tolerance. It carries the eigenvalue-slack assumption beside the settings at which it was invoked, those whose weight uses a computed block eigenvalue.}
@@ -7041,7 +7042,7 @@ and no code path decides what they say beyond those clauses.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Rem.}{rem:unchecked-assumptions}
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/construct.py}{certiqs_key.receiver.construct:construct_receiver}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/construct.py}{certiqs_key.receiver.construct:construct_receiver}}
 
 % claim receiver/req:reserved-tolerance-field
 \claimsummary{receiver/req:reserved-tolerance-field}{The reserved tolerance field of a declared parameter is admitted only when absent or exactly zero and is refused otherwise. An ignored tolerance would be a silent claim that the device is exact (\hyperlink{claim-receiver/ass:exact}{A-EXACT}).}
@@ -7059,7 +7060,7 @@ parameter as absent or exactly zero, and refuses it otherwise.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Ass.}{ass:exact}
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/validation.py}{certiqs_key.receiver.validation:check_parameter_tolerances}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/validation.py}{certiqs_key.receiver.validation:check_parameter_tolerances}}
 
 % claim receiver/req:eig-ledger-row
 \claimsummary{receiver/req:eig-ledger-row}{The assumption ledger carries \hyperlink{claim-receiver/ass:eig}{A-EIG} beside the settings at which it was invoked: those whose emitted weight uses a computed block eigenvalue. A reader of the artifact sees which emitted weights rest on the declared eigenvalue slack.}
@@ -7290,7 +7291,7 @@ which Theorem~\ref{thm:catalogue-admissibility} proves the entry lossless.}\labe
 \claimmeta{\metalabel{Used by}\mref{Thm.}{thm:catalogue-admissibility}, \mref{Lem.}{lem:catalogue-dilations}
 \metasep newly derived
 \metasep implemented
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/catalogue.py}{certiqs_key.receiver.catalogue:Component}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/catalogue.py}{certiqs_key.receiver.catalogue:Component}}
 
 % claim receiver/component-catalogue/thm:catalogue-admissibility
 \claimsummary{receiver/component-catalogue/thm:catalogue-admissibility}{Every catalogue entry maps its whole declared parameter domain to contractions on its modes, lossless exactly on the subfamily the catalogue's table lists for it. Only the generic block, an arbitrary matrix on declared modes, needs its contractivity checked at admission.}
@@ -7325,8 +7326,8 @@ domain. Then:
 \metasep \metalabel{Used by}\mref{Def.}{def:c10-tolerance}, \mref{Rem.}{rem:rotator}, \mref{Rem.}{rem:entry-roles}, \mref{Ex.}{ex:bb84}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/catalogue.py}{certiqs_key.receiver.catalogue:Component}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/catalogue.py}{certiqs_key.receiver.catalogue:Component}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 \emph{Idea.} Each of the entries C1--C9 is exhibited in the form $D_2VD_1$ of
@@ -7472,7 +7473,7 @@ $(D^{\flat})^{\dagger}D^{\flat}=D^{\dagger}D$.
 \claimmeta{\metalabel{Uses}\mref{Def.}{def:embed}, \mref{Def.}{def:instrument}, \mref{Def.}{def:gram}, \mref{Def.}{def:graph}, \mref{Def.}{def:compile}, \mref{Def.}{def:port-dilation}, \mref{Def.}{def:catalogue-entries}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/factor.py}{certiqs_key.receiver.factor:port_dilation}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/factor.py}{certiqs_key.receiver.factor:port_dilation}}
 
 \begin{proof}
 \emph{The flat matrix.} For $D=\operatorname{diag}(a_1,\dots,a_r)$,
@@ -8128,8 +8129,8 @@ Definition~\ref{def:compile}.
 \metasep \metalabel{Used by}\mref{Rem.}{rem:powervsclick}, \mref{Rem.}{rem:sperlingeta}, \mref{Prop.}{prop:noise-floor}, \mref{Def.}{def:normalized-station}, \mref{Rem.}{rem:normalization-scope}, \mref{Req.}{req:efficiency-schema}, \mref{Req.}{req:efficiency-record}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/efficiency.py}{certiqs_key.receiver.efficiency:efficiency_record}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/efficiency.py}{certiqs_key.receiver.efficiency:efficiency_record}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) $D_\eta$ is diagonal with entries in $[0,1]$, hence a positive semidefinite
@@ -8310,7 +8311,7 @@ Definition~\ref{def:darktol}.
 \metasep \metalabel{Used by}\mref{Thm.}{thm:dark-counts}, \mref{Def.}{def:darktol}, \mref{Prop.}{prop:dark-slack-bound}, \mref{Def.}{def:dark-composed}, \mref{Cor.}{cor:exact-dark-composed}, \mref{Prop.}{prop:noise-floor}, \mref{Prop.}{prop:efficiency-normalization}, \mref{Req.}{req:dark-route-exclusive}, \mref{Req.}{req:dark-composed-reference}, \mref{Req.}{req:snap-fix}, \extref{../reductions/contract.pdf}{reductions/wpfss/prop:route}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:darkcompose}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:receiver-imports}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/dark.py}{certiqs_key.receiver.dark:check_dark_channel}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/dark.py}{certiqs_key.receiver.dark:check_dark_channel}}
 
 % claim receiver/detector-imperfections/thm:dark-counts
 \claimsummary{receiver/detector-imperfections/thm:dark-counts}{A dark-count channel keeps the photon-number block-diagonal POVM structure and never moves weight out of the multiclick set. It raises the multiclick bound p\_mc to (1 \ensuremath{-} r\_min)p\_mc + r\_min, where r\_min is the least multiclick mass over every non-multiclick column, the no-click column included.}
@@ -8365,8 +8366,8 @@ $\widetilde{M}_S\coloneqq\sum_{S'\subseteq[K]}R_{S|S'}M_{S'}$.
 \metasep \metalabel{Used by}\mref{Prop.}{prop:dark-slack-bound}, \mref{Rem.}{rem:rmintrap}, \extref{../reductions/contract.pdf}{reductions/wpfss/prop:route}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:darkcompose}, \extref{../reductions/contract.pdf}{reductions/wpfss/rem:receiver-imports}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/dark.py}{certiqs_key.receiver.dark:compose_blocks}
-\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/dark.py}{certiqs_key.receiver.dark:compose_blocks}
+\metasep \metalabel{Oracles}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/tests/oracles/registry_receiver_povm.py}{registry_receiver_povm.py}}
 
 \begin{proof}
 (i) Non-negativity is clear. Fix $S'$ and write $S=S'\sqcup W$ with
@@ -8519,7 +8520,7 @@ either test and whatever the sign of $r_{\min}$. Then:
 \metasep \metalabel{Used by}\mref{Rem.}{rem:rmintrap}, \mref{Rem.}{rem:d2slack}, \mref{Rem.}{rem:corrdark}, \mref{Req.}{req:dark-channel-record}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/dark.py}{certiqs_key.receiver.dark:composed_slack}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/dark.py}{certiqs_key.receiver.dark:composed_slack}}
 
 \begin{proof}
 \emph{Idea.} A multiclick column mass is the column sum minus the entries in
@@ -8772,7 +8773,7 @@ column by (D1), and the fibres of $\cg$ partition $2^{[K]}$.
 \metasep \metalabel{Used by}\mref{Cor.}{cor:exact-dark-composed}, \mref{Prop.}{prop:noise-floor}, \mref{Rem.}{rem:noise-floor-receiver}, \mref{Prop.}{prop:efficiency-normalization}, \mref{Req.}{req:dark-composed-reference}, \extref{../reductions/contract.pdf}{reductions/wpfss/cor:normalized-flat}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/generic.py}{certiqs_key.receiver.generic:dark_composed_blocks}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/generic.py}{certiqs_key.receiver.generic:dark_composed_blocks}}
 
 % claim receiver/detector-imperfections/cor:exact-dark-composed
 \claimsummary{receiver/detector-imperfections/cor:exact-dark-composed}{A dark-count channel has rational entries and mixes whole elements with non-negative weights, so enclosures of the click-pattern blocks give enclosures of the dark-composed blocks, exact where theirs are. With Hermitian centres they make the dark-composed blocks up to the cutoff a reference.}
@@ -9244,7 +9245,7 @@ $\Recv'$ the port Grams of $\Recv$.
 \metasep \metalabel{Used by}\mref{Prop.}{prop:efficiency-normalization}, \mref{Rem.}{rem:normalization-gain}, \mref{Rem.}{rem:normalization-scope}, \mref{Req.}{req:efficiency-normalization}, \mref{Req.}{req:normalization-record}, \mref{Req.}{req:loss-before-evaluation}, \extref{../reductions/contract.pdf}{reductions/wpfss/cor:normalized-flat}
 \metasep newly derived
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/request.py}{certiqs_key.receiver.request:normalized_station}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/request.py}{certiqs_key.receiver.request:normalized_station}}
 
 % claim receiver/detector-imperfections/lem:pure-loss-lift
 \claimsummary{receiver/detector-imperfections/lem:pure-loss-lift}{The adjoint of the pure-loss channel of transmittance t takes the lift of a contraction X to the lift of tX + (1 \ensuremath{-} t)\ensuremath{\cdot}1. Every joint no-click element is such a lift, so loss in front of a receiver acts on its Grams as a scalar.}
@@ -9516,7 +9517,7 @@ the two in different fields.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:compile}, \mref{Thm.}{thm:efficiency}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/request.py}{certiqs_key.receiver.request:DetectorPort}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/request.py}{certiqs_key.receiver.request:DetectorPort}}
 
 % claim receiver/detector-imperfections/req:efficiency-record
 \claimsummary{receiver/detector-imperfections/req:efficiency-record}{The emitted efficiency record lists every declared loss parameter under its name, with the element that declares it and its position in the compiled product. Two elements with equal values are two losses and two rows.}
@@ -9542,7 +9543,7 @@ its own name.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:compile}, \mref{Thm.}{thm:efficiency}, \mref{Req.}{req:normalization-record}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/efficiency.py}{certiqs_key.receiver.efficiency:efficiency_record}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/efficiency.py}{certiqs_key.receiver.efficiency:efficiency_record}}
 
 % claim receiver/detector-imperfections/req:efficiency-convention
 \claimsummary{receiver/detector-imperfections/req:efficiency-convention}{Whether the declared Grams come from power data or from click data is a declared field, written down in the efficiency record. The numbers alone cannot say which, and the two readings differ by exactly the efficiencies.}
@@ -9595,10 +9596,10 @@ $[\eta_{\max},1]$ is refused with
 modes, or whose efficiencies are all zero, is compiled at $t=1$, and a
 declared $t<1$ in such a request is refused with the same reason.
 \end{requirement}
-\claimreading{Unless you declare otherwise, a receiver without a probe source is analysed with nearly all of its largest detector efficiency moved into the channel as loss: every efficiency is divided by t, the largest one divided by 99/100, so the best detector is analysed at 99/100; at a largest efficiency of 99/100 or more none is divided. This leaves your observed statistics unchanged and typically raises the certified key rate at low efficiencies. You may declare the factor, between the largest efficiency and one; declaring one turns the normalization off. Declaring the largest efficiency itself is allowed and sound, but with dark counts at a photon cutoff of two or more the engine can then report no key where your model gives one, which is why, below 99/100, the default stops short of it; a receiver whose largest efficiency is one or close to it can meet the same limitation.}
+\claimreading{Unless you declare otherwise, a receiver without a probe source is analysed with nearly all of its largest detector efficiency moved into the channel as loss: every efficiency is divided by t, the largest one divided by 99/100, so the best detector is analysed at 99/100; at a largest efficiency of 99/100 or more none is divided. This leaves your observed statistics unchanged and typically raises the key rate at low efficiencies. You may declare the factor, between the largest efficiency and one; declaring one turns the normalization off. Declaring the largest efficiency itself is allowed and sound, but with dark counts at a photon cutoff of two or more the engine can then report no key where your model gives one, which is why, below 99/100, the default stops short of it; a receiver whose largest efficiency is one or close to it can meet the same limitation.}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:normalized-station}, \mref{Prop.}{prop:efficiency-normalization}, \mref{Rem.}{rem:normalization-gain}, \mref{Rem.}{rem:normalization-scope}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/efficiency.py}{certiqs_key.receiver.efficiency:normalize_efficiencies}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/efficiency.py}{certiqs_key.receiver.efficiency:normalize_efficiencies}}
 
 % claim receiver/detector-imperfections/req:normalization-record
 \claimsummary{receiver/detector-imperfections/req:normalization-record}{The efficiency record carries the factored loss and whether it was declared, every declared efficiency beside the one compiled, and whether the normalization was applied, exactly where t \textless{} 1, and why not. Where t \textless{} 1 the artefact says that its measurement is the normalized station's.}
@@ -9629,7 +9630,7 @@ receiver's measurement.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:normalized-station}, \mref{Prop.}{prop:efficiency-normalization}, \mref{Req.}{req:efficiency-record}, \mref{Req.}{req:efficiency-normalization}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/efficiency.py}{certiqs_key.receiver.efficiency:EfficiencyNormalization}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/efficiency.py}{certiqs_key.receiver.efficiency:EfficiencyNormalization}}
 
 % claim receiver/detector-imperfections/req:loss-before-evaluation
 \claimsummary{receiver/detector-imperfections/req:loss-before-evaluation}{Where the receiver was compiled at a factored loss t below one, every evaluation of its emitted measurement on a state of the channel system that stands for the receiver's statistics, the honest statistics among them, is made on the state after the pure-loss channel; one that cannot is refused.}
@@ -9667,7 +9668,7 @@ the input it is handed refuses with \iface{factored_loss_not_applied}.
 \claimreading{When the receiver is analysed at its normalized station, the expected (honest) statistics the analysis is built around are those of your actual receiver: the efficiency moved into the channel is applied to the expected input before the normalized measurement is evaluated. Without this the acceptance test would be set for a receiver more efficient than yours, and the reported key would be one your device does not reach.}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:pure-loss}, \mref{Def.}{def:normalized-station}, \mref{Prop.}{prop:efficiency-normalization}, \mref{Req.}{req:normalization-record}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/runs/pipeline.py}{certiqs_key.runs.pipeline:LossAppliedProvider}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/runs/pipeline.py}{certiqs_key.runs.pipeline:LossAppliedProvider}}
 
 % claim receiver/detector-imperfections/req:dark-route-exclusive
 \claimsummary{receiver/detector-imperfections/req:dark-route-exclusive}{A request that declares a dark-count matrix R while some per-port dark-count probability is non-zero is refused. A declared R therefore comes with every per-port probability zero, and exactly one route is taken.}
@@ -9685,7 +9686,7 @@ declaring $R$ while some $p_{\dc|k}\neq0$ is refused with
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:darkadm}, \mref{Rem.}{rem:corrdark}, \mref{Req.}{req:dark-channel-record}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/dark.py}{certiqs_key.receiver.dark:check_dark_count_source}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/dark.py}{certiqs_key.receiver.dark:check_dark_count_source}}
 
 % claim receiver/detector-imperfections/req:dark-channel-record
 \claimsummary{receiver/detector-imperfections/req:dark-channel-record}{The artifact carries the dark-count matrix as declared or generated, its route, and r\_min, rbar and \ensuremath{\delta}\_dc under distinct names, none modified. The inequality a downstream module composes with is that of \hyperlink{claim-receiver/detector-imperfections/prop:dark-slack-bound}{Proposition~\ref*{prop:dark-slack-bound}}.}
@@ -9707,7 +9708,7 @@ as \eqref{eq:rmin} computes it. \eqref{eq:darkpmcslack}, \emph{not}
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:darkadm}, \mref{Thm.}{thm:dark-counts}, \mref{Prop.}{prop:dark-slack-bound}, \mref{Rem.}{rem:d2slack}, \mref{Rem.}{rem:corrdark}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/artifact.py}{certiqs_key.receiver.artifact:DarkCountRecord}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/artifact.py}{certiqs_key.receiver.artifact:DarkCountRecord}}
 
 % claim receiver/detector-imperfections/req:dark-composed-reference
 \claimsummary{receiver/detector-imperfections/req:dark-composed-reference}{The emitted low-photon blocks are the dark-composed family's, the dark-count channel still emitted. For a model admissible exactly they carry sound enclosures, the handed reference, and a factor enclosure where a port dilation admits one; only exact ones where enclosed references are not used.}
@@ -9912,7 +9913,7 @@ measurement and are not a squashing argument (Remark~\ref{rem:blockmeaning}).
 \claimmeta{\metalabel{Motivated by}\mref{Rem.}{rem:blockmeaning}, \mref{Def.}{def:complex-enclosure}, \mref{Lem.}{lem:enclosure-arithmetic}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Def.}{def:port-dilation}, \mref{Thm.}{thm:factor-blocks}, \mref{Thm.}{thm:exact-blocks}, \mref{Def.}{def:tolmap}, \mref{Req.}{req:exact-route-decision}, \mref{Lem.}{lem:catalogue-dilations}, \mref{Def.}{def:darkadm}, \mref{Def.}{def:darktol}, \mref{Def.}{def:dark-composed}, \mref{Cor.}{cor:exact-dark-composed}, \mref{Prop.}{prop:noise-floor}, \mref{Req.}{req:dark-channel-record}, \extref{../foundations/contract.pdf}{foundations/cor:rank-over-factor-enclosure}, \extref{../foundations/contract.pdf}{foundations/def:evaluated-off-snap}, \extref{../foundations/contract.pdf}{foundations/def:exact-island}, \extref{../foundations/contract.pdf}{foundations/def:exact-reference}, \extref{../foundations/contract.pdf}{foundations/def:factor-enclosure}, \extref{../foundations/contract.pdf}{foundations/def:sector-map}, \extref{../foundations/contract.pdf}{foundations/def:snap}, \extref{../foundations/contract.pdf}{foundations/def:tiers}, \extref{../foundations/contract.pdf}{foundations/req:snap-reference}, \extref{../foundations/contract.pdf}{foundations/req:who-snaps}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:bracket-on-reference}
 \metasep \metalabel{Used by}\mref{Req.}{req:snap-fix}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/reference.py}{certiqs_key.receiver.reference:dark_composed_reference}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/reference.py}{certiqs_key.receiver.reference:dark_composed_reference}}
 
 % claim receiver/detector-imperfections/req:snap-fix
 \claimsummary{receiver/detector-imperfections/req:snap-fix}{A moved block of the receiver's snap that rests on the snap premise records the reference kind, its cause, its group and the fix the cause details: exact data, an enclosed reference used, tighter enclosures, or loss and dark counts. Only a strict run refuses, or one whose last resort fails.}
@@ -10030,7 +10031,7 @@ submodule constructs, that submodule's enclosure of its blocks supply.
 \end{requirement}
 \claimmeta{\metalabel{Motivated by}\mref{Def.}{def:complex-enclosure}, \mref{Lem.}{lem:enclosure-arithmetic}, \mref{Thm.}{thm:enclosed-blocks}, \mref{Def.}{def:exact-route}, \mref{Thm.}{thm:exact-blocks}, \mref{Req.}{req:exact-route-decision}, \mref{Def.}{def:darkadm}, \mref{Cor.}{cor:exact-dark-composed}, \mref{Prop.}{prop:noise-floor}, \mref{Rem.}{rem:noise-floor-receiver}, \mref{Req.}{req:dark-composed-reference}, \extref{../foundations/contract.pdf}{foundations/ass:snapped-measurement}, \extref{../foundations/contract.pdf}{foundations/def:evaluated-off-snap}, \extref{../foundations/contract.pdf}{foundations/def:exact-reference}, \extref{../foundations/contract.pdf}{foundations/def:snap}, \extref{../foundations/contract.pdf}{foundations/req:snap-reference}, \extref{../foundations/contract.pdf}{foundations/req:support-safe-snap}, \extref{../foundations/contract.pdf}{foundations/req:who-snaps}, \extref{../meat-core/contract.pdf}{meat-core/frank-wolfe/req:certified-evaluation}
 \metasep implemented (effective: accepted)
-\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/src/certiqs_key/receiver/snapfix.py}{certiqs_key.receiver.snapfix:receiver_fixes}}
+\metasep \metalabel{Code}\coderef{https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/src/certiqs_key/receiver/snapfix.py}{certiqs_key.receiver.snapfix:receiver_fixes}}
 \clearpage
 \bookmarksetupnext{level=part}
 \section*{Interface}\addcontentsline{toc}{section}{Interface}

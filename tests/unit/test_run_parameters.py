@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import dataclasses
 import importlib
+import math
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -184,7 +185,9 @@ def test_an_exact_eps_auth_is_prepared_to_binary64_and_recorded() -> None:
     from instances.bb84.surface import default_config
 
     config = default_config(eps_auth=Fraction(1, 3))
-    assert config.eps_auth == 1 / 3
+    # Never below the bound declared: 1/3 to nearest is below 1/3.
+    assert Fraction(config.eps_auth) > Fraction(1, 3) > Fraction(1 / 3)
+    assert config.eps_auth == math.nextafter(1 / 3, 1.0)
     assert any(row["site"] == "eps_auth" for row in config.input_preparation)
 
 

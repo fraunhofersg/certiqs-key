@@ -1,15 +1,19 @@
 """Convenient inputs retain normalization, bound direction and provenance."""
 
+import math
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 import pytest
+from instances.declared import load
+from tests.support.declared_documents import bb84_tree
 
 from certiqs_key.foundations.exact import is_binary64
 from certiqs_key.runs.inputs import (
     NumericInput,
+    error_bound_binary64,
     exact_input,
     prepare_bound,
     prepare_probabilities,
@@ -313,3 +317,32 @@ def test_runner_uses_the_same_prepared_weights_as_preparation(
     assert received["run_id"]
     rows = preparation_record(outcome)["rows_adaptation"]["input_preparation"]
     assert any(row.get("admission") == "float_rounding_cells" for row in rows)
+
+
+def test_an_exact_error_bound_is_never_weakened_by_its_conversion() -> None:
+    """A budget is rounded down and a declared error up, by at most one step."""
+    budget = Fraction(1, 2**30) - Fraction(1, 2**100)
+    assert float(budget) == 2.0**-30  # to nearest, the budget would grow
+    assert error_bound_binary64(budget) == math.nextafter(2.0**-30, 0.0)
+    assert error_bound_binary64(budget, up=True) == 2.0**-30
+    above = Fraction(1, 2**30) + Fraction(1, 2**100)
+    assert error_bound_binary64(above) == 2.0**-30
+    assert error_bound_binary64(above, up=True) == math.nextafter(2.0**-30, 1.0)
+    for value in (Fraction(0), Fraction(1, 2**30), Fraction(1)):
+        assert error_bound_binary64(value) == error_bound_binary64(value, up=True)
+        assert error_bound_binary64(value) == value
+
+
+def test_a_documents_exact_budget_is_kept() -> None:
+    """``run_defaults`` written as an expression, through the declared surface."""
+    tree = bb84_tree()
+    tree["identity"] = {
+        "id": "budget", "title": "A budget", "summary": "A test.",
+        "record_label": "declared.budget",
+    }
+    tree["run_defaults"]["parameters"]["eps_ev"] = (
+        f"{2**70 - 1}/{2**100}"  # 2^-30 - 2^-100
+    )
+    parameters = load(tree).default_config().parameters
+    assert Fraction(parameters.eps_ev) < Fraction(1, 2**30)
+    assert parameters.eps_pa == 2.0**-30

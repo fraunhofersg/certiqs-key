@@ -108,7 +108,7 @@ that where the Grams are DECLARED the eigenvalue quantities of Theorem
 APPLIES -- so the rule covers ALL THREE ROUTES, and reading (iv) as an
 exemption for route (i) would be reading a narrowing of scope as a licence.
 :func:`resolve_assurance` is that rule, and it has no branch that can return
-``certified``. THE FALLBACK STRING IS NOT IN THIS MODULE'S VOCABULARY:
+``enclosed_bound``. THE FALLBACK STRING IS NOT IN THIS MODULE'S VOCABULARY:
 Requirement ``req:evaluation-label`` says ``receiver_grams_not_enclosed`` is
 never produced (``interface.yaml`` ``refusals.tier_fallback``),
 :class:`~certiqs_key.receiver.reasons.RefusalReason` has no such member, and
@@ -241,7 +241,7 @@ def resolve_assurance(
     because "a label withheld is never unsafe" (the proof of Theorem
     ``thm:exact-and-evaluated`` (iii)).
 
-    A REQUEST NAMING ``certified`` CHANGES NOTHING EITHER. The tier is reached
+    A REQUEST NAMING ``enclosed_bound`` CHANGES NOTHING EITHER. The tier is reached
     by the solver's certified evaluation (frank-wolfe/req:certified-
     evaluation), never by the receiver; a rigorous weight is recorded per
     setting (req:rigorous-weight), not as a tier. The fallback
@@ -256,8 +256,8 @@ class ReceiverEmission:
 
     ``assurance`` is the ANSWERED tier and is ``estimate`` always;
     ``assurance_reason`` is ``None`` on every path. The one value it ever
-    carried was the verbatim ``receiver_grams_not_enclosed`` of a ``certified``
-    request answered down, and that tier and that spelling do not exist
+    carried was the verbatim ``receiver_grams_not_enclosed`` of a request for
+    the top tier answered down, and that tier and that spelling do not exist
     (PRINCIPLES.md section 10); the slot stays because the
     answered-tier contract is unchanged and a later rung may need it. Neither
     field is an artifact key -- the outputs table has fifteen and the tier is
@@ -278,7 +278,7 @@ class ReceiverEmission:
             )
         if self.assurance is not Assurance.ESTIMATE:
             raise HypothesisError(
-                "no path in this module can produce a `certified` label "
+                "no path in this module can produce a tier above `estimate` "
                 "(Theorem thm:exact-and-evaluated (iii))"
             )
 

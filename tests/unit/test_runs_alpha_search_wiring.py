@@ -217,7 +217,7 @@ def _peaked(calls: list[tuple[float, Path]], at: float = 3e-3) -> Any:
             key_length=key_length, h_lb=0.4, h_low=0.4, reference_bracket=None,
             rounds=point.rounds,
             alpha=point.alpha,
-            key_length_reason_code="first_order_reported",
+            key_length_reason_code="float_bound_reported",
         )
         child = StageChild(
             name="alpha", status="chosen",
@@ -379,13 +379,13 @@ def _searched_record() -> dict[str, Any]:
     """Return a hand-written completed record whose alpha the outer search chose."""
     evaluations = [
         {"alpha": 1.0001, "phase": "coarse", "key_length": 100, "h_lb": 0.5,
-         "score": 100.0, "reason": "first_order_reported", "seconds": 1.0},
+         "score": 100.0, "reason": "float_bound_reported", "seconds": 1.0},
         {"alpha": 1.01, "phase": "coarse", "key_length": 300, "h_lb": 0.6,
-         "score": 300.0, "reason": "first_order_reported", "seconds": 1.5},
+         "score": 300.0, "reason": "float_bound_reported", "seconds": 1.5},
         {"alpha": 1.1, "phase": "coarse", "key_length": None, "h_lb": None,
          "score": None, "reason": "solve: negative_objective", "seconds": 0.5},
         {"alpha": 1.03, "phase": "refine", "key_length": 250, "h_lb": 0.58,
-         "score": 250.0, "reason": "first_order_reported", "seconds": 1.2},
+         "score": 250.0, "reason": "float_bound_reported", "seconds": 1.2},
     ]
 
     def edit(record: dict[str, Any]) -> None:

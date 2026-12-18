@@ -20,17 +20,10 @@ import pytest
 from certiqs_key.runs.report import build_report
 
 ROOT = Path(__file__).resolve().parents[2]
-#: A realistic run's record beside the report examples. It lives with the
-#: dated analyses, which do not ship, so it is read only where it exists.
-READABILITY_RECORD = (
-    ROOT / "reports" / "2026-10-07-key-rate-report-readability-review" / "run"
-    / "record.json.gz"
-)
 RECORDS = sorted(
     [
         *(ROOT / "runs" / "report_examples").glob("*/record.json"),
         *(ROOT / "runs" / "report_examples").glob("*/record.json.gz"),
-        *([READABILITY_RECORD] if READABILITY_RECORD.exists() else []),
     ]
 )
 

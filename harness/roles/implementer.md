@@ -21,7 +21,8 @@ for `.claude/agents/implementer.md`.
   docstring, and the claim file's `implements` field points back at it.
 - The number model is binding: binary64, one declared tolerance per instance
   decides every predicate, snap only at the instance, operators as sector
-  blocks, `estimate` and `first-order` reported with the tier named.
+  blocks, every number reported with its tier named (`estimate`, `float_bound`,
+  `enclosed_bound`).
 - Tests: `contract` tests exercise a claim and would fail if it were false;
   `oracle` and `golden` tests compare against the hand-derived registries,
   which are never regenerated from the code they test.

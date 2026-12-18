@@ -9,7 +9,7 @@ and that an estimate above the ceiling alone, which an unconverged honest run
 can show, is not refused.
 
 AND THE CONTRADICTORY-STATISTICS CHECK: the comparison is EXACT where
-the key length is formed from the certified number (its lower end against the
+the key length is formed from h_cert (its lower end against the
 ceiling rounded up, no slack: a bound one ulp above refuses, one at the ceiling
 does not), RELATIVE otherwise (a slack of ``2^-10`` of the ceiling, wide
 enough that an honest bound at the ceiling with the largest binary64 excess
@@ -56,7 +56,7 @@ from certiqs_key.runs.plausibility import (
 from certiqs_key.runs.record import record_run
 from certiqs_key.runs.report import build_report, report_schema
 from certiqs_key.runs.report.explain import VALUE_RANGE_CLAIM
-from certiqs_key.solvers.frank_wolfe.general_keyrate import FIRST_ORDER_REASON
+from certiqs_key.solvers.frank_wolfe.general_keyrate import FLOAT_BOUND_REASON
 from certiqs_key.solvers.types import SearchRequest
 
 QBER = F(1, 50)
@@ -64,7 +64,7 @@ PARAMETERS = KeyLengthParameters(
     alpha=1.5, eps_pa=2.0**-30, eps_ev=2.0**-30, lambda_ec=0
 )
 
-#: The largest excess of a binary64 ``h_lb`` over the certified number at the
+#: The largest excess of a binary64 ``h_lb`` over h_cert at the
 #: same points, in units of the ceiling, measured on the reproduction's
 #: consistent control ``g1`` at the
 #: search's lowest alpha, ``alpha - 1 = 1e-5``: 3.1e-11 against a ceiling of
@@ -168,7 +168,7 @@ def test_the_verdict_compares_the_bound_and_never_an_infinite_estimate() -> None
 
 
 # ===========================================================================
-#  Exact on a certified number, relative otherwise
+#  Exact on h_cert, relative otherwise
 # ===========================================================================
 
 
@@ -274,7 +274,8 @@ def test_the_report_says_at_a_glance_that_the_statistics_contradict_the_model() 
     summary = report["sections"]["summary"]
     (item,) = summary["at_a_glance"]
     assert (item["lead"], item["text"]) == (
-        "No key", ": the run was refused at its solve stage, so nothing is certified")
+        "No key",
+        ": the run was refused at its solve stage, so no key length is claimed")
     # Why stands first among the considerations, still in the summary.
     why = summary["considerations"][0]["text"]
     assert why.startswith("The accepted statistics contradict the declared model.")
@@ -333,12 +334,12 @@ def _inflated(**changes: Any) -> Any:
 
 
 def _certified_bound(value: float) -> Any:
-    """Wrap the real solve and set the certified number's recorded lower end."""
+    """Wrap the real solve and set h_cert's recorded lower end."""
     real = pipeline_module.solve_bundle
 
     def solve(*args: Any, **kwargs: Any) -> Any:
         result = real(*args, **kwargs)
-        assert result.reported_tier is Assurance.CERTIFIED, result.certified
+        assert result.reported_tier is Assurance.ENCLOSED_BOUND, result.certified
         return replace(
             result, certified={**result.certified, "certified_bound": value}
         )
@@ -360,8 +361,8 @@ def test_an_honest_run_passes_and_its_solve_stage_records_the_check(
     assert check.ceiling == math.log2(check.key_value_count + 1) * check.key_live_mass
     assert check.ceiling <= check.ceiling_upper
     assert 0.0 < check.key_live_mass <= 1.0
-    # Certified, so compared exactly, on the certified number's lower end.
-    assert rate.reported_tier is Assurance.CERTIFIED
+    # Certified, so compared exactly, on h_cert's lower end.
+    assert rate.reported_tier is Assurance.ENCLOSED_BOUND
     assert rate.certified is not None
     assert check.comparison == EXACT and check.bound_name == "h_cert"
     assert check.bound == rate.certified["certified_bound"]
@@ -380,13 +381,13 @@ def test_an_honest_run_passes_and_its_solve_stage_records_the_check(
 
 
 @pytest.mark.requires_qics
-def test_an_honest_first_order_run_is_compared_relative_and_passes(
+def test_an_honest_float_bound_run_is_compared_relative_and_passes(
     tmp_path: Path,
 ) -> None:
     pytest.importorskip("qics")
     outcome = _run(tmp_path, certified="off")
     assert isinstance(outcome, SliceResult), outcome
-    assert outcome.key_rate.reported_tier is Assurance.FIRST_ORDER
+    assert outcome.key_rate.reported_tier is Assurance.FLOAT_BOUND
     solve = next(r for r in outcome.stages if r.stage is SliceStage.SOLVE)
     recorded = solve.detail["plausibility"]
     assert recorded["comparison"] == RELATIVE and recorded["bound_name"] == "h_lb"
@@ -423,7 +424,7 @@ def test_a_certified_number_one_ulp_above_the_ceiling_refuses_and_at_it_passes(
     assert refused.plausibility["comparison"] == EXACT
     assert refused.plausibility["bound_name"] == "h_cert"
     assert refused.plausibility["bound"] == above
-    # The first-order number stayed where it was, below the ceiling.
+    # The first-order bound stayed where it was, below the ceiling.
     assert refused.plausibility["first_order_bound"] < upper
     assert "contradict the declared model" in refused.detail
     assert "compared exactly" in refused.detail
@@ -485,17 +486,17 @@ def test_an_estimate_above_the_ceiling_alone_is_not_refused(
 
 
 @pytest.mark.requires_qics
-def test_a_run_not_reported_certified_is_compared_on_its_first_order_bound(
+def test_a_run_not_reported_at_enclosed_bound_is_compared_on_its_first_order_bound(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A certified number beside a first-order report is not what is compared."""
+    """h_cert beside a run reported at float_bound is not what is compared."""
     pytest.importorskip("qics")
     monkeypatch.setattr(
         pipeline_module,
         "solve_bundle",
         _inflated(
-            reported_tier=Assurance.FIRST_ORDER,
-            key_length_reason_code=FIRST_ORDER_REASON,
+            reported_tier=Assurance.FLOAT_BOUND,
+            key_length_reason_code=FLOAT_BOUND_REASON,
             h_lb=3.0,
         ),
     )

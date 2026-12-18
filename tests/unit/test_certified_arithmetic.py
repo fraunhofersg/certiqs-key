@@ -1,4 +1,4 @@
-"""The arithmetic of the certified tier: factor forms, enclosures, matrix functions.
+"""The arithmetic of the enclosed_bound tier: factor forms, enclosures, functions.
 
 CONTRACT TESTS of the foundations claims the certified evaluation rests on,
 each against an independent reference (exact rationals, or ``mpmath`` at 60

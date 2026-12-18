@@ -659,7 +659,7 @@ Q_STAR = _zero_crossing()
 #: and ``(X,1)`` on each side); ``dim A Q_s = d_A d_s = 2 * 2 = 4``.  Product:
 #: ``3 * 16 * 9 * 4 = 1728``, and it does not depend on the basis weights.
 #:
-#: It is recorded here because it is the reason no ``certified`` run appears in
+#: It is recorded here because it is the reason no ``enclosed_bound`` run appears in
 #: this slice's tests: the enclosure assembly of ``prop:budget`` evaluates a
 #: matrix series in interval arithmetic on operators of this size, and a
 #: ``1728 x 1728`` ball-matrix product per series term is out of reach where the

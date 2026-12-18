@@ -451,7 +451,7 @@ def test_every_route_emits_a_key_length(route: str) -> None:
 def test_the_assurance_tier_and_its_reason_are_legible() -> None:
     """The tier is REPORTED, never silently upgraded, and says why.
 
-    The ``certified`` tier is the third rung (PRINCIPLES.md section 10),
+    The ``enclosed_bound`` tier is the third rung (PRINCIPLES.md section 10),
     reached by the solver's certified evaluation; this run reaches it where
     the ball arithmetic is installed. The run says which tier it reports and
     says what that means, rather than emitting a number with no tier.
@@ -459,12 +459,12 @@ def test_the_assurance_tier_and_its_reason_are_legible() -> None:
     outcome = _run()
     assert isinstance(outcome, SliceResult)
     certificate = outcome.key_rate.certificate
-    # THE HEADLINE TIER IS `certified` where python-flint is installed and
-    # `first-order` where not (tests/support/tiers.py); the first-order rung is
+    # THE HEADLINE TIER IS `enclosed_bound` where python-flint is installed and
+    # `float_bound` where not (tests/support/tiers.py); the float_bound rung is
     # earned either way, which `assurance_reason` says.
     assert outcome.key_rate.assurance is BRACKET_TIER
     assert outcome.key_rate.reported_tier is BRACKET_TIER
-    assert certificate["assurance_reason"] == "first_order_reported"
+    assert certificate["assurance_reason"] == "float_bound_reported"
     # BOTH LIVE TIERS ARE ON THE RESULT (spec/architecture.md 2.8), and
     # their difference is recorded WITH ITS SIGN rather than refused on.
     assert outcome.key_rate.h_lb is not None

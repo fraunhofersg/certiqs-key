@@ -488,7 +488,7 @@ class _Context:
     contract_link: ContractLink
     present: set[str] = field(default_factory=set)
     #: Whether the page renders the numerical-trust premises ("The engine's
-    #: numerics"), which a first-order run's floating-point gap links to;
+    #: numerics"), which the floating-point gap of h_lb links to;
     #: without them the gap links to Not counted, which names it too.
     numerics: bool = False
     inputs: set[str] = field(default_factory=set)
@@ -1244,14 +1244,6 @@ def _assumptions(
         writer.paragraph([empty_because])
     by_category = _families(section["groups"], engine)
     known = categories()
-    # The short ids the page lists, which pick a category's intro: an older
-    # record listing A-EVE-DIM keeps the attacker intro it was written with.
-    listed = {
-        entry["short_id"]
-        for families in by_category.values()
-        for head, members in families
-        for entry in (head, *members)
-    }
     for anchor, heading, names in _PREMISE_GROUPS:
         present: list[str | None] = [name for name in names if by_category.get(name)]
         if anchor == "premises-devices":
@@ -1283,7 +1275,7 @@ def _assumptions(
                 f"category-{name or 'none'}",
             )
             if category is not None:
-                writer.paragraph([category.intro_for(listed)])
+                writer.paragraph([category.intro])
             for head, members in by_category[name]:
                 _entry(writer, head, ctx, 5)
                 for member in members:

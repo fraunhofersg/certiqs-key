@@ -1,4 +1,4 @@
-"""Clauses of the certified tier no other default-tier test pins.
+"""Clauses of the enclosed_bound tier no other default-tier test pins.
 
 Each test kills a mutant that would survive the other default-tier tests, and
 each passes on the code:

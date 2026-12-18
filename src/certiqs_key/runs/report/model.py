@@ -532,7 +532,7 @@ class ResultSection(TypedDict):
     #: The Renyi order the key length is at, and what chose it (0.6.0).
     alpha: AlphaUsed
     reported_tier: str | None
-    #: On a run reported at the certified tier, the declaration its number is
+    #: On a run reported at the ``enclosed_bound`` tier, the declaration its number is
     #: formed on, ``reference_companion`` or ``searched``, and whether that is
     #: the fallback of ``meat-core/frank-wolfe/req:certified-evaluation`` (i)
     #: (0.22.0; record 0.35.0). ``None`` and ``False`` on any other run or an

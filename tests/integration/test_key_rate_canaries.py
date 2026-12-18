@@ -9,7 +9,7 @@ key is positive, and that the key is within ``REL_TOL`` of the value recorded
 here.
 
 THE TIER: every canary also asserts the tier it reaches. They are certified,
-with the key the first-order number gives (``frank-wolfe/req:certified-
+with the key the first-order bound gives (``frank-wolfe/req:certified-
 evaluation``; the certified key equals the first-order one wherever it covers
 a run). The receiver's weight is the enclosed one rounded down
 (``receiver/req:rigorous-weight``), with no ``eps_eig`` where the exact window
@@ -21,7 +21,7 @@ COMPANION: the receiver gives the analyser's rank-deficient elements in factor
 form (``receiver/detector-imperfections/req:dark-composed-reference`` (vii)),
 the reductions and the compiler carry it, and the certified evaluation's
 factor rule fixes their ranks, with no premise and the key the first-order
-number gives. (Their companion's rank-deficient analyser elements are
+bound gives. (Their companion's rank-deficient analyser elements are
 otherwise known only as balls, and no entrywise enclosure fixes such a rank,
 ``rem:certified-scope``.) Each canary asserts the declaration its number is
 formed on.
@@ -111,9 +111,9 @@ class Canary:
     iterations: int
     #: The recorded key length at that budget.
     key: int
-    #: The tier the run reaches (``certified`` or ``first-order``).
-    tier: str = "certified"
-    #: The declaration the certified number is formed on (record 0.35.0):
+    #: The tier the run reaches (``enclosed_bound`` or ``float_bound``).
+    tier: str = "enclosed_bound"
+    #: The declaration h_cert is formed on (record 0.35.0):
     #: ``reference_companion``, or ``searched`` where the run has no counted
     #: companion or its number is certified in the fallback.
     declaration: str = "reference_companion"
@@ -139,7 +139,7 @@ CANARIES: dict[str, Canary] = {
     # the first-order one. 6404026 from the search's points alone, before the
     # companion polish.
     "decoy-N1-ideal-angle-1/7": Canary(
-        "decoy_bb84", {"half_wave_angle": F(1, 7)}, 40, 7530049, "certified"
+        "decoy_bb84", {"half_wave_angle": F(1, 7)}, 40, 7530049, "enclosed_bound"
     ),
     # bbm92 (peer case once 27,962,546 -> 0 encoded; refused with
     # constraint_channel_mismatch licensed). The receiver's weight is the
@@ -180,7 +180,7 @@ CANARIES: dict[str, Canary] = {
         {"source_model": "spdc", "bob_half_wave_angle": F(1, 7)},
         200,
         996781,
-        "certified",
+        "enclosed_bound",
     ),
     # Both stations read through enclosures of positive radius: realistic
     # detectors at both, both analysers at angle 1/7
@@ -197,7 +197,7 @@ CANARIES: dict[str, Canary] = {
         },
         20,
         30579480,
-        "certified",
+        "enclosed_bound",
     ),
     # Round-down-and-place once refused this run. The receiver's weight is the
     # rigorous one (+-5e-16 where the analytic remainder binds), which moves
@@ -208,7 +208,7 @@ CANARIES: dict[str, Canary] = {
         {**_cutoff(2), "half_wave_angle": F(1, 7)},
         20,
         1321,
-        "certified",
+        "enclosed_bound",
     ),
     # No domination link, so the Eq. 27 entry stays in force, and the run needs
     # a larger budget: the key is unchanged at 140 and 200 iterations. The
@@ -260,7 +260,7 @@ def test_the_canary_keeps_its_key(name: str) -> None:
     key_rate = payload["stages"]["key_rate"]
     certified = key_rate["certified"]
     assert key_rate["reported_tier"] == canary.tier, certified["reasons"]
-    if canary.tier == "certified":
+    if canary.tier == "enclosed_bound":
         # The certified key equals the first-order one (the tightness gate).
         assert certified["status"] == "certified"
         assert key == certified["first_order_key_length"]
@@ -336,7 +336,7 @@ def test_the_open_item_example_keeps_a_key_under_the_normalization() -> None:
     ]
     key_rate = payload["stages"]["key_rate"]
     assert key_rate["key_length"] == pytest.approx(OPEN_ITEM_EXAMPLE_KEY, rel=REL_TOL)
-    assert key_rate["reported_tier"] == "certified"
+    assert key_rate["reported_tier"] == "enclosed_bound"
 
 
 #: The bbm92 study's headline device at photon cutoff 2 on the encoded route:
@@ -403,7 +403,7 @@ def test_the_encoded_n2_device_keeps_its_key_by_default() -> None:
     key = key_rate["key_length"]
     assert key is not None and key > 0, key_rate["key_length_reason"]
     assert key == pytest.approx(ENCODED_N2_KEY, rel=REL_TOL)
-    assert key_rate["reported_tier"] == "certified"
+    assert key_rate["reported_tier"] == "enclosed_bound"
 
 
 #: The worked example with dark counts 1e-7 on every port at photon cutoff
@@ -433,7 +433,7 @@ def test_the_open_item_example_with_dark_counts_keeps_a_key_by_default() -> None
     ] == ["20/33", "20/99"]
     key_rate = payload["stages"]["key_rate"]
     assert key_rate["key_length"] == pytest.approx(OPEN_ITEM_DARK_N2_KEY, rel=REL_TOL)
-    assert key_rate["reported_tier"] == "certified"
+    assert key_rate["reported_tier"] == "enclosed_bound"
 
 
 def test_the_open_item_example_has_no_key_analysed_as_declared() -> None:
@@ -479,7 +479,7 @@ def test_strict_refuses_a_run_that_does_not_certify(
     assert payload["config"]["solver"]["advanced"]["certified_evaluation"] == "strict"
 
 
-def test_without_the_ball_arithmetic_the_run_stays_first_order(
+def test_without_the_ball_arithmetic_the_run_stays_float_bound(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from certiqs_key.foundations import balls
@@ -487,7 +487,7 @@ def test_without_the_ball_arithmetic_the_run_stays_first_order(
     monkeypatch.setattr(balls, "AVAILABLE", False)
     payload = _record(CANARIES["optical-N1-noisy-encoded"])["payload"]
     key_rate = payload["stages"]["key_rate"]
-    assert key_rate["reported_tier"] == "first-order"
+    assert key_rate["reported_tier"] == "float_bound"
     assert key_rate["key_length"] == CANARIES["optical-N1-noisy-encoded"].key
     reasons = key_rate["certified"]["reasons"]
     assert reasons == ["not_certified", "certifier_unavailable"]

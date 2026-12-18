@@ -33,8 +33,8 @@ import pytest
 
 from certiqs_key.domain import claim_closure
 from certiqs_key.domain.claim_closure import (
-    CERTIFIED_REFERENCE_ROOT,
-    CERTIFIED_ROOT,
+    ENCLOSED_BOUND_REFERENCE_ROOT,
+    ENCLOSED_BOUND_ROOT,
     KEY_LENGTH_ROOT,
     REFERENCE_ROOT,
 )
@@ -243,17 +243,17 @@ def test_a_fallback_result_names_the_searched_corollary_only() -> None:
         dropped=False,
         key_length_reported=True,
         reference=True,
-        certified=True,
+        enclosed_bound=True,
         fallback=True,
     )
-    assert roots == [REFERENCE_ROOT, CERTIFIED_ROOT, KEY_LENGTH_ROOT]
-    assert CERTIFIED_REFERENCE_ROOT not in roots
+    assert roots == [REFERENCE_ROOT, ENCLOSED_BOUND_ROOT, KEY_LENGTH_ROOT]
+    assert ENCLOSED_BOUND_REFERENCE_ROOT not in roots
     with pytest.raises(ValueError, match="beside a companion's bound only"):
         result_claim_roots(
             bound_reported=True,
             dropped=False,
             key_length_reported=True,
-            certified=True,
+            enclosed_bound=True,
             fallback=True,
         )
 
@@ -273,6 +273,6 @@ def test_the_reference_corollary_reaches_the_enclosed_lemma() -> None:
             encoding="utf-8"
         )
     )
-    reached = set(table["roots"][CERTIFIED_REFERENCE_ROOT]["claims"])
+    reached = set(table["roots"][ENCLOSED_BOUND_REFERENCE_ROOT]["claims"])
     assert "meat-core/frank-wolfe/lem:certified-bracket-enclosed" in reached
     assert "meat-core/cor:reference-companion-factors" in reached

@@ -53,20 +53,24 @@ def test_scalar_is_binary64_decides_b_c_part_by_part(value: Cx, in_b_c: bool) ->
 
 
 def test_the_tiers_are_exactly_three_labels() -> None:
-    """def:tiers: a tier is one of three labels, and there is no other tier."""
-    labels = {"estimate", "first-order", "certified"}
+    """def:tiers: a tier is one of three identifiers, and there is no other tier."""
+    labels = {"estimate", "float_bound", "enclosed_bound"}
     assert {tier.value for tier in Assurance} == labels
     assert len(Assurance) == 3
 
 
 def test_the_tiers_are_listed_weakest_first() -> None:
-    """def:tiers: estimate below first-order below certified."""
+    """def:tiers: estimate below float_bound below enclosed_bound."""
     assert list(Assurance) == [
-        Assurance.ESTIMATE, Assurance.FIRST_ORDER, Assurance.CERTIFIED
+        Assurance.ESTIMATE, Assurance.FLOAT_BOUND, Assurance.ENCLOSED_BOUND
     ]
 
 
-@pytest.mark.parametrize("label", ["Certified", "Estimate", "first_order", ""])
+@pytest.mark.parametrize("label", [
+    "Certified", "Estimate", "first_order", "",
+    # The deprecated labels and the display labels are not identifiers.
+    "first-order", "certified", "floating-point bound", "reliable bound",
+])
 def test_no_other_label_is_a_tier(label: str) -> None:
     """def:tiers: "There is no other tier"."""
     with pytest.raises(ValueError):

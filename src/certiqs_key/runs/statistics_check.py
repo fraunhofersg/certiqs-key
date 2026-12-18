@@ -251,8 +251,12 @@ def refusal_detail(cap: PassCap, bound: DivergenceBound) -> str:
     """Return the detail of a run refused under item (iv), in one sentence.
 
     An undecided comparison is not said to put the cap at most ``tau``: it
-    only fails to show the cap above it.
+    only fails to show the cap above it. The tier is named by its label from
+    the term list (:func:`~certiqs_key.runs.report.glossary.tier_label`).
     """
+    # Imported here: the report package imports this module.
+    from certiqs_key.runs.report.glossary import tier_label
+
     verdict = (
         "which is not shown to exceed"
         if cap.decision is CapDecision.UNDECIDED
@@ -260,13 +264,15 @@ def refusal_detail(cap: PassCap, bound: DivergenceBound) -> str:
     )
     return (
         "meat-core/req:unreachable-acceptance-set (iv): no feasible state of the "
-        "declaration has its per-round statistics in the acceptance set (a "
-        f"{bound.tier} lower bound {float(bound.bound or 0):.6g} on the value "
+        "declaration has its per-round statistics in the acceptance set ("
+        f"{tier_label(str(bound.tier), article=True)} "
+        f"{float(bound.bound or 0):.6g} on the value "
         f"with every pair dropped at alpha_0 = {bound.alpha_0!r}), so devices "
         "behaving as the declaration says pass the acceptance test with "
         f"probability at most 2^-x, x = {float_down(cap.exponent)!r} (rounded "
         "down) "
-        f"(meat-core/prop:model-pass-bound (ii), {cap.tier} tier), {verdict} "
+        f"(meat-core/prop:model-pass-bound (ii), tier: {tier_label(str(cap.tier))}), "
+        f"{verdict} "
         f"min_model_pass_probability = {cap.tau} "
         f"({_DECISION_WORDS[cap.decision]}); the run is refused as a whole and "
         "evaluated at no order"

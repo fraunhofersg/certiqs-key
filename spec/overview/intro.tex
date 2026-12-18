@@ -26,7 +26,7 @@ parameter $\varepsilon$, the sum of the privacy-amplification and
 error-verification errors and twice the authentication error. The protocol
 is $\varepsilon$-secure in the composable sense whenever every assumption the
 key length rests on holds of the devices, the laboratories and the run and,
-for a number that is not certified, the bound the run computed lies below the
+for \atierfloat{}, the bound the run computed lies below the
 value it bounds, a condition no assumption covers (\emph{What a key length is
 about} below). Each of those assumptions is named. There
 is one contract per \emph{core module}, which holds the claims every protocol
@@ -123,14 +123,15 @@ tolerance computed from the declared dimensions, alphabet sizes and $\alpha$
 can stand in for exactness: two exactly admissible measurements within
 $\epsilon$ of each other, in operator norm outcome by outcome, can have rate
 bounds far apart (\xref{meat-core/prop:optol-nobound}). And what a run computes is a lower
-bound on $\hlow$ only in the sense of its tier (\emph{Three tiers} below): a
-\emph{first-order} number, which a run reports unless its certified
-evaluation succeeds, is a lower bound in exact real arithmetic, and no claim
+bound on $\hlow$ only in the sense of its tier (\emph{Three tiers} below):
+\atierfloat{}, which a run reports unless its certified evaluation succeeds,
+is the binary64 evaluation of a bound that holds in exact real
+arithmetic, and no claim
 bounds the rounding of the binary64 evaluation a run performs, nor does an
 assumption cover it (\xref{meat-core/frank-wolfe/rem:fo-arithmetic}): the
-security of a key length from a first-order number also needs the bound the
+security of a key length from \atierfloat{} also needs the bound the
 run computed to lie below $\hlow$, which no assumption covers and a run
-cannot check. A certified number removes that condition. Every
+cannot check. \Atierenclosed{} removes that condition. Every
 assumption a key length rests on is named in~(d) of the reading paths.
 
 \emph{Exact decisions and named assumptions.} Every condition on declared
@@ -155,12 +156,13 @@ assumptions it declares, and the claims it uses name theirs, so that a key
 length can be traced to every assumption behind it.
 
 \emph{Three tiers.} A key-rate number a run reports carries one of three
-tiers (\xref{foundations/def:tiers}). An \emph{estimate} is the value of the
+disjoint tiers (\xref{foundations/def:tiers}). An \emph{estimate} is the value of the
 objective at the point an optimiser returned. At an exactly feasible point it
 bounds $\hlow$ from above (\xref{meat-core/lem:estimate}), so it backs no key
-length. A \emph{first-order} number is a lower bound on $\hlow$: the best
-linearisation of the objective over the iterates of a Frank--Wolfe run. It
-lies below $\hlow$ under the hypotheses of
+length. \Atierfloat{} is the first-order bound, the best linearisation of
+the objective over the iterates of a Frank--Wolfe run, as the run evaluates
+it in binary64. The first-order bound lies below $\hlow$ under the
+hypotheses of
 \xref{meat-core/frank-wolfe/thm:firstorder}, with its two linear minima
 bounded from below rather than trusted: the acceptance-side one exactly, and
 the feasible-side one from the solver's dual in exact arithmetic
@@ -170,7 +172,7 @@ holds in exact real arithmetic. A run evaluates the objective and its
 gradient in binary64, and no claim bounds the rounding error of that
 evaluation (\xref{meat-core/frank-wolfe/rem:fo-arithmetic}): the key-length
 statement is about the exact first-order bound at the run's iterates, and no
-assumption covers the rounding. A \emph{certified} number closes that gap at
+assumption covers the rounding. \Atierenclosed{} closes that gap at
 a run's final points: the same bound formed again from the declaration's
 exact data, every step exact or rigorously enclosed, only the gradient
 needing an enclosure (\xref{meat-core/frank-wolfe/lem:certified-bracket}),
@@ -179,7 +181,7 @@ integer part is decided
 (\xref{meat-core/frank-wolfe/cor:certified-keylength}). A run reports it
 where its certified evaluation succeeds
 (\xref{meat-core/frank-wolfe/req:certified-evaluation}) and otherwise keeps
-its first-order number with the reasons; the declaration's modelling
+its \tierfloat{} with the reasons; the declaration's modelling
 premises remain, and no premise about arithmetic is added.
 
 \emph{The reference companion.} Where a measurement was moved onto the
@@ -194,7 +196,7 @@ found, and its key length is that of the protocol whose declaration is the
 companion, the reference model's
 (\xref{meat-core/frank-wolfe/cor:fo-reference},
 \xref{meat-core/frank-wolfe/cor:certified-keylength-reference}); the
-companion's bracket can still be withdrawn, and its certified number can
+companion's bracket can still be withdrawn, and its certified bound can
 fall back to one on the snapped declaration
 (\xref{meat-core/frank-wolfe/req:bracket-on-reference},
 \xref{meat-core/frank-wolfe/req:certified-evaluation}), and the key length
@@ -202,10 +204,10 @@ is then formed on the snapped declaration. Where the companion's bound
 stands, the run records the bound on the snapped declaration beside it; no
 key length is formed from that bound, which serves only diagnostics and the
 statistics check, and that check can only withhold a key. No claim relates
-the two bounds. A first-order number on a companion known through an
+the two bounds. \Atierfloat{} on a companion known through an
 enclosure is
 evaluated at the enclosure's centres, a displacement no claim bounds; the
-certified number is evaluated over the enclosure where every element the
+certified bound is evaluated over the enclosure where every element the
 gradient reads has a rank fixed throughout it, and then holds of the
 companion itself (\xref{meat-core/frank-wolfe/rem:fo-arithmetic}). Where
 a run reads a moved measurement instead, its key length is about the moved
@@ -716,7 +718,7 @@ declares. The Frank--Wolfe submodule also states
     unused until all have ended, and keep their premises with the others
     counted as the adversary's.
   \end{itemize}
-  A first-order number adds no assumption about its solver: its linear
+  The first-order bound adds no assumption about its solver: its linear
   minima are bounded in exact arithmetic
   (\xref{meat-core/frank-wolfe/lem:feasible-side-dual}).
 \end{enumerate}
@@ -734,7 +736,7 @@ them. A key length on a reference companion rests in addition, through the
 reductions claims that build the companion, on A-MEAS, A-ROUND-SQ, A-CONST
 with constraint entries, and A-SNAP, the last only on the blocks its record
 names. No assumption covers the rounding of the first-order bound as a run evaluates it (\xref{meat-core/frank-wolfe/rem:fo-arithmetic}):
-the key-length statement is about the exact bound, and only a certified
-number removes that gap.
+the key-length statement is about the exact bound, and only
+\atierenclosed{} removes that gap.
 
 \input{chain}

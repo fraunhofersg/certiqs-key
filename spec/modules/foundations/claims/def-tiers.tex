@@ -3,10 +3,10 @@
 % kind: def
 % title: "The tiers of a reported key rate"
 % summary: >-
-%   A reported key rate carries one of three tiers: estimate, a returned
-%   point's objective, claiming no bound; first-order, a lower bound on the
-%   minimum under named hypotheses; or certified, such a bound with every step
-%   from the data exact or rigorously enclosed, no hypothesis about arithmetic.
+%   A reported key rate carries one of three disjoint tiers: estimate, a
+%   returned point's objective, claimed as no bound; floating-point bound, a
+%   claim's lower bound evaluated in floating point with unbounded rounding; or
+%   reliable bound, every step exact or rigorously enclosed.
 % prominence: standard
 % status: implemented
 % uses: []
@@ -15,54 +15,74 @@
 % refs: []
 % provenance: newly-derived
 % implements: certiqs_key.foundations.assurance:Assurance
+% notes: "Item (ii) is defined by its floating-point evaluation, so that its label is true; the conditions on the arithmetic in (ii) and (iii) exclude each other, and the downward rounding of a lower bound at its binary64 uses (foundations/req:rounding-direction, a lower bound rounded down) is a one-sided enclosure of (iii). The two items do not exhaust the lower bounds. A bound with every step exact or enclosed that rests on a hypothesis of the category numerical-trust meets neither, and so does a bound with a floating-point step that is neither exact nor enclosed but whose rounding a claim bounds otherwise; no run reports either as its key rate at a tier (meat-core/frank-wolfe/req:certified-evaluation (vii) records the first with its reason). Consumers that read the order of the tiers (foundations/req:tiers) read the strongest tier reached, never an inclusion."
 % lean:
 % ---
 
-In this repository the estimate is the objective value of
-\xref{meat-core/lem:estimate}, and the first-order number is the linearisation
-bound of the Frank--Wolfe solver, \xref{meat-core/frank-wolfe/thm:firstorder},
-whose hypotheses include lower bounds on the two linear minima it reads. A
-run evaluates that bound in binary64, so a first-order number rests, beside
-the hypotheses of the theorem, on arithmetic that no claim bounds. The
-certified number is the same bound formed again at a run's final points from
-enclosures of the gradient
+In this repository \atierestimate{} is the objective value of
+\xref{meat-core/lem:estimate}. \Atierfloat{} is the linearisation bound of
+the Frank--Wolfe solver, the first-order bound of
+\xref{meat-core/frank-wolfe/thm:firstorder}, whose hypotheses include lower
+bounds on the two linear minima it reads, as a run evaluates it in binary64:
+beside the hypotheses of the theorem it rests on arithmetic that no claim
+bounds. \Atierenclosed{} is the same bound formed again at a run's final
+points from enclosures of the gradient
 (\xref{meat-core/frank-wolfe/lem:certified-bracket}), every step from the
 declaration's data exact or carried out in an arithmetic that bounds its own
-rounding, so that nothing is assumed of how it was computed.
+rounding, so that nothing is assumed of how it was computed. The two bounds
+are two numbers, and a run that forms both reports each at its own tier.
 
 \begin{definition}\label{def:tiers}
-A \term[one of three labels, estimate, first-order or certified, that a
-reported key-rate number carries]{tier} of a reported key-rate number is one
-of the following three labels.
+A \term[one of the three labels a reported key-rate number carries, saying
+whether it is claimed as a bound and whether the arithmetic that formed it
+bounds its own rounding]{tier} of a reported key-rate number is one of the
+following three labels.
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
 \item \term[the tier of a key-rate number that is the value of the objective
-  at the point an optimiser returned, claimed as no bound]{estimate}: the
-  number is the value of the objective at the point
+  at the point an optimiser returned, claimed as no bound]{\tierestimate}:
+  the number is the value of the objective at the point
   an optimiser returned. It is reported as an estimate of the minimum of the
   objective and is claimed as no bound.
-\item \term[the tier of a key-rate number that is a lower bound on the minimum
-  of the objective, established by a claim under hypotheses that claim
-  names]{first-order}: the number is a lower bound on the minimum of the
-  objective, established by a claim under hypotheses that claim names.
+\item \term[the tier of a key-rate number that is the value, computed with
+  some arithmetic step in floating point whose rounding no claim bounds, of
+  a lower bound on the minimum of the objective that a claim establishes
+  under hypotheses that claim names]{\tierfloat}: the number is the value,
+  evaluated in floating-point arithmetic, of a quantity that a claim
+  establishes, under hypotheses that claim names, as a lower bound on the
+  minimum of the objective of the declaration it is formed on, and at least
+  one arithmetic step between that declaration's data and the number is
+  carried out in floating-point arithmetic that is neither exact nor
+  rigorously enclosed, in the sense of (iii), and whose rounding no claim
+  bounds. The number is therefore a lower bound on that minimum only under
+  the premise that this rounding does not carry it above the minimum: a
+  premise about how a number was computed, of the kind the category
+  numerical-trust names.
 \item \term[the tier of a lower bound on the minimum of the objective of a
   declaration, formed with every arithmetic step from that declaration's
   data exact or rigorously enclosed, so that none of its hypotheses
-  concerns arithmetic]{certified}: the number is a lower bound on the minimum
-  of the objective of the declaration it is formed on, established by a claim
-  under hypotheses that claim names, and every arithmetic step between that
-  declaration's data and the number is exact or
+  concerns arithmetic]{\tierenclosed}: the number is a lower bound on the
+  minimum of the objective of the declaration it is formed on, established
+  by a claim under hypotheses that claim names, and every arithmetic step
+  between that declaration's data and the number is exact or
   \term[said of a computation each of whose operations returns a set of
-  numbers, such as an interval or a ball, containing the exact result of the
-  operation at every value its inputs' sets contain]{rigorously enclosed}: a
-  computation is rigorously enclosed when each of its operations returns a
-  set of numbers, such as an interval or a ball, that contains the exact
-  result of the operation at every value the sets of its inputs contain, so
-  that the set it ends with contains the exact value, at the exact data, of
-  the quantity it computes. None of those hypotheses is an assumption about
-  how a number was computed, that is, none is an assumption of the category
-  numerical-trust.
+  numbers, such as an interval, a ball or a half-line, containing the exact
+  result of the operation at every value its inputs' sets contain]{rigorously
+  enclosed}: a computation is rigorously enclosed when each of its
+  operations returns a set of numbers, such as an interval, a ball or a
+  half-line, that contains the exact result of the operation at every value
+  the sets of its inputs contain, so that the set it ends with contains the
+  exact value, at the exact data, of the quantity it computes. A step that
+  rounds a lower bound downward, to a number no larger than it, in the
+  direction that weakens the claim the number carries, is such an
+  operation: it returns the half-line of the numbers at least the rounded
+  value, a one-sided enclosure that contains the exact value, and the
+  rounded value is a lower bound wherever the exact one is. None of the
+  hypotheses that claim names is an assumption about how a number was
+  computed, that is, none is an assumption of the category numerical-trust.
 \end{enumerate}
-The tiers are ordered, estimate below first-order below certified, and a
-tier is \emph{stronger} than the tiers below it. A certified number is a
-first-order number as well. There is no other tier.
+A number of (i) is claimed as no bound, and the conditions on the
+arithmetic in (ii) and (iii) exclude each other, so the tiers are disjoint.
+They are ordered, \tierestimate{} below \tierfloat{} below
+\tierenclosed{}, and a tier is \emph{stronger} than the tiers below it.
+There is no other tier.
 \end{definition}

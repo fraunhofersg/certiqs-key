@@ -528,21 +528,22 @@ inputs:
     symbol: null
     type: enum
     presence: always
-    values: [estimate, first-order, certified]
+    values: [estimate, float_bound, enclosed_bound]
     domain: >-
-      `estimate`, `first-order` or `certified`, THE THREE TIERS of
-      foundations/def:tiers (spec/architecture.md 2.8). A REQUEST NAMING ANY
+      `estimate`, `float_bound` or `enclosed_bound`, THE THREE TIERS of
+      foundations/def:tiers by their identifiers, the estimate, the
+      floating-point bound and the reliable bound (spec/architecture.md 2.8). A REQUEST NAMING ANY
       OTHER VALUE IS REFUSED `requested_assurance_unknown` RATHER THAN
       SILENTLY DEMOTED, because a silent demotion is a caller receiving a
       weaker claim than the one it asked for without being told. NO VALUE
       CHANGES ANYTHING THIS MODULE EMITS: the artifact is the same object at
       each, and the tier is reached where the number is computed, WHICH IS
-      NOT HERE, and is never decided by a request; `certified` in particular
+      NOT HERE, and is never decided by a request; `enclosed_bound` in particular
       is reached only by the run's certified evaluation
-      (meat-core/frank-wolfe/req:certified-evaluation). A request naming `certified` neither guarantees nor refuses that tier:
+      (meat-core/frank-wolfe/req:certified-evaluation). A request naming `enclosed_bound` neither guarantees nor refuses that tier:
       the run's `reported_tier` and its reasons say which tier it reached, and
       a run that sets `certified_evaluation: strict` refuses where it is not
-      reported certified.
+      reported at the reliable bound.
     locator: "foundations/req:tiers; foundations/def:tiers; PRINCIPLES.md section 10"
     which_claim_states_it: >-
       The claim behind this row is foundations/req:tiers, which refuses a
@@ -1185,8 +1186,8 @@ outputs:
     none_of_the_three_is_a_result_tier: >-
       BINDING. This is a LINK status: it says whether THE LINK'S DEFINING
       IDENTITY CARRIES AN ERROR TERM, and none of its values is a result
-      tier; the `certified` result tier that PRINCIPLES.md section 10 drops
-      does not reach it. `certified_outer` is the reserved slot of the
+      tier: the tiers of foundations/def:tiers, the reliable bound among them,
+      do not reach it. `certified_outer` is the reserved slot of the
       approximate-squashing deferral (design.md) and IS KEPT FOR THAT REASON:
       deleting it would remove the slot of a live and unrelated deferral.
     what_exact_is_asserted_of: >-
@@ -2056,7 +2057,7 @@ fail_closed:
 
     - rule: requested_assurance
       order: 2
-      checked: "The requested assurance is one of the three tiers of foundations/def:tiers, `estimate`, `first-order` or `certified`."
+      checked: "The requested assurance is one of the three tiers of foundations/def:tiers, `estimate`, `float_bound` or `enclosed_bound`."
       reasons: [requested_assurance_unknown]
       locator: "foundations/req:tiers; foundations/def:tiers; PRINCIPLES.md section 10"
       why: >-

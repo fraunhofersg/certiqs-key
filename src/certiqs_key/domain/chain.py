@@ -10,7 +10,7 @@ WHAT IS NOT HERE, AND WHY IT IS NOT A GAP. ``ChainContext``, ``ChainReport``,
 COMPILER'S EVALUATION OF ITS OWN CHAIN CONDITIONS (C1) to (C5) -- a consumer's
 behaviour, not a shared record.
 
-A LINK STATUS, NOT AN ASSURANCE TIER. The ``certified`` assurance tier of
+A LINK STATUS, NOT AN ASSURANCE TIER. The ``enclosed_bound`` assurance tier of
 foundations/def:tiers (a narrow a-posteriori verification,
 PRINCIPLES.md section 10) is a property of a key-rate number.
 :attr:`LinkStatus.CERTIFIED_OUTER` is NOT that tier: it is a LINK STATUS -- the

@@ -32,7 +32,8 @@ ensemble" used pages before its definition leaves nothing to click. Every
 term is a `\tref` link to its definition (`term-link`). The link rule reads
 prose only (math, `\term`, `\tref` and comments removed), counts a plural
 as a use, leaves out the section that defines the term, and covers the
-contract's own terms and those of the modules it depends on. Single-word
+contract's own terms and those of the modules it depends on; a tier macro
+(`\tierfloat`) reads as its label (`check_claims.expand_tier_macros`). Single-word
 terms ("instance", "sound") are too often plain English to flag by machine;
 editors link them where they help.
 
@@ -68,6 +69,7 @@ from harness.check_claims import (
     declared_claims,
     defined_terms,
     environment_span,
+    expand_tier_macros,
     field_line,
     in_scope,
     plain_text_fields,
@@ -478,7 +480,8 @@ def check_term_links(out: Collector, module: Module) -> None:
         first_plain: dict[str, tuple[Claim, int]] = {}
         linked: set[str] = set()
         for claim in claims:
-            body = strip_comments(claim.body)
+            # A tier macro is its label here: an unlinked \tierfloat is a use.
+            body = expand_tier_macros(strip_comments(claim.body), repo.root)
             prose = body
             for match in MATH_RE.finditer(body):
                 prose = blank(prose, match.start(), match.end())
@@ -507,7 +510,7 @@ def check_term_links(out: Collector, module: Module) -> None:
                 else:
                     first_plain[key] = (claim, position)
         for key, (claim, position) in sorted(first_plain.items()):
-            body = strip_comments(claim.body)
+            body = expand_tier_macros(strip_comments(claim.body), repo.root)
             out.claim(claim, claim.line_at(body, position), "term-link",
                       f"the first use of '{key}' in the section '{title}' is not "
                       f"linked; write \\tref{{...}} there")

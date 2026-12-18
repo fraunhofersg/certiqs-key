@@ -27,7 +27,7 @@ POSITIVE one rather than deleted:
 * the exact literal ``"certified"`` may still appear nowhere in the engine
   except the enum member's own definition (prose mentioning the word is not a
   label and is not banned; a string EQUAL to the label is);
-* ``Assurance.FIRST_ORDER`` may be WRITTEN in exactly one module,
+* ``Assurance.ENCLOSED_BOUND`` may be WRITTEN in exactly one module,
   ``meat/certificate/certify.py``, and in exactly one expression there -- the
   single success return of the check chain. Everywhere else it may only be
   READ, inside a comparison;
@@ -74,7 +74,7 @@ SOURCE_ROOT = Path(__file__).resolve().parents[2] / "src" / "certiqs_key"
 #: the definition of the member itself.
 LABEL_LITERAL_HOME = "foundations/assurance.py"
 
-#: The ONE module that may WRITE ``Assurance.FIRST_ORDER``.
+#: The ONE module that may WRITE ``Assurance.ENCLOSED_BOUND``.
 #: THE 0.4.0 WRITE HOME IS GONE. ``meat/certificate/certify.py`` was the one
 #: expression that could assign the label; the certificate chain is deleted
 #: with C13 and C18-C20, and 1.0.0 shelves the rung, so there is no write home
@@ -120,15 +120,34 @@ def _docstring_nodes(tree: ast.AST) -> set[int]:
     }
 
 
-def _certified_attribute_nodes(tree: ast.AST) -> list[ast.Attribute]:
-    """Return every ``Assurance.FIRST_ORDER`` attribute access in ``tree``."""
+def _enclosed_bound_attribute_nodes(tree: ast.AST) -> list[ast.Attribute]:
+    """Return every ``Assurance.ENCLOSED_BOUND`` that WRITES the label in ``tree``.
+
+    A comparison with it, a dict key mapping it to its text and an argument
+    of ``tier_label`` read the label and do not write it, so they are left out
+    (the report code compares, looks up and displays the tier by the enum
+    member, foundations/tier-rename).
+    """
+    read: set[int] = set()
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id in ("tier_label", "tier_short")):
+            for argument in node.args:
+                read.update(id(child) for child in ast.walk(argument))
+        elif isinstance(node, ast.Compare):
+            read.update(id(child) for child in ast.walk(node))
+        elif isinstance(node, ast.Dict):
+            for key in node.keys:
+                if key is not None:
+                    read.update(id(child) for child in ast.walk(key))
     return [
         node
         for node in ast.walk(tree)
         if isinstance(node, ast.Attribute)
-        and node.attr == "CERTIFIED"
+        and node.attr == "ENCLOSED_BOUND"
         and isinstance(node.value, ast.Name)
         and node.value.id == "Assurance"
+        and id(node) not in read
     ]
 
 
@@ -384,7 +403,7 @@ def test_a_blocked_gate_still_reports_the_numerical_value(toy_id: str) -> None:
     # THE ACHIEVED ASSURANCE AND THE REPORTED TIER ARE DIFFERENT QUESTIONS at
     # 1.0.0, and a blocked gate separates them: the bracket may be EARNED --
     # every hypothesis of Theorem thm:firstorder held -- while the run claims
-    # only the estimate, because reported_tier is `first-order` "EXACTLY WHEN
+    # only the estimate, because reported_tier is `float_bound` "EXACTLY WHEN
     # h_lb is present AND a key_length is emitted from it" (the reported_tier
     # output row) and the gate withheld the length. A withheld length is no
     # claim.
@@ -397,7 +416,7 @@ def test_a_blocked_gate_still_reports_the_numerical_value(toy_id: str) -> None:
     # is the bound req:verified-feasible-side verifies from the oracle's dual,
     # so exact_linear_oracle is in the ledger of no run.
     if result.h_lb is not None:
-        assert result.certificate["assurance_reason"] == "first_order_reported"
+        assert result.certificate["assurance_reason"] == "float_bound_reported"
         assert "exact_linear_oracle" not in result.assumption_ledger
 
 
@@ -411,10 +430,10 @@ def test_o_assurance_estimate_is_the_default_and_the_fallback() -> None:
     REFUSES any other tier without a bound.
 
     THE MEMBERSHIP LINE IS AN EXACT SET EQUALITY over three names, the third
-    being ``first-order``, the live middle rung of spec/architecture.md
+    being ``float_bound``, the live middle rung of spec/architecture.md
     section 3.8's ladder (added by spec/architecture.md 2.9 section 5).
-    ``certified`` is in the enum as the top rung and is controlled by every
-    check on the ``certified`` literal below.
+    ``enclosed_bound`` is in the enum as the top rung and is controlled by every
+    check on the ``enclosed_bound`` literal below.
     """
     entry = oracle("O-ASSURANCE-ESTIMATE")
     assert entry.claims == ("C13",)
@@ -423,17 +442,19 @@ def test_o_assurance_estimate_is_the_default_and_the_fallback() -> None:
     # ("one of the following three labels"): the enum IS the ladder and the
     # equality stays exact.
     assert {member.value for member in Assurance} == {
-        "estimate", "first-order", "certified"
+        "estimate", "float_bound", "enclosed_bound"
     }
     assert str(Assurance.ESTIMATE) == "estimate"
     unbounded = _result(h_lb=None, tier=Assurance.ESTIMATE, key_length=None)
     assert unbounded.reported_tier is Assurance.ESTIMATE
-    with pytest.raises(ValueError, match="first-order requires a lower bound"):
-        _result(h_lb=None, tier=Assurance.FIRST_ORDER, key_length=None)
+    with pytest.raises(ValueError, match="a bound tier requires a lower bound"):
+        _result(h_lb=None, tier=Assurance.FLOAT_BOUND, key_length=None)
 
 
 @pytest.mark.contract
-def test_the_certified_label_is_written_only_where_the_key_length_is_formed() -> None:
+def test_the_enclosed_bound_label_is_written_only_where_the_key_length_is_formed() -> (
+    None
+):
     """The label controls, under the strongest rule available.
 
     A scan of the engine's syntax tree for an occurrence of the label outside
@@ -447,16 +468,22 @@ def test_the_certified_label_is_written_only_where_the_key_length_is_formed() ->
     below because it is cheap.
     """
     # Derived by hand from frank-wolfe/req:certified-evaluation
-    # (vi) ("the run reports it at the certified tier") and foundations/req:tiers:
+    # (vi) ("the run reports it at the enclosed_bound tier") and foundations/req:tiers:
     # the label is live, and the one place that may write it is the record that
-    # forms the key length from the certified number.
-    assert str(Assurance.CERTIFIED) == "certified"
+    # forms the key length from h_cert. The check of the statistics writes it
+    # too, as the tier of its own bound b (meat-core/req:unreachable-acceptance-
+    # set (ii), (v)), which no key length reads; it wrote the value as a
+    # string literal before the tier rename and so escaped this scan.
+    assert str(Assurance.ENCLOSED_BOUND) == "enclosed_bound"
     offenders = [
         path.relative_to(SOURCE_ROOT).as_posix()
         for path in _engine_modules()
-        if _certified_attribute_nodes(ast.parse(path.read_text(encoding="utf-8")))
+        if _enclosed_bound_attribute_nodes(ast.parse(path.read_text(encoding="utf-8")))
     ]
-    assert offenders == ["solvers/frank_wolfe/general_keyrate.py"], offenders
+    assert offenders == [
+        "solvers/frank_wolfe/general_keyrate.py",
+        "solvers/frank_wolfe/minimal_divergence.py",
+    ], offenders
 
 
 
@@ -465,28 +492,28 @@ def test_a_record_refuses_the_label_without_its_evidence() -> None:
     """The structural refusals of contract Section 2.2, one per way to fake a tier.
 
     THERE ARE FOUR. The evidence a label is a statement about is the
-    PER-ITERATE BRACKET RECORD, and the certified rung adds two refusals of its
+    PER-ITERATE BRACKET RECORD, and the enclosed_bound rung adds two refusals of its
     own. Held against the one record every run writes (the general record).
     """
-    # (1) The label without its evidence. `first-order` is the statement that
+    # (1) The label without its evidence. `float_bound` is the statement that
     # every hypothesis held AT EACH CONTRIBUTING ITERATE, so a record claiming
     # it with no iterate to point at claims something about an empty set --
     # and the index set of Eq. eq:hlb is FINITE AND NON-EMPTY.
     with pytest.raises(ValueError, match="PER-ITERATE record"):
-        _result(h_lb=0.5, tier=Assurance.FIRST_ORDER, key_length=5, per_iterate=[])
+        _result(h_lb=0.5, tier=Assurance.FLOAT_BOUND, key_length=5, per_iterate=[])
 
-    # (2) THE CERTIFIED LABEL WITHOUT ITS EVIDENCE. Derived by hand from
+    # (2) THE ENCLOSED_BOUND LABEL WITHOUT ITS EVIDENCE. Derived by hand from
     # frank-wolfe/req:certified-evaluation (vi) and
-    # meat-core's `reported_tier` row: `certified` exactly where a key length
-    # is formed from the certified number, so the label with the first-order
+    # meat-core's `reported_tier` row: `enclosed_bound` exactly where a key length
+    # is formed from h_cert, so the label with the first-order
     # reason code is refused.
-    with pytest.raises(ValueError, match="certified tier is reported"):
-        _result(h_lb=0.5, tier=Assurance.CERTIFIED, key_length=5)
+    with pytest.raises(ValueError, match="enclosed_bound tier is reported"):
+        _result(h_lb=0.5, tier=Assurance.ENCLOSED_BOUND, key_length=5)
 
-    # (3) A tier with no bound. reported_tier is `first-order` EXACTLY WHEN
+    # (3) A tier with no bound. reported_tier is `float_bound` EXACTLY WHEN
     # h_lb is present and a key_length is emitted from it.
-    with pytest.raises(ValueError, match="first-order requires a lower bound"):
-        _result(h_lb=None, tier=Assurance.FIRST_ORDER, key_length=0)
+    with pytest.raises(ValueError, match="a bound tier requires a lower bound"):
+        _result(h_lb=None, tier=Assurance.FLOAT_BOUND, key_length=0)
 
     # (4) A length on an estimate run. The warrant of a key length is
     # cor:keylength-bound, which consumes max{0, h} for an h ESTABLISHED to
@@ -496,7 +523,7 @@ def test_a_record_refuses_the_label_without_its_evidence() -> None:
     with pytest.raises(ValueError, match="an estimate cannot emit a key length"):
         _result(h_lb=None, tier=Assurance.ESTIMATE, key_length=5)
     # And the control: with its evidence the label stands.
-    assert _result(h_lb=0.5, tier=Assurance.FIRST_ORDER, key_length=5).key_length == 5
+    assert _result(h_lb=0.5, tier=Assurance.FLOAT_BOUND, key_length=5).key_length == 5
 
 
 def _result(
@@ -521,7 +548,7 @@ def _result(
         key_length_reason="reason",
         # The closed reason code beside the prose.
         key_length_reason_code=(
-            "iterate_not_feasible" if key_length is None else "first_order_reported"
+            "iterate_not_feasible" if key_length is None else "float_bound_reported"
         ),
         reported_tier=tier,
         first_order_clamped=False,

@@ -3,7 +3,7 @@
 % Produced by harness/assemble_contract.py from module.yaml and claims/*.tex.
 % Edit the claim files and regenerate; `--check` fails if this file is stale.
 \documentclass[11pt,a4paper]{article}
-\pdftrailerid{7be292a621b11dfc217b4c36955e9d54}
+\pdftrailerid{fbdfd6c01d57f9065a51e159803810fb}
 %% --- 1. Mathematics (order matters: physics after braket wins \ket, \tr) ---
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -308,7 +308,7 @@
 \newcommand{\termdef}[2]{\hypertarget{#1}{}\emph{#2}\index{#2}}
 \newcommand{\termref}[2]{\hyperlink{#1}{#2}}
 \newcommand{\exttermref}[3]{\hyperref{#1}{}{#2}{#3}}
-\hypersetup{pdftitle={Foundations: quantum-information preliminaries, number model, exact admissibility and emission -- statements digest 0.12.0}}
+\hypersetup{pdftitle={Foundations: quantum-information preliminaries, number model, exact admissibility and emission -- statements digest 0.13.0}}
 
 % The digest: the contract's labels under the prefix C-, its numbers checked.
 \externaldocument[C-]{contract}
@@ -344,7 +344,7 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Foundations: quantum-information preliminaries, number model, exact admissibility and emission}\\[4pt]
-{\large Statements digest, version 0.12.0}
+{\large Statements digest, version 0.13.0}
 \end{center}
 \noindent{\small Every definition, fact, assumption, result and requirement of the \href{contract.pdf}{contract}, with the contract's numbers; remarks, examples, technical steps and all proofs are left out. Each heading opens its statement in the contract.}
 
@@ -1498,31 +1498,47 @@ $\sum_{i,l}E_{il}^{2}\le\theta^{2}$.
 \digestlabel{def:tiers}{7.6}\pdfbookmark[2]{Definition 7.6 The tiers of a reported key rate}{digest-foundations/def:tiers}
 \renewcommand*{\RestatedName}{\hyperref{contract.pdf}{}{claim-foundations/def:tiers}{Definition~7.6}}%
 \begin{digestclaim}[The tiers of a reported key rate]
-A \emph{tier} of a reported key-rate number is one
-of the following three labels.
+A \emph{tier} of a reported key-rate number is one of the
+following three labels.
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
-\item \emph{estimate}: the
-  number is the value of the objective at the point
+\item \emph{\tierestimate}:
+  the number is the value of the objective at the point
   an optimiser returned. It is reported as an estimate of the minimum of the
   objective and is claimed as no bound.
-\item \emph{first-order}: the number is a lower bound on the minimum of the
-  objective, established by a claim under hypotheses that claim names.
-\item \emph{certified}: the number is a lower bound on the minimum
-  of the objective of the declaration it is formed on, established by a claim
-  under hypotheses that claim names, and every arithmetic step between that
-  declaration's data and the number is exact or
-  \emph{rigorously enclosed}: a
-  computation is rigorously enclosed when each of its operations returns a
-  set of numbers, such as an interval or a ball, that contains the exact
-  result of the operation at every value the sets of its inputs contain, so
-  that the set it ends with contains the exact value, at the exact data, of
-  the quantity it computes. None of those hypotheses is an assumption about
-  how a number was computed, that is, none is an assumption of the category
-  numerical-trust.
+\item \emph{\tierfloat}: the number is the value,
+  evaluated in floating-point arithmetic, of a quantity that a claim
+  establishes, under hypotheses that claim names, as a lower bound on the
+  minimum of the objective of the declaration it is formed on, and at least
+  one arithmetic step between that declaration's data and the number is
+  carried out in floating-point arithmetic that is neither exact nor
+  rigorously enclosed, in the sense of (iii), and whose rounding no claim
+  bounds. The number is therefore a lower bound on that minimum only under
+  the premise that this rounding does not carry it above the minimum: a
+  premise about how a number was computed, of the kind the category
+  numerical-trust names.
+\item \emph{\tierenclosed}: the number is a lower bound on the
+  minimum of the objective of the declaration it is formed on, established
+  by a claim under hypotheses that claim names, and every arithmetic step
+  between that declaration's data and the number is exact or
+  \emph{rigorously
+  enclosed}: a computation is rigorously enclosed when each of its
+  operations returns a set of numbers, such as an interval, a ball or a
+  half-line, that contains the exact result of the operation at every value
+  the sets of its inputs contain, so that the set it ends with contains the
+  exact value, at the exact data, of the quantity it computes. A step that
+  rounds a lower bound downward, to a number no larger than it, in the
+  direction that weakens the claim the number carries, is such an
+  operation: it returns the half-line of the numbers at least the rounded
+  value, a one-sided enclosure that contains the exact value, and the
+  rounded value is a lower bound wherever the exact one is. None of the
+  hypotheses that claim names is an assumption about how a number was
+  computed, that is, none is an assumption of the category numerical-trust.
 \end{enumerate}
-The tiers are ordered, estimate below first-order below certified, and a
-tier is \emph{stronger} than the tiers below it. A certified number is a
-first-order number as well. There is no other tier.
+A number of (i) is claimed as no bound, and the conditions on the
+arithmetic in (ii) and (iii) exclude each other, so the tiers are disjoint.
+They are ordered, \tierestimate{} below \tierfloat{} below
+\tierenclosed{}, and a tier is \emph{stronger} than the tiers below it.
+There is no other tier.
 \end{digestclaim}
 
 \section*{8\quad The snapped-measurement assumption}\pdfbookmark[1]{8 The snapped-measurement assumption}{digest-group-foundations/ass:snapped-measurement}
@@ -1909,12 +1925,12 @@ producer that declares no lattice exponent snaps nothing.
     a companion carrying the reference on the block, or bypassing the class,
     is evaluated, but the key length the run reports is formed from a number
     on the snapped declaration, for one of three causes. Either no evaluated
-    point contributes a bound on the companion, so the run's first-order
-    number is formed on the snapped declaration
+    point contributes a bound on the companion, so the run's
+    \tierfloat is formed on the snapped declaration
     (\xref{meat-core/frank-wolfe/req:bracket-on-reference}); or the certified
     evaluation finds the two enclosures of a block the companion carries
     inconsistent, the bracket on the companion being withdrawn and the run's
-    first-order number formed on the snapped declaration, the cause
+    \tierfloat{} formed on the snapped declaration, the cause
     \iface{factor_enclosure_inconsistent}
     (\xref{meat-core/frank-wolfe/req:certified-evaluation}\,(iv)); or a point
     contributes, but the certified evaluation on the companion certifies no
@@ -1942,7 +1958,7 @@ producer that declares no lattice exponent snaps nothing.
   producer when it snaps a moved class that no bypassing companion it forms
   carries past the snap, and the run, after its search and before any key
   length is reported, where a moved block or class is not evaluated off its
-  snap. A strict run forms no certified number on the snapped declaration in
+  snap. A strict run forms no certified bound on the snapped declaration in
   place of a companion's
   (\xref{meat-core/frank-wolfe/req:certified-evaluation}\,(i)), so the
   cause \iface{companion_not_certified} of (iii)(b) does not arise in it,
@@ -2128,7 +2144,7 @@ outside the exact island that is rigorously enclosed
 (Definition~\ref{def:tiers}) is neither: each of its operations bounds its
 own rounding, so what it establishes holds of the exact quantity and no
 allowance is assumed to bound its error. The engine forms every number it
-reports at the certified tier from such computations and from the
+reports at the \tierenclosed tier from such computations and from the
 exact island alone.
 \end{digestrequirement}
 
@@ -2136,19 +2152,20 @@ exact island alone.
 \digestlabel{req:tiers}{12.2}\pdfbookmark[2]{Requirement 12.2 Reporting of the tiers}{digest-foundations/req:tiers}
 \renewcommand*{\RestatedName}{\hyperref{contract.pdf}{}{claim-foundations/req:tiers}{Requirement~12.2}}%
 \begin{digestrequirement}[Reporting of the tiers]
-Every run that reports a key rate reports it at every tier of
+Every run that reports a key rate reports a number at every tier of
 Definition~\ref{def:tiers} that it reaches: the estimate always, the
-first-order number wherever the hypotheses of the claim that establishes it
-held, and the certified number wherever the requirement of the solver that
+\tierfloat wherever the hypotheses of the claim that establishes it
+held, and the \tierenclosed{} wherever the requirement of the solver that
 forms it reports it at that tier, which may withhold the tier from a number
 that meets Definition~\ref{def:tiers}\,(iii) but rests on an upstream
 premise; together with the field
 \iface{reported_tier}, which names the strongest tier reached, the tier that
-carries the run's claim. Where the first-order number is reported, the number
-at that strongest tier is the headline key rate, and the key length the run
-reports is formed from it; a number at a weaker tier is recorded beside it.
-No module reports a number under a tier stronger than the checks that number
-has passed support, and a request naming a tier that
+carries the run's claim. Where a number at the \tierfloat{} tier or at the
+\tierenclosed{} tier is reported, the number at that strongest tier is the
+headline key rate, and the key length the run reports is formed from it; a
+number at a weaker tier is recorded beside it.
+No module reports a number under a tier other than the one whose
+conditions it meets and the checks it has passed support, and a request naming a tier that
 Definition~\ref{def:tiers} does not list is refused as an unknown tier.
 \end{digestrequirement}
 

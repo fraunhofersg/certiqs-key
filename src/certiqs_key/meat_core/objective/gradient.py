@@ -750,8 +750,8 @@ def check_gradient_hypotheses(
     THE WEAKENING IS NOT AN OPTIMIZATION AND THE SET IS NOT INTERCHANGEABLE
     WITH ``Chat``. The theorem states it on ``Chat_acc`` "because on Chat it
     would be UNSATISFIABLE whenever Chat_acc is a proper subset, a case
-    def:admissible-acceptance-set admits ... so that the first-order rung would be
-    unreachable for a whole class of declarations for no mathematical reason". Every
+    def:admissible-acceptance-set admits ... so the first-order bound would be
+    unavailable for a whole class of declarations for no mathematical reason". Every
     ``q`` in ``AcceptSet`` vanishes off ``Chat_acc`` by ``lem:fo-khyp`` (i), so on
     ``Chat`` the first clause fails at the first such coordinate at EVERY
     admissible iterate.

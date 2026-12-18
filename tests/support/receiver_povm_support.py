@@ -216,7 +216,7 @@ def _six_outcome_alphabet(ports: int) -> CoarseGraining:
 
 def bb84_channel_only_request(
     photon_cutoff: int = 2,
-    requested: Assurance = Assurance.FIRST_ORDER,
+    requested: Assurance = Assurance.FLOAT_BOUND,
     efficiencies: tuple[Scalar, ...] = (1, 1, 1, 1),
     dark_counts: tuple[Scalar, ...] = (0, 0, 0, 0),
     exact_window: dict[str, int] | None = None,

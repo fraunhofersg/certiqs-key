@@ -12,7 +12,7 @@
 
 > **At a glance**
 >
-> - **No key**: the run was refused at its solve stage, so nothing is certified ([The result](#result))
+> - **No key**: the run was refused at its solve stage, so no key length is claimed ([The result](#result))
 
 ### <a id="considerations"></a>Key rate considerations
 
@@ -20,7 +20,7 @@
 
 ### <a id="result"></a>The result
 
-The run was refused at its solve stage (security_statement_vacuous), so no key length was computed and nothing is certified. Why: the \`parameters\` table: eps_PA + eps_EV + 2 eps_auth = 9.313225746154785e-10 + 9.313225746154785e-10 + 2\*0.5 = 1.0000000018626451 (formed exactly) >= 1, so the (eps_PA + eps_EV + 2 eps_auth)-security statement of [Corollary "Security of the protocol and its net key"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/cor:composed-security) (iii) -- at eps_auth = 0 the (eps_PA + eps_EV)-statement of (ii) -- is EMPTY: a distinguishing advantage bounded by one or more is bounded for every protocol, including one that publishes the key -- and NO KEY LENGTH IS REPORTED UNDER IT. [Corollary "Key length from any lower bound on the value"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/cor:keylength-bound) (b) excludes this corner rather than claiming it: its proof records that ell = 1 satisfies the expression at eps_PA = eps_EV = 1 under a security statement that is empty. THE ARITHMETIC IS NOT IN QUESTION and is unchanged; THE RUN IS REFUSED. Every budget keeps its domain and the refusal is on their SUM ([Requirement "Refusal of budgets with an empty security statement"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/req:security-statement-not-vacuous)). A DISCLOSED SCOPE NARROWING.
+The run was refused at its solve stage (security_statement_vacuous), so no key length was computed and none is claimed. Why: the \`parameters\` table: eps_PA + eps_EV + 2 eps_auth = 9.313225746154785e-10 + 9.313225746154785e-10 + 2\*0.5 = 1.0000000018626451 (formed exactly) >= 1, so the (eps_PA + eps_EV + 2 eps_auth)-security statement of [Corollary "Security of the protocol and its net key"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/cor:composed-security) (iii) -- at eps_auth = 0 the (eps_PA + eps_EV)-statement of (ii) -- is EMPTY: a distinguishing advantage bounded by one or more is bounded for every protocol, including one that publishes the key -- and NO KEY LENGTH IS REPORTED UNDER IT. [Corollary "Key length from any lower bound on the value"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/cor:keylength-bound) (b) excludes this corner rather than claiming it: its proof records that ell = 1 satisfies the expression at eps_PA = eps_EV = 1 under a security statement that is empty. THE ARITHMETIC IS NOT IN QUESTION and is unchanged; THE RUN IS REFUSED. Every budget keeps its domain and the refusal is on their SUM ([Requirement "Refusal of budgets with an empty security statement"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/req:security-statement-not-vacuous)). A DISCLOSED SCOPE NARROWING.
 
 ### <a id="setup-brief"></a>Your setup in brief
 
@@ -62,7 +62,7 @@ A round is one use of the protocol as declared, recording its own outcomes. How 
 5. Announcements: The record does not hold this step.
 6. Sifting and key map: The record does not hold this step.
 7. Acceptance test: The record does not hold this step.
-8. Error correction: One-way error correction; its transcript leaks λ_EC = 0 bits. Record: [record](record.md#p-.payload.config.parameters.lambda_ec).
+8. Error correction: The analysed protocol sends no error-correction message (λ_EC = 0): an implementation that sends one must declare its length as λ_EC. Record: [record](record.md#p-.payload.config.parameters.lambda_ec).
 9. Error verification: The parties compare a hash of the corrected keys (failure probability ε_EV = 9.31323e-10). Record: [record](record.md#p-.payload.config.parameters.eps_ev).
 10. Privacy amplification: The record holds no key length, so no privacy amplification is stated.
 
@@ -244,12 +244,12 @@ The run was refused at its solve stage, so no key length was reported. The recor
 
 | Provenance | Value |
 | --- | --- |
-| report_id | cc3c5893770dfd1689d32386a03fc87279ccea4b0f658292f07a5aaac4201d49 |
-| record_schema_version | 0.46.0 |
-| report_schema_version | 0.36.0 |
+| report_id | 58738871ecbbe8fa62d8cfe3a071e72ff2789a908f828fff7fe4a5f6dace26df |
+| record_schema_version | 0.47.0 |
+| report_schema_version | 0.37.0 |
 | created_by | runs.report_examples.generate |
 | config_digest | 7494363dc330a4a87548791152025100bbf2ac40e316f3aa6eb07caa463ee6b1 |
-| engine | distribution_version = 0.1.0; git_commit = da9eda22e78a438c7bc0dfa7fb8909b0065a132f; git_dirty = false |
+| engine | distribution_version = 0.0.1.dev0; git_commit = 2edfc77cd6d961126952313a1a10fed3970696e1; git_dirty = false |
 | platform | — |
 | final_iterate | — |
 | reproduce | config_pointer = [record](record.md#p-.payload.config) |
@@ -284,9 +284,9 @@ No claim status is listed: the run was refused before any result named a claim.
 | compilation | — | declaration | `0bba6be1b6cecc1a8c65e623cbd0e3191775f95d25b6756a1572a7c0a351d1dc` |
 | honest_model | — | honest_distribution | `91700c4b665fb3385686fca8118fadd2b2d91c7908649a8d872ae5c190df25a7` |
 | acceptance_construction | — | acceptance_set | `640e25dbda0673544e691e90828457cc3a8f5e60e3d026cb47421030fc81f8af` |
-| docking | — | docked_declaration | `72fbe0d811b76b11db7b9feec0b14ef60861d139c4341f5395f6d2b564985582` |
-| bundle_write | — | bundle | `72fbe0d811b76b11db7b9feec0b14ef60861d139c4341f5395f6d2b564985582` |
-| bundle_read | — | bundle | `72fbe0d811b76b11db7b9feec0b14ef60861d139c4341f5395f6d2b564985582` |
+| docking | — | docked_declaration | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
+| bundle_write | — | bundle | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
+| bundle_read | — | bundle | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
 
 ### <a id="glossary"></a>Glossary
 
@@ -296,7 +296,6 @@ No claim status is listed: the run was refused before any result named a claim.
 - <a id="g-band-a-route"></a>Band-A route: The direct route: a finite measurement declared on one sector, with no optical characterisation and no photon-number reduction. It needs an ideal qubit receiver (A-IDEAL), which no real optical receiver is.
 - <a id="g-bob"></a>Bob: The name the report gives party B, the other of the declaration's two parties. Like Alice, he may send, measure, or both; on most protocols he measures at one or more stations. Which he does on this run is read from its record, which also says which party holds system A. See [Definition "The protocol declaration as the MEAT core reads it"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/def:declaration).
 - <a id="g-budget"></a>budget: An error probability (an ε) that you choose before the run. The secrecy, error-verification and authentication budgets ε_PA, ε_EV and ε_auth make up the security parameter ε. The completeness budget ε_comp is not part of ε: it is the largest ε\* you allow and bounds only how often an honest run fails the acceptance test. The configuration keys keep the word (completeness_budget). See [Corollary "Security of the protocol and its net key"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/cor:composed-security).
-- <a id="g-certified-bound"></a>certified bound: The first-order bound formed again at the solver's final points from the declared data, every arithmetic step exact or rigorously enclosed: a lower bound on h_low that rests on the claims and the modelling premises and on no premise about floating-point arithmetic. Where a run reaches it, the key length is computed from it, exactly. See [Corollary "Key length from the certified bracket"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/frank-wolfe/cor:certified-keylength).
 - <a id="g-completeness"></a>completeness: How often an honest run, with no attacker and devices behaving as modelled, aborts. It never affects the security parameter ε, which holds for every abort pattern. See [Remark "Completeness covers the acceptance test only"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/rem:completeness-scope).
 - <a id="g-constraint-entry"></a>constraint entry: A constraint a declaration places on the states it admits, beyond the declared marginal. A run whose declaration carries an entry you declared is checked by the statistics check unless that check is switched off (the inputs table says whether it ran); entries the compiler or a reduction derives do not by themselves call for it. See [Requirement "The check of the acceptance set against the feasible statistics"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/req:unreachable-acceptance-set).
 - <a id="g-declared-tolerance-tau"></a>declared tolerance τ: The ceiling on the defects of the run's own data that the snap may repair before solving.
@@ -304,8 +303,8 @@ No claim status is listed: the run was refused before any result named a claim.
 - <a id="g-digest"></a>digest: A hash that identifies the content of a file, an artefact or the configuration: the same digest means the same content.
 - <a id="g-effective-status"></a>effective status: The lowest review status over a claim and everything it rests on; a claim accepted on its own is only as reviewed as its weakest premise.
 - <a id="g-endpoint-rule"></a>endpoint rule: How the acceptance test sets the ends of each outcome's interval: the exact binomial quantile rule (exact) or the closed-form Bernstein rule (bernstein).
-- <a id="g-estimate"></a>estimate: The value of the objective at the point the solver returned. It claims no bound: that point is feasible only within a window, so the estimate need not lie above the true minimum h_low. No key length is computed from it.
-- <a id="g-first-order-bound"></a>first-order bound: A lower bound on h_low from the tangent planes of the objective at the solver's steps. Its proof is exact, and the minima it uses are bounded from below in exact arithmetic, not taken from the solver; its objective and gradient are computed in floating point with no bound on their numerical error. Stopping early makes it looser, not invalid. The key length uses it where the run is not certified. See [Theorem "The estimate and the first-order lower bound"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/frank-wolfe/thm:firstorder).
+- <a id="g-estimate"></a>estimate: The weakest of the three tiers: the value of the objective at the point the optimiser returned, an estimate of the minimum h_low that is claimed as no bound. It is a diagnostic; no key length is computed from it.
+- <a id="g-first-order-bound"></a>first-order bound: The lower bound on h_low that the solver takes from the tangent planes of the objective at its steps (a linearisation). Its proof is exact, and the minima it uses are bounded below in exact arithmetic, not taken from the solver. Stopping early makes it looser, not invalid. The run computes it in floating point (h_lb); the certified evaluation forms it again, every step exact or enclosed (h_cert). See [Theorem "The estimate and the first-order lower bound"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/frank-wolfe/thm:firstorder).
 - <a id="g-frank-wolfe"></a>Frank-Wolfe: The solver's iterative method: each step minimises a linear approximation of the objective over the feasible set and moves toward that point. See [Theorem "The estimate and the first-order lower bound"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/frank-wolfe/thm:firstorder).
 - <a id="g-honest-model"></a>honest model: The model of what an honest run looks like. It sets the acceptance test and the expected statistics; it never affects the security parameter ε, which holds for every abort pattern.
 - <a id="g-k-auth"></a>k_auth: The bits of pre-shared key the authentication uses per run; the net key gain is ℓ − k_auth. See [Assumption "Authentication of the classical channel by a keyed scheme"](../../../spec/modules/meat-core/contract.pdf#nameddest=claim-meat-core/ass:auth).
@@ -317,6 +316,7 @@ No claim status is listed: the run was refused before any result named a claim.
 - <a id="g-qber"></a>QBER: The quantum bit error rate: the fraction of key rounds in which the two parties' raw key bits differ.
 - <a id="g-reference-snap"></a>reference (snap): Your declared receiver model, computed exactly (exact) or known through rigorous rational intervals (enclosed). The snap starts from it where it is exact, and the run hands it beside the snap so that the key length can be computed from it.
 - <a id="g-reference-companion"></a>reference companion: Your receiver model put through the same reductions as the rounded measurement, without that rounding, its rows relaxed outward by their floating-point rounding and the model's intervals. A block not handed is carried rounded; with none handed, it is the reduction's exact construction before its own rounding. The run takes its first-order bound there and never solves it. See [Corollary "The reference companion of a reduction instance"](../../../spec/modules/reductions/contract.pdf#nameddest=claim-reductions/cor:reference-companion).
+- <a id="g-reported-tier"></a>reported tier: The strongest of the three tiers of a reported key rate that the run reached, in the order estimate below floating-point bound below reliable bound: its number carries the run's claim, and a number at a weaker tier is recorded beside it. Each tier has its own entry here.
 - <a id="g-round"></a>round: One use of the protocol as declared, which records its own outcomes. How a time-tagged system cuts its detection record into rounds (time bins, coincidence windows, how the stations synchronise) is your choice, and your declaration must describe it; What a round is, before the protocol's steps, names premises of this run that the cut bears on.
 - <a id="g-setting"></a>setting: A probe setting of a receiver; "off" is the setting with no probe light. A receiver without a probe has this one setting only, so on such a station "setting off" names its one measurement, not a switch. See [Definition "Probe declaration"](../../../spec/modules/receiver/contract.pdf#nameddest=claim-receiver/def:probe).
 - <a id="g-snap"></a>snap: Before solving, the declarer (your instance, or a reduction for what it emits) moves each measurement onto a grid of exact numbers of the same shape. A block your model gives exactly on the grid is kept; every other block is moved, and rests on A-SNAP unless it is evaluated off its snap.

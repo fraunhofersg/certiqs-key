@@ -992,7 +992,7 @@ def run_claim_roots(result: SliceResult) -> dict[str, tuple[str, ...]]:
         *(emission.reduction for emission in result.device_artifacts),
     ]
     if reductions:
-        # THE DIRECT ROUTE'S RESULTS, where the run's first-order number is the
+        # THE DIRECT ROUTE'S RESULTS, where the run's h_lb is the
         # bound on the reference companion: the companion of the reduction
         # instance and (H-REF) for the flat instance (COMPANION_ROOTS).
         companion = (

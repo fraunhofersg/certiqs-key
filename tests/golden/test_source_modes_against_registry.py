@@ -943,8 +943,8 @@ def test_a_singular_non_diagonal_marginal_runs_on_the_full_frame(alpha: float) -
     assert result.h_low == pytest.approx(expected, abs=SOLVER)
     # A non-diagonal marginal's frame is not enclosed by the certified
     # evaluation (out of scope, fails closed with its reason),
-    # so the run stays at the first-order tier.
-    assert result.assurance is Assurance.FIRST_ORDER
+    # so the run stays at the float_bound tier.
+    assert result.assurance is Assurance.FLOAT_BOUND
     assert all(
         point["reasons"] == ["frame_not_enclosed"]
         for point in result.certified["points"]
@@ -1075,7 +1075,7 @@ def test_every_source_mode_toy_solves_and_reports_estimate(
     # no attack-set licence) reports the estimate, and its achieved tier is
     # first-order (the frank-wolfe interface's optimizer_certificate row).
     assert result.assurance is (
-        BRACKET_TIER if result.key_length is not None else Assurance.FIRST_ORDER
+        BRACKET_TIER if result.key_length is not None else Assurance.FLOAT_BOUND
     )
     assert result.mathematical_spec_version == "meat-core@1.28.0"
     payload = result.as_payload()
@@ -1084,5 +1084,5 @@ def test_every_source_mode_toy_solves_and_reports_estimate(
     # `scope_narrowings` is stated where a third tag is
     # refused).
     assert payload["optimizer_certificate"]["assurance_reason"] == (
-        "first_order_reported"
+        "float_bound_reported"
     )

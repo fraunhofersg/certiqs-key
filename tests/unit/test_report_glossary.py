@@ -14,11 +14,10 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import Any
 
 import pytest
 from runs.report_examples.generate import EXAMPLES, read_record, record_paths
-from tests.support.report_records import assumption, completed_record, synthetic_table
+from tests.support.report_records import completed_record, synthetic_table
 
 from certiqs_key.runs.report import (
     build_report,
@@ -49,7 +48,8 @@ PLAIN: frozenset[str] = frozenset({
     "Steps (iterations)", "Summary", "Trusted", "Unit", "Value",
     "Value on this run", "Verification", "Versions", "What it bounds",
     "What it is", "What it means", "What to change", "Points", "Data sector",
-    "Estimate", "Setting", "Operator", "Allowed frequency", "Allowed count",
+    "Estimate", "Setting", "Operator", "Allowed frequency (rounded)",
+    "Allowed count",
     "Why it stopped", "Resumed", "Set aside", "refinement stopped",
     "authentication factor", "outcome", "rate per round", "reason", "reason text",
     "refused at stage", "rounds", "rule", "runs", "reads", "record", "settings",
@@ -166,8 +166,6 @@ def test_every_category_has_a_heading_and_an_evidence_intro() -> None:
     }
     for category in found.values():
         assert category.heading and "Evidence" in category.intro
-        for _, intro in category.where_listed:
-            assert "Evidence" in intro
 
 
 #: The sentence a record whose premises list no A-EVE-DIM is told
@@ -179,32 +177,6 @@ UNLIMITED_MEMORY = "No premise limits the size of the attacker's memory"
 def _attacker_intro(text: str) -> str:
     start = text.index('id="category-channel-and-adversary"')
     return text[start:].split("\n\n", 2)[1]
-
-
-def _with_eve_dim(record: dict[str, Any]) -> None:
-    record["schema_version"] = "0.40.0"
-    record["payload"]["assumption_manifest"]["assumptions"].append(assumption(
-        "A-EVE-DIM", "meat-core/ass:eve-dim", "adversary_registers_finite",
-        category="channel-and-adversary",
-        title="The adversary's registers are finite-dimensional",
-        user_statement="The analysis makes no claim about an attacker whose "
-                       "memory cannot be described by a finite-dimensional system.",
-        affects=["secrecy"],
-    ))
-
-
-def test_an_older_record_listing_a_eve_dim_is_not_told_memory_is_unlimited() -> None:
-    record = completed_record(edit=_with_eve_dim)
-    assert any(entry["short_id"] == "A-EVE-DIM"
-               for entry in record["payload"]["assumption_manifest"]["assumptions"])
-    text = render_markdown(build_report(record, table=synthetic_table()),
-                           contract_link=default_contract_link())
-    assert "A-EVE-DIM" in text
-    assert UNLIMITED_MEMORY not in text
-    (older,) = [intro for short_id, intro in
-                categories()["channel-and-adversary"].where_listed
-                if short_id == "A-EVE-DIM"]
-    assert _attacker_intro(text) == older
 
 
 def test_a_current_record_says_memory_is_unlimited() -> None:

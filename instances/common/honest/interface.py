@@ -47,6 +47,8 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Any, ClassVar, Literal, Protocol
 
+from certiqs_key.foundations.exact import Matrix
+from certiqs_key.protocol_compiler import CandidateDeclaration
 from certiqs_key.protocol_compiler.weights import (
     ChoiceWeighting,
     setting_joint_label,
@@ -60,6 +62,7 @@ from certiqs_key.runs.pipeline import (
     HonestProvider,
     RawJointProvider,
 )
+from certiqs_key.transmitter.certificate import SourceReplacementLicense
 from certiqs_key.transmitter.decoy import WcpModel
 from instances.declared.errors import DocumentError, DocumentReason
 
@@ -72,6 +75,7 @@ __all__ = [
     "SourceFacts",
     "StationFacts",
     "channel_mode_labels",
+    "declared_source_state",
     "letter_classes",
     "outcome_components",
     "precondition",
@@ -167,6 +171,28 @@ class StationFacts:
         if self.request is None:
             return Fraction(1)
         return factored_loss(self.request)
+
+
+def declared_source_state(declaration: CandidateDeclaration) -> Matrix | None:
+    """Return the source-replacement state ``Psi`` the declaration was compiled on.
+
+    The state on ``A (x) A^v``, ``A`` first, whose ``A``-half Alice's declared
+    measurement acts on (transmitter/def:srcert). A trusted-source model
+    applies its channel to THIS state and never to one of its own: the signal
+    ensemble fixes Alice's measurement and ``Psi`` only together, so the same
+    source may be written with ``|Phi^+>`` or, with her measurement changed to
+    match, with ``|Phi^->``, and a model that assumed one of them would predict
+    statistics the declared source does not give.
+
+    ``None`` where the declaration states no such matrix: an untrusted source,
+    or a certificate in another form than the pure one. It is read for a source
+    whose transmitted system is the certificate's own, with no source link
+    between them, as every trusted-ensemble document's is.
+    """
+    licence = declaration.source_replacement_license
+    if not isinstance(licence, SourceReplacementLicense):
+        return None
+    return None if licence.certificate is None else licence.certificate.psi
 
 
 def station_from_device(

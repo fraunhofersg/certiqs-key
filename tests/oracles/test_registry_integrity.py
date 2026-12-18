@@ -31,10 +31,10 @@ And four more added as the contract grew.
    marked object without naming the supersession list. The scan may only
    SHRINK, never grow, and a pair is discharged by a file's deletion or by the
    file being deliberately absent (:data:`DELIBERATELY_ABSENT_FILES`).
-6. **The first-order rung.** The bracket's closed form reproduces its frozen
+6. **The float_bound rung.** The bracket's closed form reproduces its frozen
    tables exactly; it is strictly decreasing and strictly negative on TOY-1,
    and tight at the constrained optimum of TOY-5 and strictly below it
-   elsewhere; the first-order key lengths are the key-length expression with
+   elsewhere; the key length from h_lb are the key-length expression with
    ``max{0, h_lb}`` and nothing else.
 7. **The admission surface.** Every frozen summation verdict is the binary64
    arithmetic it records, checked against ``Fraction``; the Alice cases
@@ -1177,7 +1177,7 @@ def test_the_oracle_files_never_import_the_implementation() -> None:
 
 
 # ===========================================================================
-#  Group 10 -- the first-order rung (C22), new at contract 1.0.0
+#  Group 10 -- the float_bound rung (C22), new at contract 1.0.0
 # ===========================================================================
 
 

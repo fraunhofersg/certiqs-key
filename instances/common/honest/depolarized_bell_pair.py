@@ -31,25 +31,27 @@ THE STATE, AND WHERE ITS PARAMETER LIVES
 ========================================
 Source replacement (spec/architecture.md 4.3) puts a trusted virtual source
 system beside the transmitted one, and the honest channel acts on the
-transmitted half. The honest joint state is the Werner family
+transmitted half. The honest joint state is the depolarized source state
 
-    omega(Q) = v |Phi^+><Phi^+| + (1 - v) 1/4 ,        v = 1 - 2 Q ,
+    omega(Q) = v Psi + (1 - v) tr_Q[Psi] (x) 1_Q/2 ,        v = 1 - 2 Q ,
 
-with ``|Phi^+> = (|00> + |11>)/sqrt2`` the state the BB84 specification's own
-source-replacement certificate declares. ``Q`` is the SINGLE-BASIS ERROR
+with ``Psi`` the state the declaration's own source-replacement certificate
+declares (:func:`~instances.common.honest.interface.declared_source_state`),
+read from the declaration and held nowhere here. For the BB84 specification
+``Psi = |Phi^+><Phi^+|`` with ``|Phi^+> = (|00> + |11>)/sqrt2``, and
+``omega(Q)`` is the Werner family. ``Q`` is the SINGLE-BASIS ERROR
 PARAMETER of the channel and a rational in ``[0, 1/2)``; it is a parameter of the
 model, not an observed frequency, and this module never reads one.
 
 Two facts about that family are checked rather than assumed, because both are
 what make the honest state an admissible input:
 
-* its ``A``-marginal is ``1_A / 2``, which is the ``tau_A`` the compiler emitted.
+* its ``A``-marginal is the ``tau_A`` the compiler emitted.
   :func:`honest_distribution` compares them EXACTLY and refuses on a mismatch --
   an honest state that misses the declared marginal is outside the feasible set
   of Eq. ``eq:feas`` and would produce a distribution no state can realise;
-* the projector is exact: ``|Phi^+>`` has irrational amplitudes and a perfectly
-  rational projector, which is why
-  :func:`certiqs_key.foundations.exact.outer_projector` never takes the square root.
+* the state is exact: a Bell state has irrational amplitudes and a perfectly
+  rational projector, and the certificate declares the projector.
 
 THE DISTRIBUTION IS THE EMITTED DECLARATION'S OWN
 =================================================
@@ -63,7 +65,7 @@ wrong number rather than as two consistent-looking halves.
 ``certiqs_key.foundations.exact`` is reached by its full module path. The compiler
 package re-exports the substrate's constructors (``matrix``, ``vector``, ``Cx``)
 but not the arithmetic this module needs (``add``, ``scale``,
-``partial_trace_second``, ``outer_projector``), so the import is by module and is
+``partial_trace_second``), so the import is by module and is
 named here rather than left to look accidental.
 """
 
@@ -78,10 +80,9 @@ from certiqs_key.foundations.exact import (
     add,
     equal,
     identity,
-    outer_projector,
+    kron,
     partial_trace_second,
     scale,
-    vector,
 )
 from certiqs_key.protocol_compiler import (
     CandidateDeclaration,
@@ -95,13 +96,17 @@ from certiqs_key.runs.pipeline import (
     factored_loss_applied,
     raw_factored_loss_applied,
 )
-from instances.common.honest.interface import HonestContext, precondition
+from instances.common.honest.interface import (
+    HonestContext,
+    declared_source_state,
+    precondition,
+)
 
 __all__ = [
     "MODEL",
-    "PHI_PLUS",
     "DepolarizedBellPair",
     "HonestModelError",
+    "depolarize",
     "depolarized_state",
     "honest_distribution",
     "honest_provider",
@@ -122,22 +127,25 @@ class HonestModelError(RunError):
     """
 
 
-#: ``|Phi^+><Phi^+|`` on ``A (x) Q``, exactly, with ``A`` first. The amplitudes
-#: and squared norm are the ones the BB84 specification's own
-#: source-replacement certificate declares.
-PHI_PLUS: Matrix = outer_projector(vector([1, 0, 0, 1]), Fraction(2))
-
-#: ``1_{AQ} / 4``: the fully depolarized end of the family, at ``v = 0``.
-_MAXIMALLY_MIXED: Matrix = scale(Fraction(1, 4), identity(4))
-
-
 def visibility(qber: Fraction) -> Fraction:
     """Return the channel visibility ``v = 1 - 2Q`` of the depolarizing model."""
     return 1 - 2 * _checked_qber(qber)
 
 
-def depolarized_state(qber: Fraction) -> Matrix:
+def depolarize(source: Matrix, visibility: Fraction) -> Matrix:
+    """Return ``v Psi + (1 - v) tr_Q[Psi] (x) 1_Q/2``, the depolarizing channel.
+
+    ``source`` is ``Psi`` on two qubits, ``A`` first; the channel acts on the
+    second, the transmitted one, and leaves the ``A``-marginal as it is.
+    """
+    mixed = kron(partial_trace_second(source, 2, 2), scale(Fraction(1, 2), identity(2)))
+    return add(scale(visibility, source), scale(1 - visibility, mixed))
+
+
+def depolarized_state(source: Matrix, qber: Fraction) -> Matrix:
     """Return ``omega(Q)`` on ``A (x) Q``, exactly, with ``A`` first.
+
+    ``source`` is the declared ``Psi``; :func:`depolarize` at ``v = 1 - 2Q``.
 
     The subsystem order is the one contract Section 2.5 fixes and
     :mod:`certiqs_key.protocol_compiler.statistics` reads: states live on ``A Q`` with
@@ -146,16 +154,16 @@ def depolarized_state(qber: Fraction) -> Matrix:
     non-product state, and ``|Phi^+>`` is the symmetric case where it would not even
     show.
     """
-    v = visibility(qber)
-    return add(scale(v, PHI_PLUS), scale(1 - v, _MAXIMALLY_MIXED))
+    return depolarize(source, visibility(qber))
 
 
-def _checked_declaration(declaration: CandidateDeclaration, state: Matrix) -> None:
-    """Refuse a declaration this provider does not model, on three grounds.
+def _checked_state(declaration: CandidateDeclaration, qber: Fraction) -> Matrix:
+    """Return the honest state, or refuse a declaration this provider cannot model.
 
     Split out so that the coarse distribution and the raw one refuse on
     exactly the same grounds rather than one of them checking less.
     """
+    _checked_qber(qber)
     expected = declaration.alice_dim * declaration.q_dim
     if expected != 4:
         raise HonestModelError(
@@ -163,7 +171,6 @@ def _checked_declaration(declaration: CandidateDeclaration, state: Matrix) -> No
             f"it applies to a declaration with d_A * d_Q = 4; this one has "
             f"d_A = {declaration.alice_dim} and d_Q = {declaration.q_dim}"
         )
-    marginal = partial_trace_second(state, declaration.alice_dim, declaration.q_dim)
     if declaration.alice_marginal is None:
         raise HonestModelError(
             "the honest state carries a trusted A-marginal, but the declaration "
@@ -171,6 +178,16 @@ def _checked_declaration(declaration: CandidateDeclaration, state: Matrix) -> No
             "replacement model of spec/architecture.md 4.3 is a trusted-marginal "
             "one and nothing here stands in for a tau_A that was not declared"
         )
+    source = declared_source_state(declaration)
+    if source is None or len(source) != 4:
+        raise HonestModelError(
+            "the honest channel acts on the transmitted half of the declared "
+            "source-replacement state, so this provider needs a certificate that "
+            "states it as one matrix on two qubits (form: pure); this "
+            "declaration carries none"
+        )
+    state = depolarized_state(source, qber)
+    marginal = partial_trace_second(state, declaration.alice_dim, declaration.q_dim)
     if not equal(marginal, declaration.alice_marginal):
         raise HonestModelError(
             "the A-marginal of the honest state is not the declared tau_A. Such "
@@ -178,6 +195,7 @@ def _checked_declaration(declaration: CandidateDeclaration, state: Matrix) -> No
             "reachable by no feasible state and an acceptance set built around "
             "it would be unreachable (meat-core Remark rem:hlow-range)"
         )
+    return state
 
 
 def honest_distribution(
@@ -192,13 +210,13 @@ def honest_distribution(
     Raises:
         HonestModelError: if ``qber`` is outside ``[0, 1/2)`` or is not an exact
             rational; if the declaration is not a two-qubit source-replacement
-            one, so that the honest state does not live on its ``A (x) Q``; or
-            if the emitted ``tau_A`` is not the marginal of the honest state, in
+            one that states its source state as one matrix, so that the honest
+            state does not live on its ``A (x) Q``; or if the emitted
+            ``tau_A`` is not the marginal of the honest state, in
             which case the state is outside Eq. ``eq:feas``'s feasible set and
             the distribution it induces is reachable by no feasible state.
     """
-    state = depolarized_state(qber)
-    _checked_declaration(declaration, state)
+    state = _checked_state(declaration, qber)
     statistics = phi_distribution(declaration, state)
     if statistics.total != 1:
         # thm:measurements-and-statistics (iv) makes it one
@@ -288,8 +306,7 @@ def raw_joint_distribution(
         HonestModelError: on the same three grounds
             :func:`honest_distribution` refuses on.
     """
-    state = depolarized_state(qber)
-    _checked_declaration(declaration, state)
+    state = _checked_state(declaration, qber)
     return joint_distribution(declaration, state)
 
 
@@ -327,10 +344,13 @@ def honest_provider(qber: Fraction) -> HonestProvider:
 class DepolarizedBellPair:
     """The library entry: a trusted qubit source and a declared qubit POVM.
 
+    The name is the packaged instance's, whose declared source state is a Bell
+    pair; the model depolarizes whichever qubit-pair state is declared.
+
     PRECONDITIONS: a trusted source with ``d_A = 2`` and one
     ``declared_povm`` station of dimension 2. The model's own checks on the
     emitted declaration (``d_A * d_Q = 4``, the declared marginal) stay where
-    they are, in :func:`_checked_declaration`.
+    they are, in :func:`_checked_state`.
     """
 
     name: ClassVar[str] = "depolarized_bell_pair"

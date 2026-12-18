@@ -337,7 +337,7 @@ map carries.
 | `\hup` | $h^{\uparrow}_{\alpha}$ | Single-round MEAT rate (up variant) | **SECURITY-CRITICAL — §4** |
 | `\hqkd` | $h^{\uparrow,\mathrm{QKD}}_{\alpha}$ | Single-round QKD rate — carries the $\uparrow$ arrow | **SECURITY-CRITICAL — §4** |
 | `\hlow` | $\underline{h}_{\alpha}$ | Computable relaxation: lower bound on $h^{\uparrow,\mathrm{QKD}}_{\alpha}$; written `h_low` in plain text | **SECURITY-CRITICAL — §4.** Range $[0,+\infty]$ (meat-core `prop:value-range`); $+\infty$ is propagated and never clamped (meat-core `req:infinite-value`). It is the **quantity**, not either number a run computes — see §4.5 |
-| `\hlb` | $\underline{h}^{\mathrm{FO}}_{\alpha}$ | First-order lower bound on $\underline{h}_{\alpha}$: the maximum over iterates of the linearization of the objective, with lower bounds on its two linear minima | **SECURITY-CRITICAL — §4.5.** The `first-order` tier of `foundations/def:tiers`, and the headline key rate of a run that does not reach the `certified` tier ($\underline{h}^{\mathrm{cert}}_{\alpha}$, §3.15). May be negative or $-\infty$ before reporting; what is reported is $\max\{0,\underline{h}^{\mathrm{FO}}_{\alpha}\}$, flagged |
+| `\hlb` | $\underline{h}^{\mathrm{FO}}_{\alpha}$ | First-order lower bound on $\underline{h}_{\alpha}$: the maximum over iterates of the linearization of the objective, with lower bounds on its two linear minima | **SECURITY-CRITICAL — §4.5.** As a run evaluates it in binary64, the floating-point bound (`float_bound`) of `foundations/def:tiers`, and the headline key rate of a run that does not reach the reliable bound ($\underline{h}^{\mathrm{cert}}_{\alpha}$, §3.15). May be negative or $-\infty$ before reporting; what is reported is $\max\{0,\underline{h}^{\mathrm{FO}}_{\alpha}\}$, flagged |
 | `\tnum` | $\tau_{\mathrm{num}}$ | The instance's one declared numerical tolerance: the ceiling on the pre-snap defect an instance may repair in what it declares — a declared block whose measured defect (Hermiticity, positivity, completeness, column-stochasticity, a probability sum) exceeds it is a modelling error and is refused (a probability vector prepared from numerical inputs is admitted by the input preparation's rule instead, foundations Req. `req:declared-tolerance`); one within it is snapped onto an exactly admissible family and the snap is recorded with the defect it corrected | Defined in `foundations/def:tolerance`, with its use in `foundations/req:declared-tolerance`. **It is not the number a predicate is decided at.** No module takes a tolerance input, and no predicate on declared data is decided at a window (`foundations/req:consumer-decides-exactly`): a consumer decides exactly on the declared dyadic numbers and refuses, and the reason no tolerance can be accepted where the entropic step reads a declaration is `meat-core/prop:optol-nobound`. **Disclosed near-collision:** $\tau$ with subscript $A$ is the declared marginal of §3.3 and has nothing to do with this; bare $\tau$ is reserved and used for neither. Prose and code call this "the declared tolerance $\tau$" only where no marginal is in scope. It has no default: a run that does not declare it is refused |
 | — | $W_{\tau}$, $A_0$ | Fixed-marginal Choi factor $W_{\tau}=\tau_A^{1/2}\iota\in\mathcal{L}(A_0,A)$ and the Choi input register $A_0$, which the declared isometry $\iota$ maps into $A$ onto a support frame containing $\operatorname{supp}\tau_A$: $\operatorname{rank}\tau_A\le d_{A_0}\le d_A$, $\operatorname{ran}W_{\tau}=\operatorname{supp}\tau_A$, and $\iota$ identifies $A_0$ with $\operatorname{supp}\tau_A$ only on a tight frame. Trusted-source mode only | meat-core `def:support-frame`, `lem:choi-marginal`, `thm:choi` |
 | — | $J$, $J_s$ | Choi variable and its sector blocks | $J_s\in\mathrm{Pos}(A_0 Q_s)$, $\sum_s\mathrm{tr}_{Q_s}J_s=\mathds{1}_{A_0}$; input factor $A_0$ **first** |
@@ -607,10 +607,10 @@ to §3.13, no row is a part A entry.
 | $\Sigma$ (`receiver`) | A **mode subset** $\Sigma\subseteq\mathbb{M}$, the support of a local element and the index of $E_{\Sigma}$, $G_{\Sigma}$ (`receiver/def:embed`; $\Sigma_e$ in `receiver/def:graph`). In $A_{\Sigma}\coloneqq A_{[K]}$ (`receiver/def:gram`) the subscript is a fixed label for the sum of all port Grams, not a mode subset |
 | $V$ (`receiver`) | The **vertical polarisation**, $\pi\in\{H,V\}$ (`receiver/def:modes`; `\Dset`, §3.7). The **measurement isometry** of a receiver (`receiver/def:physmodel`, Eq. `eq:measisometry`). The **vertex set** of a declared element graph $(V,E)$ (`receiver/def:graph`). The subscripted isometries of §3.4 ($V_{\mathrm{msm}}$, $V_{\mathrm{ann}}$, …) are meat-core's and always carry their subscript |
 
-### 3.15 Enclosures and the certified tier
+### 3.15 Enclosures and the reliable bound
 
-The symbols of the certified tier (`foundations/def:tiers` (iii)): the
-enclosure bounds of `foundations`, the certified number of
+The symbols of the reliable bound (`foundations/def:tiers` (iii)): the
+enclosure bounds of `foundations`, the certified bound of
 `meat-core/frank-wolfe`, and the receiver's rigorously evaluated weight. As in
 §3.10 to §3.14, no row is a part A entry.
 
@@ -621,7 +621,7 @@ enclosure bounds of `foundations`, the certified number of
 | — | $(\mathbb{O};\mathbb{O}_1,\dots,\mathbb{O}_K;\Omega)$ | A port dilation: an isometry $\Omega$ from the input modes into a mode set $\mathbb{O}$ with port subsets $\mathbb{O}_k$, $\Omega^{\dagger}\Omega=\mathbb{1}$, whose compressions are the port Grams | `receiver/def:port-dilation`; the columns $c_m$ of a block through it, `receiver/thm:factor-blocks`; per catalogue entry, `receiver/component-catalogue/lem:catalogue-dilations` |
 | — | $f^{[1]}(x,y)$ | The first divided difference of $f$, $(f(x)-f(y))/(x-y)$, and $f'(x)$ at $x=y$ | `meat-core/lem:dk`, `foundations/lem:matrix-function-perturbation` |
 | — | $\mathrm{D}_P[H]$ | The divided-difference map of $x\mapsto x^{p}$, $0<p<1$, at a positive definite $P$: $\sum_{a,b}f^{[1]}(\mu_a,\mu_b)\Pi_aH\Pi_b$ | `foundations/lem:matrix-function-perturbation` (iii). It is the sum of `meat-core/lem:dk` Eq. `eq:dk` for $f=x^p$; $J_p$ and $c_p=1/J_p$ are local to that lemma |
-| — | $\underline{h}^{\mathrm{cert}}_{\alpha}$ | The certified number: the largest of finitely many certified brackets $b^{\mathrm A}_t+b^{\mathrm F}_t$ | **SECURITY-CRITICAL — §4.5 applies to it.** `meat-core/frank-wolfe/cor:certified-keylength` (Eq. `eq:hcert`). A lower bound on $\underline{h}_{\alpha}$ **of the declaration it is formed on**; the `certified` tier of `foundations/def:tiers` and the headline key rate where `req:certified-evaluation` reports it at that tier |
+| — | $\underline{h}^{\mathrm{cert}}_{\alpha}$ | The certified bound: the largest of finitely many certified brackets $b^{\mathrm A}_t+b^{\mathrm F}_t$ | **SECURITY-CRITICAL — §4.5 applies to it.** `meat-core/frank-wolfe/cor:certified-keylength` (Eq. `eq:hcert`). A lower bound on $\underline{h}_{\alpha}$ **of the declaration it is formed on**; the reliable bound (`enclosed_bound`) of `foundations/def:tiers` and the headline key rate where `req:certified-evaluation` reports it at that tier |
 | — | $\check\gamma$, $\check\beta_k$, $\check c$, $\check d_k$ | Enclosed bound data of a setting: reals bounding its bound data on the conservative side, $\check\gamma\le\gamma$, $\check\beta_k\ge\beta_k$, $\check c\le c$, $\check d_k\ge d_k$, within $[0,1]$ | `receiver/def:enclosed-weight` (i). The check accent always marks the conservative enclosure, never an estimate |
 | — | $\check\beta$, $\check T_m$, $\underline{\check\beta}_{N,m}$ | The bound function, tail and window-and-tail value formed from enclosed bound data | `receiver/def:enclosed-weight` (i); each is at most its exact counterpart (`receiver/thm:enclosed-weight` (ii)) |
 | — | $w(n)$, $\check\ell(n)$ | Rigorous window bounds, $w(n)\le\beta^{\ast(t)}(n)$, and $\check\ell(n)=\max\{\check\beta(n),w(n)\}$ | `receiver/def:enclosed-weight` (ii), Eq. `eq:enclosed-ell` |
@@ -697,7 +697,7 @@ makes the imported theorem **false**. Rules:
 ### 4.5 `\hlb` is the first-order lower bound — and is not `\hlow`
 
 The three tiers of the assurance ladder are `foundations/def:tiers`:
-estimate, first-order and certified.
+estimate, floating-point bound and reliable bound, disjoint.
 
 $$\underline{h}^{\mathrm{FO}}_{\alpha} \;\leq\; \underline{h}_{\alpha}
   \;\leq\; h^{\uparrow,\mathrm{QKD}}_{\alpha}$$
@@ -723,8 +723,9 @@ $$\underline{h}^{\mathrm{FO}}_{\alpha} \;\leq\; \underline{h}_{\alpha}
    bound on $\underline{h}_{\alpha}$ in exact arithmetic **given lower bounds
    on its two linear minima**, which the owning contract forms without trusting
    the oracle (`meat-core/frank-wolfe/lem:feasible-side-dual`); it is not a
-   certificate, its objective and gradient being evaluated in binary64.
-4. $\underline{h}^{\mathrm{cert}}_{\alpha}$ is the **certified number**: the
+   certificate, its objective and gradient being evaluated in binary64, and
+   as a run reports it, it is the floating-point bound.
+4. $\underline{h}^{\mathrm{cert}}_{\alpha}$ is the **certified bound**: the
    same bound formed again at a run's final points from enclosures of the
    gradient, every step from the declaration's data exact or rigorously
    enclosed (`meat-core/frank-wolfe/cor:certified-keylength`,

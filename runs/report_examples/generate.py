@@ -130,7 +130,7 @@ EB_DOCUMENT_SOLVER: Final[SolverSettings] = SolverSettings(
 #: is still negative at five steps: twenty iterations. Measured on the
 #: receiver's rigorous weight: ``decoy_bb84``
 #: gives 0 at five, ten and fifteen steps (h_lb -0.19 at fifteen) and
-#: 4,110,454 at twenty (h_lb 0.041, about 13 s), every run certified.
+#: 4,110,454 at twenty (h_lb 0.041, about 13 s), every run at ``enclosed_bound``.
 PM_LONG_SOLVER: Final[SolverSettings] = SolverSettings(
     method="fw", max_iterations=20
 )

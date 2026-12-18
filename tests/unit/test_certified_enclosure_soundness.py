@@ -1,4 +1,4 @@
-"""Soundness clauses of the certified tier's enclosures, each pinned against a mutant.
+"""Soundness clauses of the enclosed_bound tier's enclosures, each against a mutant.
 
 Each test pins one clause that a mutant of the code would otherwise survive in
 every other tier:

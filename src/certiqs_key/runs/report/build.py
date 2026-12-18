@@ -21,9 +21,13 @@ WHAT IT REFUSES. The record shapes of
 :data:`SUPPORTED_RECORD_SCHEMA_VERSIONS` are read; any other raises
 :class:`ReportInputError` with ``reason = record_schema_version`` (no
 conversion of old records, PRINCIPLES.md section 9: re-run the configuration at
-``/payload/config``). Several shapes are read so that the reports of
-records already written keep building. A sweep of records of
-different instances raises ``mixed_instances``.
+``/payload/config``). Since record schema 0.47.0 that is the current shape
+alone: 0.47.0 renamed the tier values a record carries (``reported_tier``,
+``bound_tier``, ``model_pass_exponent_tier``: the middle and the top tier
+became the identifiers ``float_bound`` and ``enclosed_bound``)
+and the reason codes that name them, and an older record is retired rather
+than read with a mapping (``foundations/tier-rename``), so it is re-run. A
+sweep of records of different instances raises ``mixed_instances``.
 
 NO SUM OF ε. Neither report adds ε over executions or over sweep points. The
 security parameter bounds one execution; the per-execution note cites
@@ -48,6 +52,7 @@ from certiqs_key.domain.claim_closure import (
     ClaimClosureError,
     closure_table,
 )
+from certiqs_key.foundations.assurance import Assurance
 from certiqs_key.runs.errors import RunError
 from certiqs_key.runs.report import explain
 from certiqs_key.runs.report.checks import CHECKS, stage_index
@@ -134,48 +139,18 @@ __all__ = [
 
 #: The report object's own shape version; bumped when ``report.schema.json``
 #: is, which describes every field of the report and of the sweep report.
-REPORT_SCHEMA_VERSION: Final[str] = "0.36.0"
+REPORT_SCHEMA_VERSION: Final[str] = "0.37.0"
 #: The record schema version this builder is written against, the newest of
 #: :data:`SUPPORTED_RECORD_SCHEMA_VERSIONS`. A constant of its own and not an
 #: import of ``runs/record.py``'s ``RECORD_SCHEMA_VERSION``, so that the next
 #: bump of the record cannot pass through the builder unread:
 #: ``tests/unit/test_report_build.py`` holds the two equal.
-SUPPORTED_RECORD_SCHEMA_VERSION: Final[str] = "0.46.0"
+SUPPORTED_RECORD_SCHEMA_VERSION: Final[str] = "0.47.0"
 
-#: EVERY RECORD SHAPE THIS BUILDER READS. A field that a record of an older
-#: shape lacks is read as absent, and the report says so or omits the section
-#: that reads it (no document and nothing user-declared, no measurement
-#: snaps, no alpha search, no acceptance intervals, no statistics check, no
-#: certified tier); a field an older shape names under another key or in
-#: another form is read in that form; its assumption manifest is listed as
-#: the record lists it.
+#: EVERY RECORD SHAPE THIS BUILDER READS: the current one alone. The records
+#: before 0.47.0 carry the tier values the tier rename retired and are refused
+#: (the module docstring's WHAT IT REFUSES), not mapped.
 SUPPORTED_RECORD_SCHEMA_VERSIONS: Final[tuple[str, ...]] = (
-    "0.20.0",
-    "0.21.0",
-    "0.22.0",
-    "0.23.0",
-    "0.24.0",
-    "0.25.0",
-    "0.26.0",
-    "0.27.0",
-    "0.28.0",
-    "0.29.0",
-    "0.30.0",
-    "0.31.0",
-    "0.32.0",
-    "0.33.0",
-    "0.34.0",
-    "0.35.0",
-    "0.36.0",
-    "0.37.0",
-    "0.38.0",
-    "0.39.0",
-    "0.40.0",
-    "0.41.0",
-    "0.42.0",
-    "0.43.0",
-    "0.44.0",
-    "0.45.0",
     SUPPORTED_RECORD_SCHEMA_VERSION,
 )
 
@@ -405,7 +380,7 @@ def _check_record(record: object) -> Mapping[str, Any]:
             "configuration (/payload/config) to obtain a current record",
         )
     canonical = _canonical_record(record)
-    _check_shape(canonical["payload"], str(version))
+    _check_shape(canonical["payload"])
     return canonical
 
 
@@ -431,7 +406,7 @@ def _canonical_record(record: Mapping[str, Any]) -> dict[str, Any]:
     return canonical
 
 
-def _check_shape(payload: Mapping[str, Any], version: str) -> None:
+def _check_shape(payload: Mapping[str, Any]) -> None:
     """Refuse a truncated or malformed record before anything reads it.
 
     The blocks the report reads must have the types the record writes: a
@@ -451,9 +426,9 @@ def _check_shape(payload: Mapping[str, Any], version: str) -> None:
         raise refuse("payload.config.parameters is missing or not an object")
     if not isinstance(payload.get("stages", {}), Mapping):
         raise refuse("payload.stages is not an object")
-    if version != "0.20.0" and "protocol_document" not in payload:
-        # 0.21.0 writes the key on every record, null off the document route.
-        raise refuse("payload.protocol_document is missing (record 0.21.0)")
+    if "protocol_document" not in payload:
+        # Every record writes the key, null off the document route.
+        raise refuse("payload.protocol_document is missing")
     document = payload.get("protocol_document")
     if document is not None:
         if not isinstance(document, Mapping):
@@ -622,14 +597,10 @@ def _group_category(entry: AssumptionEntry, trusted: bool | None) -> str | None:
 
     NO SOURCE GROUP UNLESS THE SOURCE IS TRUSTED: on an untrusted run
     nothing is "your source", and the current engine engages no source premise there
-    (guard G2, ``tests/unit/test_role_guards.py``); an older record's source
-    premise of such a run (A-ENS, A-ALICE-MEAS, the sender's laboratory
-    premise) is grouped with the protocol's structure. An older record's
-    per-party laboratory premise (:data:`explain.RETIRED_LABORATORY_KEYS`) is
-    grouped with the laboratories, as A-LAB is.
+    (guard G2, ``tests/unit/test_role_guards.py``); a source premise of such a
+    run (A-ENS, A-ALICE-MEAS, the sender's laboratory premise) is grouped with
+    the protocol's structure.
     """
-    if entry["machine_key"] in explain.RETIRED_LABORATORY_KEYS:
-        return "laboratory"
     if entry["category"] == "source" and trusted is False:
         return "protocol-structure"
     return entry["category"]
@@ -763,8 +734,8 @@ def _user_declared(payload: Mapping[str, Any]) -> list[UserDeclared]:
     """Return the protocol document's user-declared premises, as the record holds them.
 
     Copied, never worded here: each item's ``text`` is the document layer's
-    sentence in the record. Empty off the document route and on a 0.20.0
-    record, which has no ``protocol_document``.
+    sentence in the record. Empty off the document route, where
+    ``protocol_document`` is null.
     """
     document = payload.get("protocol_document")
     if not isinstance(document, Mapping):
@@ -869,7 +840,7 @@ def _result(
         }
     rounds = key_rate.get("rounds", config.get("rounds"))
     certified = key_rate.get("certified")
-    on_tier = key_rate.get("reported_tier") == "certified" and isinstance(
+    on_tier = key_rate.get("reported_tier") == Assurance.ENCLOSED_BOUND and isinstance(
         certified, Mapping
     )
     certified_on = (
@@ -954,13 +925,11 @@ def _statistics_check(payload: Mapping[str, Any]) -> StatisticsCheck | None:
     From the record's ``statistics_consistency`` in its 0.46.0 shape
     (``meat-core/req:unreachable-acceptance-set`` (iv), (v)): the bound, the
     cap's exponent ``x`` with its tier and decision, ``tau`` and whether the
-    run was refused. ``None`` on a record that carries none, and on one
-    before 0.46.0, whose check refused by the share of the key length that
-    the requirement no longer has: its report says nothing of the check. The
-    per-order diagnostic ``n f`` is not read: the report does not show it.
+    run was refused. ``None`` on a record that carries none. The per-order
+    diagnostic ``n f`` is not read: the report does not show it.
     """
     block = payload.get("statistics_consistency")
-    if not isinstance(block, Mapping) or "min_model_pass_probability" not in block:
+    if not isinstance(block, Mapping):
         return None
     solve = block.get("solve") if isinstance(block.get("solve"), Mapping) else None
     return {
@@ -1197,7 +1166,7 @@ def _alpha_search(payload: Mapping[str, Any]) -> AlphaSearchDetail | None:
 
 #: The diagnostics, in the order shown. ``h_cert`` is the record's
 #: ``certified.certified_bound`` (record 0.33.0), shown before h_lb: on a run
-#: reported at the certified tier it is the number the key length is computed
+#: reported at the ``enclosed_bound`` tier it is the number the key length is computed
 #: from (foundations/req:tiers).
 _DIAGNOSTICS: Final[tuple[str, ...]] = (
     "h_low",
@@ -1731,12 +1700,15 @@ def _entropy(
 ) -> tuple[str, float] | None:
     """Return the per-round number the key length is computed from, with its symbol.
 
-    h_cert on a run reported at the certified tier, h_lb on a first-order
-    one (the record's diagnostics); ``None`` on any other run or where the
+    h_cert on a run reported at the ``enclosed_bound`` tier, h_lb on one at
+    ``float_bound`` (the record's diagnostics); ``None`` on any other run or where the
     record holds no such number.
     """
     tier = result["reported_tier"]
-    symbol = {"certified": "h_cert", "first-order": "h_lb"}.get(str(tier))
+    symbols: dict[str, str] = {
+        Assurance.ENCLOSED_BOUND: "h_cert", Assurance.FLOAT_BOUND: "h_lb",
+    }
+    symbol = symbols.get(str(tier))
     if symbol is None:
         return None
     value = numerics["diagnostics"].get(symbol)

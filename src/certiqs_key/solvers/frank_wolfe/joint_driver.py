@@ -491,7 +491,7 @@ def run_joint_frank_wolfe(
     """Run the driver from a feasible starting point.
 
     Returns the best point reached with its objective -- an ESTIMATE, which
-    bounds the program's value from above -- and the first-order number of
+    bounds the program's value from above -- and the first-order bound of
     ``eq:hlb``, reported as ``h_lb`` when the dropped set is empty and as
     ``h_lb_dropped`` when it is not (``cor:fo-dropped``, ``eq:hlb-dropped``).
 

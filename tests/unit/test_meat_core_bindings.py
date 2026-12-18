@@ -45,9 +45,9 @@ from tests.support.route_fixtures import ROUTES, docked, route_result
 
 from certiqs_key.domain.bindings import is_immutable, ledger_bindings_record
 from certiqs_key.domain.claim_closure import (
-    CERTIFIED_REFERENCE_ROOT,
-    CERTIFIED_ROOT,
     DROPPED_ROOT,
+    ENCLOSED_BOUND_REFERENCE_ROOT,
+    ENCLOSED_BOUND_ROOT,
     ESTIMATE_ROOT,
     FIRST_ORDER_ROOT,
     KEY_LENGTH_ROOT,
@@ -514,12 +514,12 @@ def test_the_result_names_the_root_of_every_number_it_reports() -> None:
 @pytest.mark.parametrize(
     ("dropped", "reference"), [(False, False), (True, False), (False, True)]
 )
-def test_a_certified_key_length_names_its_corollary(
+def test_an_enclosed_bound_key_length_names_its_corollary(
     dropped: bool, reference: bool
 ) -> None:
     """``req:certified-evaluation`` (vi): the corollary that licenses the length.
 
-    On every route a result reported at the certified tier names
+    On every route a result reported at the enclosed_bound tier names
     ``cor:certified-keylength`` beside the bound's root, and on the reference
     route ``cor:certified-keylength-reference`` beside it, with the full lists
     asserted.
@@ -529,35 +529,35 @@ def test_a_certified_key_length_names_its_corollary(
         dropped=dropped,
         key_length_reported=True,
         reference=reference,
-        certified=True,
+        enclosed_bound=True,
     )
-    assert CERTIFIED_ROOT in roots
+    assert ENCLOSED_BOUND_ROOT in roots
     bound = (
         REFERENCE_ROOT if reference else DROPPED_ROOT if dropped else FIRST_ORDER_ROOT
     )
-    companion = [CERTIFIED_REFERENCE_ROOT] if reference else []
-    assert roots == [bound, CERTIFIED_ROOT, *companion, KEY_LENGTH_ROOT]
-    # The certified tier is reported only with its key length.
+    companion = [ENCLOSED_BOUND_REFERENCE_ROOT] if reference else []
+    assert roots == [bound, ENCLOSED_BOUND_ROOT, *companion, KEY_LENGTH_ROOT]
+    # The enclosed_bound tier is reported only with its key length.
     with pytest.raises(ValueError, match="only with its key length"):
         result_claim_roots(
             bound_reported=True,
             dropped=dropped,
             key_length_reported=False,
             reference=reference,
-            certified=True,
+            enclosed_bound=True,
         )
 
 
 @pytest.mark.parametrize("bound", [FIRST_ORDER_ROOT, DROPPED_ROOT, REFERENCE_ROOT])
-def test_the_certified_roots_add_no_premise_to_the_first_order_length(
+def test_the_enclosed_bound_roots_add_no_premise_to_the_first_order_length(
     bound: str,
 ) -> None:
     """Why the rule above names the certified roots unconditionally.
 
     The companion case is split off (``lem:certified-bracket-enclosed``,
     ``cor:certified-keylength-reference``), so the
-    closure of ``cor:certified-keylength`` is that of the first-order key
-    length, within every bound root's closure with ``cor:keylength-bound``'s,
+    closure of ``cor:certified-keylength`` is that of the key length from h_lb,
+    within every bound root's closure with ``cor:keylength-bound``'s,
     and the reference corollary's is within ``cor:fo-reference``'s. A root
     that added a premise would put in a run's closure what no module of its
     route emits, which the run tier reports as a discrepancy. A corollary that
@@ -567,9 +567,10 @@ def test_the_certified_roots_add_no_premise_to_the_first_order_length(
     premises = set(claim_closure(bound)["assumptions"]) | set(
         claim_closure(KEY_LENGTH_ROOT)["assumptions"]
     )
-    assert set(claim_closure(CERTIFIED_ROOT)["assumptions"]) <= premises
+    assert set(claim_closure(ENCLOSED_BOUND_ROOT)["assumptions"]) <= premises
     if bound == REFERENCE_ROOT:
-        assert set(claim_closure(CERTIFIED_REFERENCE_ROOT)["assumptions"]) <= premises
+        reference_premises = claim_closure(ENCLOSED_BOUND_REFERENCE_ROOT)["assumptions"]
+        assert set(reference_premises) <= premises
 
 
 def test_a_run_reporting_only_the_estimate_emits_no_row() -> None:

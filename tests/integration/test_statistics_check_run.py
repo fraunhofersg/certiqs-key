@@ -127,7 +127,7 @@ def test_a_supplied_law_no_state_produces_is_refused_as_a_whole(
     assert check is not None and check.scope.checked
     bound = check.bound
     assert bound is not None and bound.bound is not None and bound.bound > 0
-    assert bound.alpha_0 == 1.5 and bound.tier == "certified"
+    assert bound.alpha_0 == 1.5 and bound.tier == "enclosed_bound"
     # Item (iv): one decision, before any order: no order was evaluated.
     assert check.cap is not None and check.refused and check.orders == ()
     assert check.cap.exponent == ROUNDS * bound.bound / 3
@@ -141,7 +141,7 @@ def test_a_supplied_law_no_state_produces_is_refused_as_a_whole(
     assert block["refused"] is True and block["model_pass_decision"] == "exact"
     # Item (v): x with the tier of b, never above n times the recorded lower
     # bound on D_min (both rounded down from the same exact number).
-    assert block["model_pass_exponent_tier"] == "certified"
+    assert block["model_pass_exponent_tier"] == "enclosed_bound"
     assert 1 <= block["model_pass_exponent_bits"] <= (
         block["rounds"] * block["solve"]["dmin_lower_bound"] * (1 + 1e-12)
     )
@@ -520,7 +520,7 @@ def test_the_checks_solve_returns_under_every_method_on_a_reachable_table(
     sign of every computed objective is rounding's. Whatever it is, the
     check's solve returns a bound with its tier (item (ii): formed whatever
     the sign of its estimate), not positive on a reachable table, or a
-    withdrawn first-order number; never an exception and never a solve left
+    withdrawn first-order bound; never an exception and never a solve left
     incomplete.
     """
     from certiqs_key.solvers.frank_wolfe.keyrate import (

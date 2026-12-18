@@ -146,7 +146,7 @@
    "status": "accepted",
    "summary": "The implementation applies the acceptance test and the verification abort, sends no message beyond the model's, outputs the model's key or nothing, uses no key before the execution ends and aborts on an authentication failure. It ties the analysed protocol to the one that runs.",
    "title": "The implementation runs the analysed post-processing",
-   "user_statement": "Your implementation runs exactly the analysed post-processing. It aborts unless the acceptance statistics lie in the declared acceptance set; after the rounds it sends no public message other than the error-correction transcript of at most λ_EC bits and its seed, the verification seed, hash and result, the privacy-amplification hash choice and the closing accept or abort decisions; it aborts when verification fails or a message fails authentication (an auth-abort); it outputs the analysed ℓ-bit key, or nothing. No part of the key is used before the execution has ended: the key holder, having sent its final decision, waits until the partner has received it or an auth-abort in its place, and the partner until one of these has arrived. Interactive error correction, a resent syndrome or early key use violate this. Tightening 2ε_auth to ε_auth under this timing is an open question.",
+   "user_statement": "Your implementation runs exactly the analysed post-processing. It aborts unless the acceptance statistics lie in the declared acceptance set; after the rounds its only public messages are the error-correction transcript, padded to exactly λ_EC bits in every run, its seed, the verification seed, hash and result, the privacy-amplification hash choice and the closing accept/abort decisions; it aborts when verification fails, and a party that receives an auth-abort aborts; it outputs the analysed ℓ-bit key, or nothing. No part of the key is used before the execution has ended: the key holder, having sent its final decision, waits until the partner has received it or an auth-abort in its place, and the partner until one of these has arrived. Interactive error correction, a resent syndrome or early key use violate this. Tightening 2ε_auth to ε_auth under this timing is open.",
    "verification": "never",
    "verification_sentence": "The engine does not verify this assumption; a run that rests on it records it as unverified."
   },
@@ -1078,7 +1078,7 @@
    "status": "accepted",
    "summary": "The implementation applies the acceptance test and the verification abort, sends no message beyond the model's, outputs the model's key or nothing, uses no key before the execution ends and aborts on an authentication failure. It ties the analysed protocol to the one that runs.",
    "title": "The implementation runs the analysed post-processing",
-   "user_statement": "Your implementation runs exactly the analysed post-processing. It aborts unless the acceptance statistics lie in the declared acceptance set; after the rounds it sends no public message other than the error-correction transcript of at most λ_EC bits and its seed, the verification seed, hash and result, the privacy-amplification hash choice and the closing accept or abort decisions; it aborts when verification fails or a message fails authentication (an auth-abort); it outputs the analysed ℓ-bit key, or nothing. No part of the key is used before the execution has ended: the key holder, having sent its final decision, waits until the partner has received it or an auth-abort in its place, and the partner until one of these has arrived. Interactive error correction, a resent syndrome or early key use violate this. Tightening 2ε_auth to ε_auth under this timing is an open question."
+   "user_statement": "Your implementation runs exactly the analysed post-processing. It aborts unless the acceptance statistics lie in the declared acceptance set; after the rounds its only public messages are the error-correction transcript, padded to exactly λ_EC bits in every run, its seed, the verification seed, hash and result, the privacy-amplification hash choice and the closing accept/abort decisions; it aborts when verification fails, and a party that receives an auth-abort aborts; it outputs the analysed ℓ-bit key, or nothing. No part of the key is used before the execution has ended: the key holder, having sent its final decision, waits until the partner has received it or an auth-abort in its place, and the partner until one of these has arrived. Interactive error correction, a resent syndrome or early key use violate this. Tightening 2ε_auth to ε_auth under this timing is open."
   },
   "meat-core/ass:eve-dim": {
    "contract": {
@@ -1182,7 +1182,7 @@
    "status": "implemented",
    "summary": "Secrecy and correctness compose to (ε_PA + ε_EV)-security with honest authentication; over an authentication scheme within ε_auth that consumes k_auth bits of pre-shared key, the protocol is (ε_PA + ε_EV + 2ε_auth)-secure; when both parties output a key, its net key gain is ℓ − k_auth bits.",
    "title": "Security of the protocol and its net key",
-   "user_statement": "A run either aborts or outputs a key of ℓ bits that is a perfect key up to the security parameter ε: identical for both parties, uniform and independent of all the attacker holds, public messages included. One party may abort while the other gets a key. No test, whatever the attacker knows, tells the run's output from an ideal protocol's with advantage above ε = ε_PA + ε_EV + 2ε_auth. It holds against every attack, of any memory, if every premise in the run record holds, [[A-AUTH]], [[A-CONFORM]] and [[A-FIXED]] included. A first-order run also needs its bound to hold, computed h_lb ≤ h_low, which no premise covers ([[meat-core/frank-wolfe/rem:fo-arithmetic]]). ε averages over aborted runs too. The criterion is composable. Separate executions provably add ε ([[meat-core/cor:separate-executions]]). Not every later use of the key is covered ([[meat-core/rem:repeated-executions]]). A run where both get a key nets ℓ − k_auth bits; an abort uses up to k_auth. Abort rates: [[meat-core/rem:completeness-scope]]."
+   "user_statement": "A run either aborts or outputs a key of ℓ bits that is a perfect key up to the security parameter ε: identical for both parties, uniform and independent of all the attacker holds, public messages included. One party may abort while the other gets a key. No test, whatever the attacker knows, tells the run's output from an ideal protocol's with advantage above ε = ε_PA + ε_EV + 2ε_auth. It holds against every attack, of any memory, if every premise in the run record holds, [[A-AUTH]], [[A-CONFORM]] and [[A-FIXED]] included. A run at the floating-point bound also needs its computed h_lb ≤ h_low, which no premise covers ([[meat-core/frank-wolfe/rem:fo-arithmetic]]). ε averages over aborted runs too. The criterion is composable. Separate executions provably add ε ([[meat-core/cor:separate-executions]]). Not every later use of the key is covered ([[meat-core/rem:repeated-executions]]). A run where both get a key nets ℓ − k_auth bits; an abort uses up to k_auth. Abort rates: [[meat-core/rem:completeness-scope]]."
   },
   "meat-core/cor:keylength-bound": {
    "contract": {
@@ -1273,7 +1273,7 @@
    "status": "implemented",
    "summary": "The largest bracket formed by [[meat-core/frank-wolfe/lem:certified-bracket]] over finitely many points is a first-order bound of [[meat-core/frank-wolfe/thm:firstorder]], so it is at most the value of the declaration it is formed on and gives that declaration's fixed-length key length exactly as h_lb does.",
    "title": "Key length from the certified bracket",
-   "user_statement": "The certified key rate is the best of a few brackets, each formed from enclosures of the gradient at a point the search found, with every arithmetic step from the declaration's data exact or rigorously enclosed. It is a lower bound on the minimum h_low of the declaration it is formed on, and the key length built from it is secret and correct under the same premises as the first-order key length: the declaration's modelling premises remain, but no premise about how a number was computed is added, the key length itself being computed exactly, its one logarithm enclosed until the integer part is decided. It is not a bound on any other declaration, so a run formed on the snapped declaration still rests where its record says on the premise that the device measures the snapped family."
+   "user_statement": "The certified bound, reported as the reliable bound, is the best of a few brackets, each formed from enclosures of the gradient at a point the search found, with every arithmetic step from the declaration's data exact or rigorously enclosed. It is a lower bound on the minimum h_low of the declaration it is formed on, and the key length built from it is secret and correct under the same premises as the key length from the first-order bound: the declaration's modelling premises remain, but no premise about how a number was computed is added, the key length itself being computed exactly, its one logarithm enclosed until the integer part is decided. It is not a bound on any other declaration, so a run formed on the snapped declaration still rests where its record says on the premise that the device measures the snapped family."
   },
   "meat-core/frank-wolfe/cor:certified-keylength-reference": {
    "contract": {
@@ -1362,9 +1362,9 @@
    "kind": "rem",
    "kind_word": "Remark",
    "status": "accepted",
-   "summary": "A certified number rests on the claims, the modelling premises of its declaration and the correctness of the code, its ball-arithmetic library included, and on no premise about arithmetic. It does not reach data computed before the declaration; a receiver weight in floating point withholds it.",
-   "title": "What a certified number rests on",
-   "user_statement": "Certified means that every number between the declaration and the key rate was computed exactly or with a rigorous bound on its rounding. It does not mean that the declaration describes your devices: the source, receiver and laboratory premises in the report still apply, and a number formed on the snapped measurement rests where the record says on the device measuring it. Nor is the software assumed correct by a premise: its correctness, its interval-arithmetic library included, is checked by review and tests. Ideal analysers with irrational projector entries (at pi/8, say) certify on your model where the receiver gives their elements in factor form; otherwise, as for some lossy multi-photon receivers, the rate can be certified on the snapped measurement, resting there on that premise, unless the run sets strict_snaps. A floating-point multiclick weight keeps the first-order number."
+   "summary": "A reliable bound rests on the claims, the modelling premises of its declaration and the correctness of the code, its ball-arithmetic library included, and on no premise about arithmetic. It does not reach data computed before the declaration; a receiver weight in floating point withholds it.",
+   "title": "What a reliable bound rests on",
+   "user_statement": "A reliable bound means every number between the declaration and the key rate was computed exactly or with a rigorous bound on its rounding. It does not mean that the declaration describes your devices: the source, receiver and laboratory premises in the report still apply, and a number formed on the snapped measurement rests where the record says on the device measuring it. Nor is the software assumed correct by a premise: its correctness, its interval-arithmetic library included, is checked by review and tests. Ideal analysers with irrational projector entries (at pi/8, say) certify on your model where the receiver gives their elements in factor form; otherwise, as for some lossy multi-photon receivers, the rate can be certified on the snapped measurement, resting there on that premise, unless the run sets strict_snaps. A floating-point multiclick weight keeps the floating-point bound."
   },
   "meat-core/frank-wolfe/rem:fo-arithmetic": {
    "contract": {
@@ -1401,7 +1401,7 @@
    "kind": "req",
    "kind_word": "Requirement",
    "status": "implemented",
-   "summary": "Where a reference companion is admitted, the run's first-order number is the best bracket on the companion at the best points of the snapped search and of a short search continued on the companion from them, each assessed by the usual gate; the snapped bound is recorded as a diagnostic only.",
+   "summary": "Where a reference companion is admitted, the run's floating-point bound is the best bracket on the companion at the best points of the snapped search and of a short search continued on the companion from them, each assessed by the usual gate; the snapped bound is recorded as a diagnostic only.",
    "title": "The first-order bound evaluated on the reference companion",
    "user_statement": null
   },
@@ -1414,9 +1414,9 @@
    "kind": "req",
    "kind_word": "Requirement",
    "status": "implemented",
-   "summary": "The engine forms the bracket again at the final points, every step exact or rigorously enclosed, and reports the best at the certified tier; if a companion certifies none, on the searched declaration under [[A-SNAP]] unless strict_snaps is set. Else the first-order number stays, or a strict run refuses.",
+   "summary": "The engine re-forms the bracket at the final points, every step exact or rigorously enclosed, and reports the best as the reliable bound; if a companion certifies none, on the searched declaration under [[A-SNAP]] unless strict_snaps is set. Else the floating-point bound stays, or a strict run refuses.",
    "title": "The certified evaluation of the first-order bound",
-   "user_statement": "After the search, the engine recomputes the bound at the few points the reported number came from, in an arithmetic that encloses every rounding, from the declaration's data. Where that succeeds at some point, the key rate is certified: no step between the declaration and the number rests on floating-point arithmetic being accurate enough. Where it fails on the model the engine holds of your device, it is tried again on the moved measurement the search ran on, unless the run sets strict_snaps; a rate certified there is reported as certified, and the report names the premise that your device performs the moved measurement on the blocks concerned ([[A-SNAP]]). Where both fail, for instance because a detector element has a rank no enclosure fixes or a multiclick weight was computed in floating point, the report keeps the first-order number and says why; a strict run is refused instead."
+   "user_statement": "After the search, the engine recomputes the bound at the few points the reported number came from, in an arithmetic that encloses every rounding, from the declaration's data. Where that succeeds at some point, the key rate is a reliable bound: no step between the declaration and the number rests on floating-point arithmetic being accurate enough. Where it fails on the model the engine holds of your device, it is tried again on the moved measurement the search ran on, unless the run sets strict_snaps; a rate certified there is a reliable bound, and the report names the premise that your device performs the moved measurement on the blocks concerned ([[A-SNAP]]). Where both fail, for instance because a detector element has a rank no enclosure fixes or a multiclick weight was computed in floating point, the report keeps the floating-point bound and says why; a strict run is refused instead."
   },
   "meat-core/frank-wolfe/req:first-order-withdrawal": {
    "contract": {
@@ -1466,7 +1466,7 @@
    "kind": "lem",
    "kind_word": "Lemma",
    "status": "accepted",
-   "summary": "In the fixed-length post-processing model the two parties accept with different keys with probability at most ε_EV, for every attack and every output length. It is the correctness half of the protocol's security.",
+   "summary": "In the fixed-length post-processing model, where authentication is honest, the two parties accept with different keys with probability at most ε_EV, for every attack and every output length. It is the correctness half of the protocol's security.",
    "title": "Correctness from error verification",
    "user_statement": "This is the correctness half of security. Before the key is formed, the key holder announces a ⌈log₂(1/ε_EV)⌉-bit hash of its raw key, computed with a hash function drawn at random independently of the raw keys, and the partner compares it with the hash of its own corrected copy; a mismatch aborts the run. Two different raw keys pass only through a hash collision, so the chance that both parties accept yet hold different keys is at most ε_EV, whatever the attacker does and whatever key length you choose. It needs a two-universal hash family ([[A-HASH]]), seeds independent of the raw keys ([[A-SEED]]) and an implementation that aborts as specified ([[A-CONFORM]]), and takes messages to arrive unaltered; [[meat-core/cor:composed-security]] adds real authentication. It does not promise that error correction succeeds, only that a failure is caught, except with probability ε_EV."
   },
@@ -1674,9 +1674,9 @@
    "kind": "req",
    "kind_word": "Requirement",
    "status": "implemented",
-   "summary": "On a checked run the engine bounds the penalty-only value once, before any order is evaluated, and records the cap on the probability that devices as declared pass the acceptance test, proven where b is certified. A run whose cap is at most a threshold, one half by default, is refused.",
+   "summary": "On a checked run the engine bounds the penalty-only value once, before any order is evaluated, and records the cap on the probability that devices as declared pass the acceptance test, proven where b is a certified bound. A run whose cap is at most a threshold, one half by default, is refused.",
    "title": "The check of the acceptance set against the feasible statistics",
-   "user_statement": "If you supply the honest statistics or declare a constraint, the engine checks, unless switched off, whether a state the declaration admits has statistics the test accepts. Once per run, before any key length is computed and with a bounded share of one evaluation's time, it bounds the mismatch from below; a short solve can leave a mismatch unproven. From a positive bound it forms a cap on the probability that devices behaving as the declaration says pass your acceptance test, proven where the bound is certified, and the record and report show that cap as a probability. Where the cap is at most one half (adjustable), the model's own devices would fail the test at least as often as pass it, and the run is refused with no key length. The record says whether the run was checked."
+   "user_statement": "If you supply the honest statistics or declare a constraint, the engine checks, unless switched off, whether a state the declaration admits has statistics the test accepts. Once per run, before any key length is computed and with a bounded share of one evaluation's time, it bounds the mismatch from below; a short solve can leave a mismatch unproven. From a positive bound it forms a cap on the probability that devices behaving as the declaration says pass your acceptance test, proven where the bound is a certified bound, and the record and report show that cap as a probability. Where the cap is at most one half (adjustable), the model's own devices would fail the test at least as often as pass it, and the run is refused with no key length. The record says whether the run was checked."
   },
   "meat-core/thm:choi": {
    "contract": {
@@ -2622,17 +2622,17 @@
   "meat-core/rem:repeated-executions"
  ],
  "module_versions": {
-  "foundations": "0.12.0",
-  "meat-core": "1.32.0",
-  "meat-core/frank-wolfe": "0.19.0",
-  "protocol-compiler": "0.24.0",
-  "receiver": "0.11.0",
+  "foundations": "0.13.0",
+  "meat-core": "1.33.0",
+  "meat-core/frank-wolfe": "0.20.0",
+  "protocol-compiler": "0.25.0",
+  "receiver": "0.12.0",
   "receiver/component-catalogue": "0.10.0",
-  "receiver/detector-imperfections": "0.13.0",
-  "reductions": "0.22.0",
+  "receiver/detector-imperfections": "0.14.0",
+  "reductions": "0.23.0",
   "reductions/domination": "0.4.0",
   "reductions/wpfss": "0.18.0",
-  "statistics": "0.10.0",
+  "statistics": "0.11.0",
   "statistics/binomial-box": "0.11.0",
   "statistics/singleton": "0.5.0",
   "transmitter": "0.13.0",

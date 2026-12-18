@@ -72,6 +72,7 @@ from harness.check_claims import (
     defined_terms,
     effective_status,
     environment_span,
+    expand_tier_macros,
     link_resolver,
     link_target,
     plain_text_fields,
@@ -101,7 +102,7 @@ TO_ROOT = "../../../"
 #: main branch. A contract rendered for another host (a public copy of the
 #: tree) passes its own base as ``Contract(code_url=...)``, from the
 #: assembler's ``--code-url``.
-GITHUB = "https://github.com/fraunhofersg/certiqs-key/blob/v0.1.0/"
+GITHUB = "https://github.com/fraunhofersg/certiqs-key/blob/v0.2.0/"
 #: Numbered display environments a restated statement must re-tag.
 NUMBERED_DISPLAYS = ("equation", "align", "gather", "multline", "flalign", "alignat")
 DISPLAY_RE = re.compile(r"\\begin\{(" + "|".join(NUMBERED_DISPLAYS) + r")\}")
@@ -634,19 +635,21 @@ class Contract:
     def body_terms(self, text: str) -> str:
         r"""Give each ``\term`` its destination and link each ``\tref`` use.
 
-        An unresolved ``\tref`` keeps its text (the checker reports it).
+        An unresolved ``\tref`` keeps its text (the checker reports it). A tier
+        macro inside either is written out as its label
+        (``check_claims.expand_tier_macros`` says why).
         """
         def define(match: re.Match[str]) -> str:
-            phrase = " ".join(match.group(2).split())
-            found = resolve_term(self.repo, self.core, phrase)
+            text = expand_tier_macros(match.group(2), self.root)
+            found = resolve_term(self.repo, self.core, " ".join(text.split()))
             anchor = found.anchor if isinstance(found, DefinedTerm) else "term-x"
-            return f"\\termdef{{{anchor}}}{{{match.group(2)}}}"
+            return f"\\termdef{{{anchor}}}{{{text}}}"
 
         def use(match: re.Match[str]) -> str:
             found = resolve_term(self.repo, self.core, match.group(1) or match.group(2))
             if isinstance(found, str):
                 return match.group(2)
-            return self.term_link(found, match.group(2))
+            return self.term_link(found, expand_tier_macros(match.group(2), self.root))
 
         return TREF_RE.sub(use, TERM_GLOSS_RE.sub(define, text))
 

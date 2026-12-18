@@ -88,7 +88,11 @@ links a use of a defined term to its definition, and must resolve: to the
 phrase this contract defines, else to the one contract that defines it.
 Without it a reader meets repository jargon ("virtual ensemble") pages before
 its definition with nothing to click, and a link that resolves nowhere would
-print as plain text unnoticed.
+print as plain text unnoticed. A tier label is written as a macro of
+`spec/macros.tex` (`\term[..]{\tierfloat}`, `\tref[\tierfloat]{\atierfloat}`),
+so that renaming it is one edit; every reader of a phrase expands those macros
+to their labels first (`expand_tier_macros`), so the macro and the label in
+words are one defined phrase.
 `\repodoc` names a repository file and must name one that exists outside the
 history folders, which a contract may not cite. The `req` kind (a requirement
 on the implementation, no proof) and the optional `prominence` field are part
@@ -1915,8 +1919,77 @@ def check_body_commands(repo: Repo, claim: Claim) -> None:
                     f"body: \\tref names '{phrase.strip()}', which {found}")
 
 
+#: A tier macro of ``spec/macros.tex``: ``\tierfloat``, ``\Tierfloat``,
+#: ``\atierfloat``, ``\Atierfloat`` and the same for every tier identifier.
+TIER_MACRO_NAME_RE = re.compile(r"^[aA]?[tT]ier[a-z]+$")
+#: Its definition: a macro without arguments whose expansion is plain text.
+TIER_MACRO_DEF_RE = re.compile(
+    r"^\\newcommand\{\\([aA]?[tT]ier[a-z]+)\}\{([^{}\\%]*)\}", re.M)
+_TIER_MACROS: dict[tuple[str, int, int], dict[str, str]] = {}
+
+
+def tier_macros(root: Path) -> dict[str, str]:
+    r"""Return the tier macros ``spec/macros.tex`` of ``root`` defines, name to text.
+
+    THE ONE SOURCE of the expansions the harness uses. It reads
+    ``spec/macros.tex``, the file pdflatex reads, so that a checked phrase and a
+    printed one cannot differ; ``tests/unit/test_tier_terms.py`` checks those
+    definitions against the term list ``src/certiqs_key/runs/report/
+    glossary.yaml``, where the labels live. A tree without the file, or without
+    tier macros (a fixture), has none, and nothing is expanded.
+    """
+    path = root / "spec" / "macros.tex"
+    try:
+        stat = path.stat()
+    except OSError:
+        return {}
+    key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+    if key not in _TIER_MACROS:
+        text = path.read_text(encoding="utf-8")
+        _TIER_MACROS[key] = {
+            match.group(1): match.group(2)
+            for match in TIER_MACRO_DEF_RE.finditer(text)
+            if TIER_MACRO_NAME_RE.match(match.group(1))}
+    return _TIER_MACROS[key]
+
+
+def expand_tier_macros(text: str, root: Path) -> str:
+    r"""Replace each tier macro in ``text`` by its label (``tier_macros``).
+
+    Every place that reads a defined phrase or looks for one in prose calls
+    this first: ``defined_terms`` and ``resolve_term`` (and through them check
+    10's ``\tref`` resolution, check 11 and the contract's Terms table), the
+    ``term-link`` rule of ``check_presentation`` and
+    ``contract_render.Contract.body_terms``. So ``\term{\tierfloat}`` defines
+    the phrase "floating-point bound", and ``\tref{\tierfloat}``,
+    ``\tref[\tierfloat]{\atierfloat}`` and an unlinked ``\tierfloat`` in prose
+    are uses of it. An empty group after the macro (``\tierfloat{}``, which
+    keeps the space after it in TeX) is consumed; text containing no newline is
+    added, so a line number counted in the expanded text is the source's.
+
+    THE GENERATED CONTRACT carries the label in words inside ``\termdef`` and
+    ``\termref``: ``\termdef``'s ``\index`` then sorts and prints the label,
+    where ``\index{\tierfloat}`` would sort under symbols. A tier macro
+    elsewhere in a body is left to TeX, which expands it from the same file.
+
+    Tools that rewrite claim files (``harness/relabel.py``) never call this:
+    the macros stay in the source.
+    """
+    macros = tier_macros(root)
+    if not macros or "\\" not in text:
+        return text
+
+    def label(match: re.Match[str]) -> str:
+        return macros.get(match.group(1), match.group(0))
+
+    return re.sub(r"\\([aA]?[tT]ier[a-z]+)(?![A-Za-z])(?:\{\})?", label, text)
+
+
 def term_key(text: str) -> str:
-    r"""Normalise a ``\term`` argument: one defined phrase, however it is spaced."""
+    r"""Normalise a ``\term`` argument: one defined phrase, however it is spaced.
+
+    It expects the tier macros already expanded (``expand_tier_macros``).
+    """
     return " ".join(text.split()).lower()
 
 
@@ -1925,7 +1998,7 @@ class DefinedTerm:
     r"""A phrase a definition marks with ``\term``, with its gloss and its claim."""
 
     claim_id: str
-    phrase: str     # as written in the \term argument
+    phrase: str     # the \term argument, tier macros expanded (expand_tier_macros)
     gloss: str      # the one-line gloss of \term[gloss]{..}, or ""
 
     @property
@@ -1951,7 +2024,8 @@ def defined_terms(repo: Repo) -> dict[tuple[str, str], DefinedTerm]:
         for claim_id in sorted(repo.claims):
             body = strip_comments(repo.claims[claim_id].body)
             for match in TERM_GLOSS_RE.finditer(body):
-                phrase = " ".join(match.group(2).split())
+                phrase = " ".join(
+                    expand_tier_macros(match.group(2), repo.root).split())
                 terms.setdefault((contract_of(claim_id), term_key(phrase)),
                                  DefinedTerm(claim_id, phrase,
                                              " ".join((match.group(1) or "").split())))
@@ -1965,7 +2039,7 @@ def resolve_term(repo: Repo, contract: str, phrase: str) -> DefinedTerm | str:
     Returns the problem as a sentence when there is none or more than one.
     """
     terms = defined_terms(repo)
-    key = term_key(phrase)
+    key = term_key(expand_tier_macros(phrase, repo.root))
     if (contract, key) in terms:
         return terms[(contract, key)]
     others = sorted(term.contract for (_c, k), term in terms.items() if k == key)
@@ -2002,7 +2076,7 @@ def check_contract_namespaces(repo: Repo) -> None:
             here.add(label)
         here_terms: set[str] = set()
         for match in TERM_RE.finditer(body):
-            term = term_key(match.group(1))
+            term = term_key(expand_tier_macros(match.group(1), repo.root))
             other = terms.setdefault((contract, term), claim_id)
             if other != claim_id or term in here_terms:
                 where = "this claim" if other == claim_id else f"'{other}'"

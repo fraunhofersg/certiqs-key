@@ -359,7 +359,7 @@ def test_bound_evaluation_is_exactly_what_the_settings_say() -> None:
     good = emission.artifact
     assert good.bound_evaluation == "rigorous"
     assert BOUND_EVALUATION == "floating_point"
-    for wrong in ("interval", "floating_point", "certified"):
+    for wrong in ("interval", "floating_point", "enclosed_bound"):
         with pytest.raises(HypothesisError, match="bound_evaluation"):
             replace(good, bound_evaluation=wrong)
     with pytest.raises(HypothesisError, match="mathematical_spec_version"):

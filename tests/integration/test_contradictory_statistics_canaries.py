@@ -136,7 +136,7 @@ def test_a_contradiction_refuses_the_searched_run_as_a_whole(case: str) -> None:
     # One solve, at the lower end of the search's domain, proving the mismatch.
     assert check["solve"]["alpha_0"] == FIRST_ALPHA
     assert check["solve"]["bound"] > 0 and check["solve"]["dmin_lower_bound"] > 0
-    assert check["solve"]["bound_tier"] in ("certified", "first-order")
+    assert check["solve"]["bound_tier"] in ("enclosed_bound", "float_bound")
     # Item (iv): the cap is at most one half, decided before any order, so
     # the search stops at its first evaluation and no order is evaluated.
     assert check["refused"] is True and check["model_pass_decision"] == "exact"

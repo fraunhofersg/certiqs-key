@@ -255,7 +255,7 @@ def _multipliers(
     "no column has negative reduced cost" says -- and ``<rhs, y>`` equals the
     primal optimum, which is strong duality. Both facts are re-established
     downstream rather than assumed: the acceptance witness is checked
-    componentwise in exact arithmetic before any certified number is built from
+    componentwise in exact arithmetic before any ``h_cert`` is built from
     it.
     """
     size = len(basis)

@@ -440,7 +440,7 @@ def receiver_request(
     Route (iii) -- the element graph -- is the declared one, because the graph is
     what a reader can check against the bench. ``requested_assurance`` is
     ``estimate`` and could be nothing else: Theorem ``thm:exact-and-evaluated`` (iii)
-    says no path in that module can produce a ``certified`` label.
+    says no path in that module can produce an ``enclosed_bound`` label.
     """
     at = _index()
     tolerances = dict(parameters.tolerances)
@@ -486,8 +486,7 @@ def receiver_request(
 
 #: The four BB84 projectors on the channel's two polarization modes, exactly, in
 #: the order of :data:`PORTS`. ``|H>``, ``|V>``, ``|+>`` and ``|->`` -- the last
-#: two rational despite their irrational amplitudes, which is the same fact
-#: :data:`instances.common.honest.depolarized_bell_pair.PHI_PLUS` rests on.
+#: two rational despite their irrational amplitudes.
 _PROJECTORS: tuple[tuple[tuple[Fraction, ...], ...], ...] = (
     ((Fraction(1), Fraction(0)), (Fraction(0), Fraction(0))),
     ((Fraction(0), Fraction(0)), (Fraction(0), Fraction(1))),

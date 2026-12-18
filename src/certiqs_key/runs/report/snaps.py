@@ -20,7 +20,7 @@ what the record already holds --
 * the two run settings (``payload.config.parameters``) and whether the
   assumption manifest lists A-SNAP.
 
-THE DIRECT ROUTE. Where the run's first-order number is the bound on the
+THE DIRECT ROUTE. Where the run's first-order bound is the bound on the
 receiver's reference companion, evaluated at the points the search on the
 snapped measurement found, every moved block on which the companion carries
 your model is EVALUATED OFF ITS SNAP (``foundations/def:evaluated-off-snap``):
@@ -36,11 +36,9 @@ reference bracket withdrawn, reference bracket not evaluated, last resort. The
 sentences speak in groups and their fixes; the table keeps the cause and its
 detailed fix beside the group.
 
-THE RECORDS IT READS. Record 0.29.0's: the block statuses ``kept`` and
-``moved`` of 0.28.0, with the strict option keyed ``strict_snaps``. An older
-record names its strict option by the old key or made its snaps by a
-procedure that no longer exists, and its report carries no measurement-snap
-section.
+THE RECORDS IT READS. The block statuses ``kept`` and ``moved``, with the
+strict option keyed ``strict_snaps``: the one record shape the builder reads
+(``build.SUPPORTED_RECORD_SCHEMA_VERSIONS``).
 
 THE PLAIN-WORDS SENTENCES ARE RUN-TIER PROSE, and the exception is deliberate:
 the claims state the record, not how a user reads it, and the section is
@@ -55,7 +53,9 @@ from collections.abc import Mapping, Sequence
 from fractions import Fraction
 from typing import Any, Final
 
+from certiqs_key.foundations.assurance import Assurance
 from certiqs_key.foundations.resting import RestingGroup
+from certiqs_key.runs.report.glossary import tier_label
 from certiqs_key.runs.report.inputs import pointer_join, resolve_pointer
 from certiqs_key.runs.report.model import (
     EmissionSnap,
@@ -68,7 +68,6 @@ from certiqs_key.runs.roles import party_name
 __all__ = [
     "GROUP_WHY",
     "SNAP_ASSUMPTION",
-    "SNAP_RECORD_VERSIONS",
     "measurement_snaps",
     "plain_sentences",
     "resting_sectors",
@@ -79,15 +78,6 @@ __all__ = [
 #: off its snap (``foundations/ass:snapped-measurement``).
 SNAP_ASSUMPTION: Final[str] = "A-SNAP"
 
-#: The record shapes whose snaps this section reads: record 0.29.0's, made by
-#: the procedure that keeps or moves a block, with the renamed strict option,
-#: and 0.30.0's to 0.46.0's, whose snaps did not move (0.35.0 adds two causes
-#: of the group reference bracket withdrawn and the decision's ``fallback``).
-SNAP_RECORD_VERSIONS: Final[tuple[str, ...]] = (
-    "0.29.0", "0.30.0", "0.31.0", "0.32.0", "0.33.0", "0.34.0", "0.35.0",
-    "0.36.0", "0.37.0", "0.38.0", "0.39.0", "0.40.0", "0.41.0", "0.42.0",
-    "0.43.0", "0.44.0", "0.45.0", "0.46.0",
-)
 
 def _count_blocks(count: int, noun: str = "block") -> str:
     """Return a count of blocks in agreement: ``1 block``, ``4 blocks`` (n3)."""
@@ -695,15 +685,16 @@ def _fallback_sentence(
             "Your receiver model was carried beside the rounded measurement and "
             "the first-order bound was formed on it, but its rigorous "
             "re-evaluation certified none of the solver's final points, so the "
-            "certified key length is computed from the rounded measurement "
-            "instead and the blocks your model carried rest on A-SNAP; the "
+            "certified bound and the key length are computed "
+            "from the rounded measurement instead and the blocks your model "
+            "carried rest on A-SNAP; the "
             "first-order bound on your model is recorded beside it, and no number "
             "is formed from the two together "
             "([[meat-core/frank-wolfe/req:certified-evaluation]])"
         )
         if technical:
             sentence += (
-                " (direct route counted, the certified number formed on the "
+                " (direct route counted, h_cert formed on the "
                 "searched declaration in the fallback, cause "
                 f"{COMPANION_NOT_CERTIFIED})"
             )
@@ -738,7 +729,7 @@ def plain_sentences(
     emission: Sequence[EmissionSnap] = (),
     *,
     direct_route: tuple[str | None, str | None] = (None, None),
-    first_order: bool = False,
+    float_bound: bool = False,
 ) -> list[str]:
     """Return the three to five sentences a reader meets first.
 
@@ -751,7 +742,7 @@ def plain_sentences(
     fallback (``withdrawn``, ``not_evaluated``) one sentence says that the
     bound on the receiver model was not used and why
     (``meat-core/frank-wolfe/req:bracket-on-reference`` (iv)). On a
-    ``first_order`` run the blocks evaluated off their snap add that the bound
+    ``float_bound`` run the blocks evaluated off their snap add that the bound
     is evaluated at the centres of the model's rigorous intervals
     (``meat-core/frank-wolfe/rem:fo-arithmetic``).
     """
@@ -794,10 +785,12 @@ def plain_sentences(
             "rounded measurement: those blocks are evaluated off their snap and "
             "rest on your receiver model, not on [[A-SNAP]] "
             "([[foundations/def:evaluated-off-snap]])"
-            + ("; on this first-order run, where your model is known only "
-               "through rigorous intervals, the bound is evaluated at their "
-               "centres ([[meat-core/frank-wolfe/rem:fo-arithmetic]])."
-               if first_order else ".")
+            + ("; on this run, whose key length is computed from "
+               f"{tier_label(Assurance.FLOAT_BOUND, article=True)}, where your "
+               "model is known only through rigorous intervals, the bound is "
+               "evaluated at their centres "
+               "([[meat-core/frank-wolfe/rem:fo-arithmetic]])."
+               if float_bound else ".")
         )
     if resting:
         share = (
@@ -849,12 +842,12 @@ def plain_sentences(
     return out
 
 
-def _first_order(payload: Mapping[str, Any]) -> bool:
-    """Whether the run's key length is reported at the first-order tier."""
+def _float_bound(payload: Mapping[str, Any]) -> bool:
+    """Whether the run's key length is reported at the ``float_bound`` tier."""
     stages = payload.get("stages")
     key_rate = stages.get("key_rate") if isinstance(stages, Mapping) else None
-    return isinstance(key_rate, Mapping) and key_rate.get("reported_tier") == (
-        "first-order"
+    return isinstance(key_rate, Mapping) and (
+        key_rate.get("reported_tier") == Assurance.FLOAT_BOUND
     )
 
 
@@ -863,11 +856,8 @@ def measurement_snaps(
 ) -> MeasurementSnaps | None:
     """Return the report's measurement-snap section, or ``None`` where none was made.
 
-    ``engaged`` is the short ids of the assumption manifest's entries. A record
-    whose shape is not one of :data:`SNAP_RECORD_VERSIONS` gets ``None``.
+    ``engaged`` is the short ids of the assumption manifest's entries.
     """
-    if str(record.get("schema_version")) not in SNAP_RECORD_VERSIONS:
-        return None
     payload = record["payload"]
     blocks: list[SnapBlock] = []
     emission: list[EmissionSnap] = []
@@ -908,7 +898,7 @@ def measurement_snaps(
             resolve_pointer(record, "/payload/snaps/snap_max_displacement", None),
             emission,
             direct_route=reading,
-            first_order=_first_order(payload),
+            float_bound=_float_bound(payload),
         ),
         "rows": snap_rows(blocks, _station_names(record)),
         "direct_route": status,

@@ -267,7 +267,7 @@ def test_the_two_instantiations_agree_on_a_set_that_is_both() -> None:
     assert optimum is not None
     assert float_below(by_route_a) == entry.value
     assert optimum.minimum == Fraction(entry.value)
-    # And by the witness route, which is what a certified run actually uses.
+    # And by the witness route, which is what a enclosed_bound run actually uses.
     witness = acceptance_witness(case.g, data_of(case))
     assert witness is not None
     by_route_b = beta_acc_polytope(

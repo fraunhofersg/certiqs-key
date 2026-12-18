@@ -6,7 +6,8 @@
 %   Every receiver artifact says whether its weights were all evaluated
 %   rigorously or not, and no path produces another label. A run whose
 %   declaration reads a per-setting weight evaluated in floating point,
-%   directly or through a uniform weight, reports at most a first-order tier.
+%   directly or through a uniform weight, reports at most a floating-point
+%   bound.
 % prominence: standard
 % status: accepted
 % uses: [thm:exact-and-evaluated, req:rigorous-weight]
@@ -32,15 +33,16 @@ and \iface{floating_point} otherwise, an artifact with a weight resting on
 Assumption~\ref{ass:eig} among them; which evaluation formed each setting's
 weight is recorded as Requirement~\ref{req:rigorous-weight}\,(vi) says. No
 path in this module produces another label
-(Theorem~\ref{thm:exact-and-evaluated}\,(iii)): the label \iface{certified},
-which would name a tier and not an evaluation, and the retired fallback reason
+(Theorem~\ref{thm:exact-and-evaluated}\,(iii)): a tier value such as
+\iface{enclosed_bound}, which would name a tier and not an evaluation, and the
+retired fallback reason
 \iface{receiver_grams_not_enclosed} are never produced. A run whose
 declaration carries a weight into which a \tref{per-setting weight} enters
 that the record of Requirement~\ref{req:rigorous-weight}\,(vi) names as
 evaluated in floating point, the
 \tref[uniform weight of an entry]{uniform weight} of a slot entry counting
-the weight of every setting as entering it, is not reported at the certified
-tier
+the weight of every setting as entering it, is not reported at the
+\tref{\tierenclosed} tier
 (\xref{meat-core/frank-wolfe/req:certified-evaluation}\,(vii)); in every other
 respect the tier a run reports from these artifacts follows
 \xref{foundations/req:tiers}.

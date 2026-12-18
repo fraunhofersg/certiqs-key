@@ -209,7 +209,7 @@ inputs:
         repair that is not a snap.
       a_status_that_is_not_optimal: >-
         A return of any status, or none, leaves the iterate's bracket in the
-        first-order number: the multipliers are read off the dual where the
+        first-order bound: the multipliers are read off the dual where the
         backend returns a finite one and are zero where it does not. Either
         way the feasible-side bound stays at most the minimum, over the exact
         feasible set, of the linear form at the gradient as computed, the
@@ -303,7 +303,7 @@ outputs:
       between the two reported numbers is a diagnostic to record and
       explain, never an assertion to rely on (req:bound-estimate-difference).
       Locator: rem:fo-arithmetic; req:bound-estimate-difference;
-      spec/architecture.md 2.8 ("What the first-order tier must not do").
+      spec/architecture.md 2.8 ("What the first-order bound must not do").
 
   - name: reference_bracket
     symbol: "h_lb[D^ref], beside h_lb[D]"
@@ -363,7 +363,7 @@ outputs:
       they are listed under resting_blocks in the group
       reference_bracket_withdrawn with the cause companion_not_certified
       (req:bracket-on-reference (v); foundations/req:snap-reference
-      (iii)(b)), and the status here stays counted, the first-order number
+      (iii)(b)), and the status here stays counted, the floating-point bound
       being the companion's. There, evaluated_off_snap is false for each of
       those blocks, in snaps.reference_companion and in its own per-block
       flag below, and evaluated_off_snap_count excludes them. Each block of
@@ -398,7 +398,7 @@ outputs:
   - name: key_length
     symbol: ell
     type: "int, or absent"
-    presence: "the core's row; emitted only on a run whose tier is the first-order or the certified tier, from the number of that tier"
+    presence: "the core's row; emitted only on a run whose tier is the floating-point bound or the reliable bound, from the number of that tier"
     domain: >-
       The core's key length, instantiated here. cor:fo-keylength is
       meat-core/cor:keylength-bound at h = h_lb: the same expression with the
@@ -406,7 +406,7 @@ outputs:
       and no exact arithmetic. The monotonicity conclusions hold verbatim for
       the maximal length built from it, and if the bound is at most zero no
       key is claimed.
-    locator: "cor:fo-keylength (eq:keylength-fo); cor:certified-keylength on a certified run, cor:certified-keylength-reference on a reference companion, cor:certified-keylength on the searched declaration in the certified fallback (req:certified-evaluation (i), (vi)); meat-core/cor:keylength-bound; meat-core/thm:keylength; meat-core/prop:monotone"
+    locator: "cor:fo-keylength (eq:keylength-fo); cor:certified-keylength on a run at the reliable bound, cor:certified-keylength-reference on a reference companion, cor:certified-keylength on the searched declaration in the certified fallback (req:certified-evaluation (i), (vi)); meat-core/cor:keylength-bound; meat-core/thm:keylength; meat-core/prop:monotone"
     which_part_of_the_theorem_a_run_is_in: >-
       Part (iiib), not part (ii). The two conclude the same inequality
       against the same exact value, part (ii) being the case of zero
@@ -421,9 +421,9 @@ outputs:
     type: record
     presence: always
     domain: >-
-      Solver status, residuals and the achieved tier -- the certified tier
+      Solver status, residuals and the achieved tier -- the reliable bound
       where the certified evaluation certified a point and the run is
-      reported at it (`certified_evaluation`), the first-order tier
+      reported at it (`certified_evaluation`), the floating-point bound
       otherwise where at least one iterate contributed a bracket, every
       hypothesis having held there, and the estimate otherwise, with a
       machine-readable reason naming the failed check. On a run that reports the bound it
@@ -523,7 +523,7 @@ outputs:
     locator: "cor:fo-dropped, eq:hlb-dropped; meat-core/def:dropped; meat-core/req:dropped-set-record; meat-core/cor:keylength-bound"
 
   # -------------------------------------------------------------------------
-  # The certified number.
+  # The certified bound.
   # -------------------------------------------------------------------------
 
   - name: certified_bound
@@ -532,14 +532,14 @@ outputs:
     presence: >-
       Present exactly when the certified evaluation ran and certified at
       least one point (req:certified-evaluation (vi)); absent where the
-      option is `off`, where the run formed no first-order number, and where
+      option is `off`, where the run formed no floating-point bound, and where
       no point was certified, with the reasons under `certified_evaluation`
       below.
     domain: >-
       Bits per round, the largest certified bracket b^A_t + b^F_t over the
       certified points (eq:hcert), rounded toward minus infinity. On the
       declaration it is formed on -- the reference companion where the
-      first-order number is its bracket, the searched declaration otherwise,
+      floating-point bound is its bracket, the searched declaration otherwise,
       and the searched declaration also where the companion's bracket counts
       but its certified evaluation certifies no point (the fallback,
       req:certified-evaluation (i)) -- max{0, h^cert} <= h_low in exact real arithmetic
@@ -549,7 +549,7 @@ outputs:
       prints. Under a dropped set it bounds h^D_alpha, as h_lb_dropped does.
     locator: "req:certified-evaluation; cor:certified-keylength; cor:certified-keylength-reference; lem:certified-bracket; lem:certified-bracket-enclosed; rem:certified-scope; foundations/def:tiers (iii); foundations/ass:snapped-measurement in the fallback"
     which_number_reaches_the_key_length: >-
-      Where the run is reported at the certified tier, max{0, h^cert} is what
+      Where the run is reported at the reliable bound, max{0, h^cert} is what
       the core's `key_length` is formed from (cor:certified-keylength (ii); on a
       reference companion, for the protocol it declares,
       cor:certified-keylength-reference),
@@ -562,7 +562,7 @@ outputs:
       key length is cor:certified-keylength's on the searched declaration,
       never cor:certified-keylength-reference's, and rests on A-SNAP for the
       blocks the companion carried; it is never compared with, or replaced
-      by, the key length of the companion's first-order number `h_lb`, larger
+      by, the key length of the companion's floating-point bound `h_lb`, larger
       or smaller. Where it is not -- no certified point, the arithmetic
       unavailable, a premise of the category numerical-trust invoked on the
       run, or a receiver weight evaluated in floating point on the
@@ -572,7 +572,7 @@ outputs:
 # ---------------------------------------------------------------------------
 # withdrawal_reasons
 #   The strings that say why an iterate contributes no bracket to the
-#   first-order number, and why the number is absent when no iterate is left
+#   first-order bound, and why the bound is absent when no iterate is left
 #   (req:first-order-withdrawal). `frozen_spellings` holds the strings of the
 #   frozen oracle registry's vocabulary; this file spells none of its own. An
 #   acceptance geometry other than the two admitted ones is refused at
@@ -599,10 +599,10 @@ withdrawal_reasons:
     (req:bracket-on-reference (ii)). Where no evaluated point contributes, the
     run falls back to the bound on the searched declaration and records
     `reference_bracket_withdrawn`, beside each point's reasons; it is a
-    record of which number counts and withdraws no first-order number. The
+    record of which number counts and withdraws no floating-point bound. The
     same record, with the cause `factor_enclosure_inconsistent`, follows
     where the certified evaluation finds a block's two enclosures
-    inconsistent: the companion's first-order number reads the entrywise
+    inconsistent: the companion's floating-point bound reads the entrywise
     enclosure, which may be the defective one, and the snapped bound reads
     neither. Locator: req:bracket-on-reference (iv); req:certified-evaluation
     (iv).
@@ -849,11 +849,11 @@ feasible_side_bound:
 # ---------------------------------------------------------------------------
 # certified_evaluation
 #   The run option, the reasons and the record of the certified evaluation
-#   (req:certified-evaluation). It runs after the first-order number is
+#   (req:certified-evaluation). It runs after the floating-point bound is
 #   formed, at that number's points and on that number's declaration, once
 #   more on the searched declaration where a companion certifies no point,
-#   and decides the tier only; the search, its checks and the first-order
-#   number are unchanged by it.
+#   and decides the tier only; the search, its checks and the floating-point
+#   bound are unchanged by it.
 # ---------------------------------------------------------------------------
 certified_evaluation:
 
@@ -865,24 +865,24 @@ certified_evaluation:
     default: "on"
     reading: >-
       `on`: the evaluation runs, and a run that certifies no point keeps its
-      first-order number, key length and tier with the reasons. `off`: the
+      floating-point bound, key length and tier with the reasons. `off`: the
       evaluation does not run, and the record says so. `strict`: as `on`,
-      but a run not reported at the certified tier refuses with the core's
+      but a run not reported at the reliable bound refuses with the core's
       `certification_refused` and reports no key length
       (req:certified-evaluation (viii)). A run certified through the fallback
-      below is reported at the certified tier, so `strict` accepts it; the
+      below is reported at the reliable bound, so `strict` accepts it; the
       record, the ledger and the report name A-SNAP for the blocks it rests
       on there. The foundations option `strict_snaps`, which refuses a run
       resting on A-SNAP, keeps the fallback from running
-      (foundations/req:snap-reference (iv)). A run that forms no first-order
-      number, its bound withdrawn, has no certified evaluation (the
+      (foundations/req:snap-reference (iv)). A run that forms no
+      floating-point bound, its bound withdrawn, has no certified evaluation (the
       requirement runs on every run that forms one), so `strict` does not
       refuse it: it reports the estimate and no key length. No other knob
       exists: the points, the working precision floor, the rank rule and the
       fallback are the requirement's.
 
   points: >-
-    The points the run's first-order number is formed from, on the
+    The points the run's floating-point bound is formed from, on the
     declaration it is formed on: on an admitted reference companion whose
     bracket counts, the at most five of the points of
     req:bracket-on-reference (i), the search's and the polish's together,
@@ -903,7 +903,7 @@ certified_evaluation:
     is certified, not where no companion's bracket counts, not where the
     companion's bracket is withdrawn on `factor_enclosure_inconsistent` (the
     evaluation then runs on the searched declaration as the run's ordinary
-    second case, its first-order number formed there), not where the
+    second case, its floating-point bound formed there), not where the
     rigorous arithmetic is unavailable. A number it certifies is a bound on
     the searched declaration's value: its key length is cor:certified-keylength's
     there, never cor:certified-keylength-reference's, and the moved blocks on
@@ -911,10 +911,10 @@ certified_evaluation:
     whose normalizer it bypassed, then rest on A-SNAP in the group
     reference_bracket_withdrawn with the cause companion_not_certified
     (req:bracket-on-reference (v); foundations/req:snap-reference (iii)(b)).
-    The run's first-order number stays the companion's, recorded beside the
-    certified one, and no number is formed from the two together
+    The run's floating-point bound stays the companion's, recorded beside the
+    certified bound, and no number is formed from the two together
     (req:certified-evaluation (vi)). Where the fallback certifies no point
-    either, the run keeps the companion's first-order number with the
+    either, the run keeps the companion's floating-point bound with the
     reasons of both evaluations, and its blocks stay evaluated off their
     snap.
 
@@ -1007,17 +1007,17 @@ certified_evaluation:
       assumption of the category numerical-trust is invoked on the run, an
       assumption of its closure counting as invoked unless its module records
       it as invoked nowhere (A-EIG at no setting, receiver/req:eig-ledger-row),
-      so the certified number is recorded and not reported at the tier
+      so the certified bound is recorded and not reported at the tier
       (req:certified-evaluation (vii) (a)). `receiver_weight_floating_point`:
       a point was certified but the declaration carries a weight routed from
       the receiver's weights into which a per-setting weight enters that the
       receiver's record names as evaluated in floating point, the uniform
       weight of a slot entry counting every setting's weight as entering it
       (receiver/req:evaluation-label, receiver/req:rigorous-weight (vi)), so
-      the certified number is recorded and not reported at the tier
+      the certified bound is recorded and not reported at the tier
       (req:certified-evaluation (vii) (b)).
       `certified_evaluation_off`: the option was `off`. None of these
-      withdraws or changes the first-order number; only
+      withdraws or changes the floating-point bound; only
       `certification_refused`, the core's refusal string, refuses, and only
       under `strict`.
 
@@ -1028,18 +1028,18 @@ certified_evaluation:
     declaration_values: [reference_companion, searched]
     status_values: [certified, not_certified, withheld, "off"]
     reading: >-
-      `certified_bound` is the number reported at the certified tier, the
-      only field that enters a number. `first_order_key_length` is the key
-      length formed from the first-order number, recorded beside the
-      certified one. `certified_minus_first_order` is h^cert less the
-      first-order number on the same declaration, with its sign, a
+      `certified_bound` is the certified bound, the number reported at the
+      reliable bound tier, the only field that enters a number. `first_order_key_length` is the key
+      length formed from the floating-point bound, recorded beside the
+      certified bound's. `certified_minus_first_order` is h^cert less the
+      floating-point bound on the same declaration, with its sign, a
       diagnostic of the binary64 evaluation and not a correction; in the
       fallback that is the bound on the searched declaration,
       reference_bracket's snapped.h_lb, and the field is absent where that
       declaration has none. `declaration` names the declaration the
       per-point entries were evaluated on, `reference_companion` or
       `searched`. `premises` holds the premise at the snap the certified
-      number rests on: ["A-SNAP"] wherever a moved block or class of the
+      bound rests on: ["A-SNAP"] wherever a moved block or class of the
       declaration it is formed on rests on A-SNAP (among them, on the
       searched declaration, every moved block or class it has, in the
       fallback, without a companion and after a withdrawn bracket alike; on
@@ -1053,9 +1053,10 @@ certified_evaluation:
       that declaration, those of req:bracket-on-reference (v) among
       them in the fallback, with the cause companion_not_certified. Both
       fields describe the declaration `declaration` names, whatever the
-      status: in a fallback not reported at the certified tier (`withheld`,
+      status: in a fallback not reported at the reliable bound (`withheld`,
       or `not_certified`) they still name those blocks with that cause,
-      while the run's key length is the companion's first-order one and
+      while the run's key length is formed from the companion's
+      floating-point bound and
       snaps.reference_companion names them evaluated off their snap
       (req:certified-evaluation (ix)). `companion_points` holds, wherever the fallback ran or the
       companion's bracket was withdrawn on `factor_enclosure_inconsistent`,
@@ -1069,7 +1070,7 @@ certified_evaluation:
       name. `status` is `withheld` where a point was certified and the tier
       withheld for `numerical_trust_premise` or
       `receiver_weight_floating_point`. A `strict` run that is not reported
-      at the certified tier writes no status: it refuses at the solve stage
+      at the reliable bound writes no status: it refuses at the solve stage
       with `certification_refused` (req:certified-evaluation (viii)), and no
       key-rate stage exists to carry one.
     locator: "req:certified-evaluation (viii), (ix)"
@@ -1436,10 +1437,10 @@ assumption_ledger:
     acceptance-side minimum is computed exactly (rem:acc-side) and the
     feasible-side one is bounded from below in exact arithmetic
     (lem:feasible-side-dual; req:verified-feasible-side), so no first-order
-    number rests on a solver's optimality. What a first-order number still
+    bound rests on a solver's optimality. What a floating-point bound still
     rests on unverified is binary64 evaluation of the objective, the
     gradient and the data derived from the declaration, which no assumption
-    covers and no claim budgets (rem:fo-arithmetic). A certified number does
+    covers and no claim budgets (rem:fo-arithmetic). A reliable bound does
     not rest on it, every step from the declaration's data being exact or
     rigorously enclosed, and adds no assumption: the library of the rigorous
     arithmetic is part of the implementation, not a premise
@@ -1471,14 +1472,14 @@ conventions:
     claim of this submodule rests on a floating-point error budget. The two
     lower bounds on the linear minima are on the island
     (foundations/def:exact-island (ii), (iii)): computed exactly, over the
-    exact sets, for the gradient as computed. That is what the first-order
-    tier means, and it
+    exact sets, for the gradient as computed. That is what the
+    floating-point bound tier means, and it
     is why the tier is weaker than a certificate; rem:fo-arithmetic states
     what it leaves unverified, rather than hiding it. The certified
     evaluation is the certificate where it succeeds: at the run's final
     points it forms the bracket again in ball arithmetic, a rigorously
     enclosed computation, from the declaration's exact data, and the
-    certified tier reports that number (`certified_evaluation`).
+    reliable bound tier reports that number (`certified_evaluation`).
     Locator: rem:fo-arithmetic; req:verified-feasible-side;
     req:certified-evaluation; foundations/req:exact-island;
     spec/architecture.md 2.8.
@@ -1578,7 +1579,7 @@ fail_closed:
     Every rule below decides an object this submodule computed, at its own
     declared window or at exactly zero, and none of them touches declared
     data. A failure removes an iterate's bracket from the first-order
-    number, or withdraws the number, and leaves the estimate; only the
+    bound, or withdraws the bound, and leaves the estimate; only the
     core's rules refuse a run.
 
   rows:

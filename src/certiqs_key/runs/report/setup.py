@@ -209,21 +209,16 @@ def _choice_weightings(
 ) -> list[tuple[Mapping[str, Any], str]]:
     """Return every recorded choice weighting with its record pointer.
 
-    Record 0.30.0 lists one entry per weighted factor in
-    ``compiled.public.choice_weightings``, each naming its ``factor``; an
-    older record carries one ``choice_weighting`` object (with the factor's
-    ``party``) or ``null``, read as a list of at most one.
+    The record lists one entry per weighted factor in
+    ``compiled.public.choice_weightings``, each naming its ``factor``.
     """
     listed = public.get("choice_weightings")
-    if isinstance(listed, list):
-        return [
-            (item, f"/payload/compiled/public/choice_weightings/{index}")
-            for index, item in enumerate(listed) if isinstance(item, Mapping)
-        ]
-    single = public.get("choice_weighting")
-    if isinstance(single, Mapping):
-        return [(single, "/payload/compiled/public/choice_weighting")]
-    return []
+    if not isinstance(listed, list):
+        return []
+    return [
+        (item, f"/payload/compiled/public/choice_weightings/{index}")
+        for index, item in enumerate(listed) if isinstance(item, Mapping)
+    ]
 
 
 def _weighting_matches(
@@ -934,21 +929,15 @@ def _detectors(
                 values[word] = value
         declared[str(item["port"])] = values
     efficiencies: dict[str, Any] = {}
-    # Record 0.38.0 makes the record an object of its rows and the
-    # normalization; an older record's is the list of rows itself.
-    rows = (
-        _mapping(efficiency_record).get("rows")
-        if isinstance(efficiency_record, Mapping)
-        else efficiency_record
-    )
+    # The efficiency record is an object of its rows and the normalization.
+    rows = _mapping(efficiency_record).get("rows")
     for row in _sequence(rows):
         if not isinstance(row, Mapping):
             continue
         element = str(row.get("element", ""))
         match = re.fullmatch(r"L1 detector layer, parameter eta_(.+)", element)
         if match is not None:
-            # ``value`` from record schema 0.42.0, ``transmittance`` before.
-            efficiencies[match.group(1)] = row.get("value", row.get("transmittance"))
+            efficiencies[match.group(1)] = row.get("value")
     names = list(dict.fromkeys([*ports, *declared, *efficiencies]))
     detectors: list[Detector] = []
     for port in names:
@@ -970,10 +959,10 @@ def _normalization_note(normalization: Any) -> str | None:
     where the receiver was compiled at its normalized station (factored loss
     below one), the factor and every efficiency declared beside the one
     compiled; where the request declared the factor one (``factor_declared``
-    with the reason ``factor_one``, or a record before 0.40.0's
-    ``declared_one``) and some detector is below one, that the efficiencies
-    stay in the receiver. Nothing where the factor is one by default (largest
-    efficiency at least 99/100), with source modes, or with every efficiency
+    with the reason ``factor_one``) and some detector is below one, that the
+    efficiencies stay in the receiver. Nothing where the factor is one by
+    default (largest efficiency at least 99/100), with source modes, or with
+    every efficiency
     zero: the analysed receiver is then the declared one and there is nothing
     to say.
     """
@@ -1003,7 +992,7 @@ def _normalization_note(normalization: Any) -> str | None:
     )
     declared_one = record.get("factor_declared") is True and record.get(
         "reason"
-    ) in ("factor_one", "declared_one")
+    ) == "factor_one"
     if declared_one and declared_below_one:
         return (
             "Efficiency normalization: off (factor 1 declared); the detectors are "
@@ -2030,6 +2019,18 @@ def _protocol(
             "measurement of its round; you vouch for this under [[A-SEQ]].",
             announced[1],
         )
+    elif announced is not None:
+        # A transcript-form record: the same order, stated for its messages,
+        # since a source that learned the test coin before a measurement could
+        # send different states in test and generation rounds.
+        announced = (
+            announced[0] + " [[A-SEQ]] states the order within a round: every "
+            "party's measurement, then the round's public messages. So the "
+            "analysis assumes that nothing of a round is announced, a test coin "
+            "included, before its measurements are done; you vouch for this "
+            "under [[A-SEQ]].",
+            announced[1],
+        )
     steps.append(
         {"title": "Announcements", "text": announced[0], "pointer": announced[1]}
         if announced is not None
@@ -2083,9 +2084,13 @@ def _protocol(
     steps.append({
         "title": "Error correction",
         "text": absent if lambda_ec is None else (
+            "The analysed protocol sends no error-correction message (λ_EC = 0): "
+            "an implementation that sends one must declare its length as λ_EC."
+        ) if lambda_ec == 0 else (
             f"One-way error correction; its transcript leaks λ_EC = {lambda_ec} bits"
             # Only a key length deducts it; a refused record has none.
-            + (", which the key length deducts." if deducted else ".")
+            + (", which the key length deducts" if deducted else "")
+            + ". A shorter transcript is padded to exactly that length."
         ),
         "pointer": (
             None if lambda_ec is None
@@ -2117,11 +2122,19 @@ def _protocol(
         "text": (
             "The record holds no key length, so no privacy amplification is "
             "stated." if key_length is None else
-            "A two-universal hash shortens the corrected key to \u2113 = "
+            "A hash shortens the corrected key to \u2113 = "
             f"{key_length:,} "
             "bits" + ("" if eps_pa is None else
                       f", secret except with probability ε_PA = {_text(eps_pa)}")
-            + "."
+            + (
+                ". Its family must be two-universal; the one bit further that a "
+                "family which is not ideal costs is already deducted ([[A-HASH]])."
+                if deductions.get("two_universal_hash_penalty") else
+                ". Its family must be ideal two-universal: any two different "
+                "inputs collide with probability exactly 2^\u2212\u2113, as in "
+                "Toeplitz hashing. With a family that only bounds this probability by "
+                "2^\u2212\u2113, shorten the key by one further bit ([[A-HASH]])."
+            )
         ),
         "pointer": (
             None if key_length is None
@@ -2204,7 +2217,9 @@ def _acceptance(
             "frequency must lie in, ends included, and the counts that interval "
             "admits out of the rounds of the run: a run whose count of any "
             "outcome falls outside its range is not accepted "
-            "([[statistics/binomial-box/def:construction]])."
+            "([[statistics/binomial-box/def:construction]]). Test the counts, "
+            "which are exact: the frequencies are rounded for reading, and a "
+            "rounded interval can include a count the exact one excludes."
         )
         text += _zero_count_words(categories)
     elif probabilities and not stage.get("refused"):

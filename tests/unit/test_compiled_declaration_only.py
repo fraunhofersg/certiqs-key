@@ -167,7 +167,7 @@ def test_the_acceptance_set_admission_symbol_decides_a_singleton() -> None:
 
 #: The fields of a result the token must not move: every number the solve
 #: computed and every record but the length's. ``assurance`` is not in the
-#: list: the certified tier is achieved only where the run is reported at it,
+#: list: the enclosed_bound tier is achieved only where the run is reported at it,
 #: so a run the token lets report a certified length achieves
 #: it and the same run without the token achieves first-order
 #: (:func:`_assert_achieved_tiers`).
@@ -241,9 +241,9 @@ def _assert_achieved_tiers(given: Any, withheld: Any) -> None:
     row: certified "where the certified evaluation certified a point and the
     run is reported at it").
     """
-    assert withheld.assurance is Assurance.FIRST_ORDER
+    assert withheld.assurance is Assurance.FLOAT_BOUND
     expected = (
-        Assurance.FIRST_ORDER if given.key_length is None else given.reported_tier
+        Assurance.FLOAT_BOUND if given.key_length is None else given.reported_tier
     )
     assert given.assurance is expected
 
@@ -268,7 +268,7 @@ def test_the_token_decides_whether_the_length_is_reported_and_nothing_else() -> 
 
     assert given.key_length is not None
     # The certified evaluation runs by default and certifies this toy, so the tier
-    # reported with the length is `certified` where the ball arithmetic is
+    # reported with the length is `enclosed_bound` where the ball arithmetic is
     # installed (frank-wolfe/req:certified-evaluation (vi)); without the token
     # no length and no such tier.
     assert given.reported_tier is BRACKET_TIER
@@ -283,9 +283,9 @@ def test_the_token_decides_whether_the_length_is_reported_and_nothing_else() -> 
 
     # The bound is still earned and reported: a withholding is no withdrawal.
     # The achieved tier is first-order: the evaluation runs on the withheld run
-    # too, but the certified tier is achieved only where the run is reported at
+    # too, but the enclosed_bound tier is achieved only where the run is reported at
     # it (the frank-wolfe interface's optimizer_certificate row).
-    assert withheld.assurance is Assurance.FIRST_ORDER
+    assert withheld.assurance is Assurance.FLOAT_BOUND
     assert given.assurance is BRACKET_TIER
     for name in SAME_WITH_AND_WITHOUT:
         assert getattr(withheld, name) == getattr(given, name), name

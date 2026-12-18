@@ -52,6 +52,7 @@ from instances.common.honest.depolarized_bell_pair import (
     depolarized_state,
     honest_distribution,
 )
+from tests.support.bell_states import PHI_PLUS
 
 from certiqs_key.meat_core.declaration.declaration import (
     AcceptanceSet,
@@ -153,7 +154,7 @@ def exact_state(qber: F) -> dict[str, np.ndarray]:
         np.array(
             [
                 [complex(float(entry.re), float(entry.im)) for entry in row]
-                for row in depolarized_state(qber)
+                for row in depolarized_state(PHI_PLUS, qber)
             ],
             dtype=np.complex128,
         )
@@ -479,12 +480,12 @@ def test_the_ceiling_vanishes_at_the_textbook_crossing() -> None:
 
 
 # ===========================================================================
-#  Why no certified run appears anywhere in this slice.
+#  Why no enclosed_bound run appears anywhere in this slice.
 # ===========================================================================
 
 
 def test_the_certificate_ambient_dimension_on_this_declaration() -> None:
-    """``d_{chat,s} = 1728``, and that is why no ``certified`` BB84 run is attempted.
+    """``d_{chat,s} = 1728``, and why no BB84 run at ``enclosed_bound`` is attempted.
 
     Eq. ``eq:Wcs``'s ambient space is ``R XY C_A C_B A Q_s``, and on the Band-A
     BB84 declaration every factor is fixed by Definition ``def:bb84spec``:
@@ -495,7 +496,7 @@ def test_the_certificate_ambient_dimension_on_this_declaration() -> None:
     The enclosure assembly of Proposition ``prop:budget`` evaluates a matrix
     series in ball arithmetic on operators of that size, so one series term is a
     ``1728 x 1728`` ball-matrix product at 192-bit precision. MEASURED: a
-    certified request on this declaration did not complete in seven minutes and
+    enclosed_bound request on this declaration did not complete in seven minutes and
     was stopped inside ``certiqs_key.meat_core.certificate.budget._block_horner``. The
     frozen toys, whose ambient dimensions are one to two orders of magnitude
     smaller, certify in seconds.

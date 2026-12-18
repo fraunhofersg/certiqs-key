@@ -3,10 +3,10 @@
 % kind: req
 % title: "Reporting of the tiers"
 % summary: >-
-%   Every run that reports a key rate reports it at each tier it reaches and
-%   names the strongest, whose number is the headline and gives the key length.
-%   No module labels a number with a tier its checks do not support, and a
-%   request for an unknown tier is refused.
+%   Every run that reports a key rate reports a number at each tier it
+%   reaches and names the strongest, whose number, where it is a bound, is the
+%   headline and gives the key length. No number carries a tier other than the
+%   one it meets, and a request for an unknown tier is refused.
 % prominence: standard
 % status: accepted
 % uses: [def:tiers]
@@ -14,27 +14,29 @@
 % assumes: []
 % refs: []
 % provenance: newly-derived
+% notes: "The tiers are disjoint (def:tiers): a run that reaches the reliable bound has also formed a floating-point bound, a second number, which is recorded beside the headline and does not carry the key length. The headline rule therefore names both bound tiers."
 % lean:
 % ---
 
-A run reaches the \tref{certified} tier only where its certified evaluation
-succeeds, which is the business of the solver that forms the number
-(\xref{meat-core/frank-wolfe/req:certified-evaluation}); the rule below only
-says how the tiers a run reaches are reported.
+A run reaches the \tref{\tierenclosed} tier only where its certified
+evaluation succeeds, which is the business of the solver that forms the
+number (\xref{meat-core/frank-wolfe/req:certified-evaluation}); the rule
+below only says how the tiers a run reaches are reported.
 
 \begin{requirement}\label{req:tiers}
-Every run that reports a key rate reports it at every tier of
+Every run that reports a key rate reports a number at every tier of
 Definition~\ref{def:tiers} that it reaches: the estimate always, the
-first-order number wherever the hypotheses of the claim that establishes it
-held, and the certified number wherever the requirement of the solver that
+\tref{\tierfloat} wherever the hypotheses of the claim that establishes it
+held, and the \tierenclosed{} wherever the requirement of the solver that
 forms it reports it at that tier, which may withhold the tier from a number
 that meets Definition~\ref{def:tiers}\,(iii) but rests on an upstream
 premise; together with the field
 \iface{reported_tier}, which names the strongest tier reached, the tier that
-carries the run's claim. Where the first-order number is reported, the number
-at that strongest tier is the headline key rate, and the key length the run
-reports is formed from it; a number at a weaker tier is recorded beside it.
-No module reports a number under a tier stronger than the checks that number
-has passed support, and a request naming a tier that
+carries the run's claim. Where a number at the \tierfloat{} tier or at the
+\tierenclosed{} tier is reported, the number at that strongest tier is the
+headline key rate, and the key length the run reports is formed from it; a
+number at a weaker tier is recorded beside it.
+No module reports a number under a tier other than the one whose
+conditions it meets and the checks it has passed support, and a request naming a tier that
 Definition~\ref{def:tiers} does not list is refused as an unknown tier.
 \end{requirement}

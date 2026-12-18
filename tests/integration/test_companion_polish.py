@@ -224,7 +224,7 @@ def _rate(record: dict[str, Any]) -> dict[str, Any]:
 def test_the_polish_s_points_are_evaluated_beside_the_search_s() -> None:
     """Item (i), (iii), (vi): the polish runs, its points count, the record says so.
 
-    The run's first-order number is the largest bracket on the companion over
+    The run's first-order bound is the largest bracket on the companion over
     the points of both sets; each point names its set; the polish's record
     names its start, share, method, cap, points and stop cause. With no wall
     budget (an explicit FW run of 20 iterations) the cap alone bounds it.
@@ -565,7 +565,7 @@ def test_the_small_probability_regime_keeps_a_positive_key(dark: str) -> None:
     rate = record["payload"]["stages"]["key_rate"]
     bracket = rate["reference_bracket"]
     assert rate["key_length"] is not None and rate["key_length"] > 0
-    assert rate["reported_tier"] == "certified"
+    assert rate["reported_tier"] == "enclosed_bound"
     assert rate["certified"]["declaration"] == "reference_companion"
     snapped = bracket["snapped"]["h_lb"]
     assert snapped > 0

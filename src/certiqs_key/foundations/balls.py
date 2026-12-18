@@ -1,4 +1,4 @@
-"""Ball arithmetic for the certified tier: matrix enclosures and matrix functions.
+"""Ball arithmetic for the ``enclosed_bound`` tier: matrix enclosures and functions.
 
 ``foundations/def:tiers`` (iii): a computation is *rigorously enclosed* when each
 operation returns a set containing its exact result at every value its inputs'

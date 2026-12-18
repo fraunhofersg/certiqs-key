@@ -1,6 +1,6 @@
 # Record excerpts
 
-Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id 2fb6d5b7e8a4e8408f1f8ce77d793499932b205e9904788ed51cc86ff9869fa8. [Back to the report](report.md)
+Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id cfe61aa7cb329f87a149f4ff38a1e936215a589759aacb317100ea18bf7bb119. [Back to the report](report.md)
 
 ## <a id="p-.payload.channel_interface.source_model"></a>/payload/channel_interface/source_model
 
@@ -490,110 +490,110 @@ Every record value the key-rate report cites, once, under its JSON pointer (RFC 
 | `evaluations/0/h_low` | 0.022176449198268538 |
 | `evaluations/0/key_length` | 0 |
 | `evaluations/0/phase` | coarse |
-| `evaluations/0/reason` | certified_reported |
+| `evaluations/0/reason` | enclosed_bound_reported |
 | `evaluations/0/relative_gap` | 0.00011751067865757876 |
 | `evaluations/0/score` | -2697580.3810124137 |
-| `evaluations/0/seconds` | 63.22003740002401 |
+| `evaluations/0/seconds` | 71.53154409999843 |
 | `evaluations/0/set_aside` | — |
 | `evaluations/1/alpha` | 1.00007578583 |
 | `evaluations/1/h_lb` | 0.022170574758793016 |
 | `evaluations/1/h_low` | 0.022171137740138357 |
 | `evaluations/1/key_length` | 0 |
 | `evaluations/1/phase` | coarse |
-| `evaluations/1/reason` | certified_reported |
+| `evaluations/1/reason` | enclosed_bound_reported |
 | `evaluations/1/relative_gap` | 2.5118838835655202e-05 |
 | `evaluations/1/score` | -93490.59358602762 |
-| `evaluations/1/seconds` | 36.24621469993144 |
+| `evaluations/1/seconds` | 40.185368600010406 |
 | `evaluations/1/set_aside` | — |
 | `evaluations/2/alpha` | 1.00057434918 |
 | `evaluations/2/h_lb` | 0.02212957459067009 |
 | `evaluations/2/h_low` | 0.02213068305011337 |
 | `evaluations/2/key_length` | 249431 |
 | `evaluations/2/phase` | coarse |
-| `evaluations/2/reason` | certified_reported |
+| `evaluations/2/reason` | enclosed_bound_reported |
 | `evaluations/2/relative_gap` | 5.005095675984007e-05 |
 | `evaluations/2/score` | 249431.0 |
-| `evaluations/2/seconds` | 22.717906899983063 |
+| `evaluations/2/seconds` | 26.66428339999402 |
 | `evaluations/2/set_aside` | — |
 | `evaluations/3/alpha` | 1.00435275282 |
 | `evaluations/3/h_lb` | 0.021811680981667834 |
 | `evaluations/3/h_low` | 0.02181202355574533 |
 | `evaluations/3/key_length` | 289368 |
 | `evaluations/3/phase` | coarse |
-| `evaluations/3/reason` | certified_reported |
+| `evaluations/3/reason` | enclosed_bound_reported |
 | `evaluations/3/relative_gap` | 1.570091860707826e-05 |
 | `evaluations/3/score` | 289368.0 |
-| `evaluations/3/seconds` | 17.077435399987735 |
+| `evaluations/3/seconds` | 19.943017499987036 |
 | `evaluations/3/set_aside` | — |
 | `evaluations/4/alpha` | 1.03298769777 |
 | `evaluations/4/h_lb` | 0.018945976585700842 |
 | `evaluations/4/h_low` | 0.018946361836105055 |
 | `evaluations/4/key_length` | 246634 |
 | `evaluations/4/phase` | coarse |
-| `evaluations/4/reason` | certified_reported |
+| `evaluations/4/reason` | enclosed_bound_reported |
 | `evaluations/4/relative_gap` | 2.034087370287701e-05 |
 | `evaluations/4/score` | 246634.0 |
-| `evaluations/4/seconds` | 10.386745700030588 |
+| `evaluations/4/seconds` | 11.58023520000279 |
 | `evaluations/4/set_aside` | — |
 | `evaluations/5/alpha` | 1.25 |
 | `evaluations/5/h_lb` | 0.00897192370687863 |
 | `evaluations/5/h_low` | 0.008972089236669615 |
 | `evaluations/5/key_length` | 77864 |
 | `evaluations/5/phase` | coarse |
-| `evaluations/5/reason` | certified_reported |
+| `evaluations/5/reason` | enclosed_bound_reported |
 | `evaluations/5/relative_gap` | 1.8449161408776396e-05 |
 | `evaluations/5/score` | 77864.0 |
-| `evaluations/5/seconds` | 9.504157499992289 |
+| `evaluations/5/seconds` | 10.502162800024962 |
 | `evaluations/5/set_aside` | — |
 | `evaluations/6/alpha` | 1.00269849392 |
 | `evaluations/6/h_lb` | 0.021953796214154987 |
 | `evaluations/6/h_low` | 0.021954183820141356 |
 | `evaluations/6/key_length` | 287559 |
 | `evaluations/6/phase` | refine |
-| `evaluations/6/reason` | certified_reported |
+| `evaluations/6/reason` | enclosed_bound_reported |
 | `evaluations/6/relative_gap` | 1.764749529198988e-05 |
 | `evaluations/6/score` | 287559.0 |
-| `evaluations/6/seconds` | 12.263528699986637 |
+| `evaluations/6/seconds` | 13.749967999989167 |
 | `evaluations/6/set_aside` | — |
 | `evaluations/7/alpha` | 1.00702112275 |
 | `evaluations/7/h_lb` | 0.021572784056513254 |
 | `evaluations/7/h_low` | 0.02157397137555446 |
 | `evaluations/7/key_length` | 287926 |
 | `evaluations/7/phase` | refine |
-| `evaluations/7/reason` | certified_reported |
+| `evaluations/7/reason` | enclosed_bound_reported |
 | `evaluations/7/relative_gap` | 5.5031770934384137e-05 |
 | `evaluations/7/score` | 287926.0 |
-| `evaluations/7/seconds` | 10.953313699923456 |
+| `evaluations/7/seconds` | 12.012335800012806 |
 | `evaluations/7/set_aside` | — |
 | `evaluations/8/alpha` | 1.01267847112 |
 | `evaluations/8/h_lb` | 0.02103411271537088 |
 | `evaluations/8/h_low` | 0.021034466287732156 |
 | `evaluations/8/key_length` | 280675 |
 | `evaluations/8/phase` | refine |
-| `evaluations/8/reason` | certified_reported |
+| `evaluations/8/reason` | enclosed_bound_reported |
 | `evaluations/8/relative_gap` | 1.6807469859925378e-05 |
 | `evaluations/8/score` | 280675.0 |
-| `evaluations/8/seconds` | 12.708188700024039 |
+| `evaluations/8/seconds` | 14.099158099998021 |
 | `evaluations/8/set_aside` | — |
 | `evaluations/9/alpha` | 1.00487283566 |
 | `evaluations/9/h_lb` | 0.021766207428938908 |
 | `evaluations/9/h_low` | 0.02176647264519413 |
 | `evaluations/9/key_length` | 289330 |
 | `evaluations/9/phase` | refine |
-| `evaluations/9/reason` | certified_reported |
+| `evaluations/9/reason` | enclosed_bound_reported |
 | `evaluations/9/relative_gap` | 1.2180338371341551e-05 |
 | `evaluations/9/score` | 289330.0 |
-| `evaluations/9/seconds` | 11.918911299901083 |
+| `evaluations/9/seconds` | 13.714492300001439 |
 | `evaluations/9/set_aside` | — |
 | `evaluations/10/alpha` | 1.00388817896 |
 | `evaluations/10/h_lb` | 0.021851140099320165 |
 | `evaluations/10/h_low` | 0.02185236592471818 |
 | `evaluations/10/key_length` | 289215 |
 | `evaluations/10/phase` | refine |
-| `evaluations/10/reason` | certified_reported |
+| `evaluations/10/reason` | enclosed_bound_reported |
 | `evaluations/10/relative_gap` | 5.609034896673432e-05 |
 | `evaluations/10/score` | 289215.0 |
-| `evaluations/10/seconds` | 13.708134400076233 |
+| `evaluations/10/seconds` | 15.742918200005079 |
 | `evaluations/10/set_aside` | — |
 | `h_lb` | 0.021811680981667834 |
 | `h_low` | 0.02181202355574533 |
@@ -1326,7 +1326,7 @@ gen, gen:Z\|X, gen:Z\|nc, gen:Z\|mc, gen:Z\|H, gen:Z\|V, gen:Z\|D, gen:Z\|A, gen
 | `alpha` | 1.00435275282 |
 | `assumption_ids` | A-KEYREG, A-HASH, A-SEED, A-FIXED, A-CONFORM, A-AUTH, A-LAB, A-RHOM, A-SEQ |
 | `assumption_ledger` | key_register, pa_hash_family, post_processing_seeds, parameters_fixed_before_run, post_processing_as_analysed, classical_channel_authenticated, laboratory_sealed, laboratory_sealed, round_homogeneity_declaration, sequential_round_model |
-| `assurance_reason` | first_order_reported |
+| `assurance_reason` | float_bound_reported |
 | `backend/numpy` | 2.5.3 |
 | `backend/oracle/capabilities` | choi_form, complex_hermitian_psd, direct_sum_sectors, equality_rows, inequality_rows |
 | `backend/oracle/max_sector_dim` | — |
@@ -1479,7 +1479,7 @@ gen, gen:Z\|X, gen:Z\|nc, gen:Z\|mc, gen:Z\|H, gen:Z\|V, gen:Z\|D, gen:Z\|A, gen
 | `certified/premises` | \[\] |
 | `certified/reasons` | \[\] |
 | `certified/resting_blocks` | \[\] |
-| `certified/seconds` | 0.1975778000196442 |
+| `certified/seconds` | 0.22560320000047795 |
 | `certified/status` | certified |
 | `certified/working_precision_bits` | 128 |
 | `claim_roots` | meat-core/frank-wolfe/cor:fo-reference, meat-core/frank-wolfe/cor:certified-keylength, meat-core/frank-wolfe/cor:certified-keylength-reference, meat-core/cor:keylength-bound |
@@ -1545,8 +1545,8 @@ gen, gen:Z\|X, gen:Z\|nc, gen:Z\|mc, gen:Z\|H, gen:Z\|V, gen:Z\|D, gen:Z\|A, gen
 | `joint_solver/search` | auto |
 | `joint_solver/warm_start` | — |
 | `key_length` | 289368 |
-| `key_length_reason` | certified_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; the first-order number and its key length are recorded beside it |
-| `key_length_reason_code` | certified_reported |
+| `key_length_reason` | enclosed_bound_reported: the bracket was formed again at the run's final points from the declaration's data with every arithmetic step exact or rigorously enclosed (frank-wolfe/req:certified-evaluation), and the key length is computed exactly from max{0, h_cert} by frank-wolfe/cor:certified-keylength; h_lb and its key length are recorded beside it |
+| `key_length_reason_code` | enclosed_bound_reported |
 | `map_validation_report/alice_sectors` | A |
 | `map_validation_report/declaration_admitted_exactly` | true |
 | `map_validation_report/factor_labels` | alice_station, bob_station |
@@ -1567,8 +1567,8 @@ gen, gen:Z\|X, gen:Z\|nc, gen:Z\|mc, gen:Z\|H, gen:Z\|V, gen:Z\|D, gen:Z\|A, gen
 | `map_validation_report/hsupp_reference_band/relative_to` | the largest singular value of the pair's Kraus stack |
 | `map_validation_report/hsupp_reference_band/support_cutoff` | 1e-12 |
 | `mathematical_spec_version` | meat-core@1.28.0 |
-| `module_versions/meat-core` | 1.32.0 |
-| `module_versions/meat-core/frank-wolfe` | 0.19.0 |
+| `module_versions/meat-core` | 1.33.0 |
+| `module_versions/meat-core/frank-wolfe` | 0.20.0 |
 | `net_key_length` | 289368 |
 | `optimized_q/gen` | 0.025837294117647056 |
 | `optimized_q/gen_X_A` | 0.0 |
@@ -1649,7 +1649,7 @@ gen, gen:Z\|X, gen:Z\|nc, gen:Z\|mc, gen:Z\|H, gen:Z\|V, gen:Z\|D, gen:Z\|A, gen
 | `optimized_q/test_nc_Z` | 0.0 |
 | `optimized_q/test_nc_mc` | 1.2266942568255694e-07 |
 | `optimized_q/test_nc_nc` | 0.07190198140224942 |
-| `optimizer_certificate` | an object of 16 fields (300,612 characters); not shown, see the record |
+| `optimizer_certificate` | an object of 16 fields (300,625 characters); not shown, see the record |
 | `oracle_diagnostics` | a list of 35 items (229,205 characters); not shown, see the record |
 | `per_iterate` | a list of 35 items (20,788 characters); not shown, see the record |
 | `predicted_statistics/gen` | 0.02582508781449527 |
@@ -2251,8 +2251,8 @@ gen, gen:Z\|X, gen:Z\|nc, gen:Z\|mc, gen:Z\|H, gen:Z\|V, gen:Z\|D, gen:Z\|A, gen
 | Field | Value |
 | --- | --- |
 | `assessment_count` | 35 |
-| `assessment_history` | a list of 35 items (6,509 characters); not shown, see the record |
-| `attempts` | a list of 4 items (10,643 characters); not shown, see the record |
+| `assessment_history` | a list of 35 items (6,510 characters); not shown, see the record |
+| `attempts` | a list of 4 items (10,651 characters); not shown, see the record |
 | `best_contributing_candidate` | an object of 5 fields (13,173 characters); not shown, see the record |
 | `budget_overrun_seconds` | 0.0 |
 | `budget_seconds` | 540.0 |
@@ -2273,44 +2273,44 @@ gen, gen:Z\|X, gen:Z\|nc, gen:Z\|mc, gen:Z\|H, gen:Z\|V, gen:Z\|D, gen:Z\|A, gen
 | `max_iterations_caps` | fw |
 | `method` | auto |
 | `policy` | candidate-portfolio-v5 |
-| `preparation_seconds` | 2.093656299985014 |
+| `preparation_seconds` | 2.227188999997452 |
 | `relative_gap` | 1.570091860707826e-05 |
-| `resolved_allocations/0/allocated_seconds` | 134.9177499000216 |
-| `resolved_allocations/0/assessment_reserve_seconds` | 0.1560133999446407 |
+| `resolved_allocations/0/allocated_seconds` | 134.9095927749877 |
+| `resolved_allocations/0/assessment_reserve_seconds` | 0.17155870000715367 |
 | `resolved_allocations/0/budget_share` | 0.25 |
-| `resolved_allocations/0/deadline_seconds` | 135.0907368999906 |
+| `resolved_allocations/0/deadline_seconds` | 135.09966297500068 |
 | `resolved_allocations/0/method` | factor |
 | `resolved_allocations/0/normalized_remaining_share` | 0.25 |
-| `resolved_allocations/0/remaining_seconds` | 539.6709996000864 |
+| `resolved_allocations/0/remaining_seconds` | 539.6383710999798 |
 | `resolved_allocations/0/remaining_supported_share` | 1.0 |
 | `resolved_allocations/0/resumed` | false |
 | `resolved_allocations/0/source` | cold |
 | `resolved_allocations/0/stage` | 0 |
-| `resolved_allocations/0/start_seconds` | 0.17298699996899813 |
-| `resolved_allocations/1/allocated_seconds` | 352.1911943575833 |
-| `resolved_allocations/1/assessment_reserve_seconds` | 0.11407466364361232 |
+| `resolved_allocations/0/start_seconds` | 0.1900702000129968 |
+| `resolved_allocations/1/allocated_seconds` | 350.8349603494862 |
+| `resolved_allocations/1/assessment_reserve_seconds` | 0.13668227575853412 |
 | `resolved_allocations/1/budget_share` | 0.5 |
-| `resolved_allocations/1/deadline_seconds` | 363.7903281576 |
+| `resolved_allocations/1/deadline_seconds` | 364.4458375494869 |
 | `resolved_allocations/1/method` | entropy |
 | `resolved_allocations/1/normalized_remaining_share` | 0.6666666666666666 |
-| `resolved_allocations/1/remaining_seconds` | 528.286791536375 |
+| `resolved_allocations/1/remaining_seconds` | 526.2524405242293 |
 | `resolved_allocations/1/remaining_supported_share` | 0.75 |
 | `resolved_allocations/1/resumed` | false |
 | `resolved_allocations/1/source` | cold |
 | `resolved_allocations/1/stage` | 1 |
-| `resolved_allocations/1/start_seconds` | 11.599133800016716 |
-| `resolved_allocations/2/allocated_seconds` | 316.83196784649044 |
-| `resolved_allocations/2/assessment_reserve_seconds` | 0.11371085589053109 |
+| `resolved_allocations/1/start_seconds` | 13.610877200000687 |
+| `resolved_allocations/2/allocated_seconds` | 315.57774168177275 |
+| `resolved_allocations/2/assessment_reserve_seconds` | 0.13651059705914712 |
 | `resolved_allocations/2/budget_share` | 0.15 |
-| `resolved_allocations/2/deadline_seconds` | 328.66497724642977 |
+| `resolved_allocations/2/deadline_seconds` | 329.4783282817807 |
 | `resolved_allocations/2/method` | corrective |
 | `resolved_allocations/2/normalized_remaining_share` | 0.6 |
-| `resolved_allocations/2/remaining_seconds` | 528.0532797441119 |
+| `resolved_allocations/2/remaining_seconds` | 525.9629028029449 |
 | `resolved_allocations/2/remaining_supported_share` | 0.25 |
 | `resolved_allocations/2/resumed` | false |
 | `resolved_allocations/2/source` | best |
 | `resolved_allocations/2/stage` | 2 |
-| `resolved_allocations/2/start_seconds` | 11.833009399939328 |
+| `resolved_allocations/2/start_seconds` | 13.900586600007955 |
 | `resolved_schedule/0/budget_share` | 0.25 |
 | `resolved_schedule/0/method` | factor |
 | `resolved_schedule/0/start` | cold |
@@ -2329,7 +2329,7 @@ gen, gen:Z\|X, gen:Z\|nc, gen:Z\|mc, gen:Z\|H, gen:Z\|V, gen:Z\|D, gen:Z\|A, gen
 | `resolved_schedule/3/unsupported_reason` | — |
 | `resume_rule` | once the schedule is done, time left (at least 0.05 of the budget) goes to one more run, from the best assessed point, of each search its own deadline cut while it was raising the assessed bracket: the factor search (also for the entropy stage's polish) and a corrective series whose last probe progressed and stopped at its stage deadline, by their schedule shares; a Frank-Wolfe stage is never resumed, its work being capped by max_iterations |
 | `returned_candidate_role` | best_original_objective |
-| `solver_seconds` | 12.061095400014892 |
+| `solver_seconds` | 14.182208100013668 |
 | `termination` | relative_gap_met |
 
 ## <a id="p-.payload.stages.key_rate.security_gates.accumulation_branch"></a>/payload/stages/key_rate/security_gates/accumulation_branch

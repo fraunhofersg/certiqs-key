@@ -1548,7 +1548,7 @@ def _run_slice(
             ),
             certification_withheld=certification_withheld(prepared),
             # foundations/req:snap-reference (iv): a strict_snaps run forms no
-            # certified number on the snapped declaration in place of the
+            # h_cert on the snapped declaration in place of the
             # companion's (frank-wolfe/req:certified-evaluation (i)).
             strict_snaps=_declares_strict(device),
         )
@@ -1655,8 +1655,8 @@ def _run_slice(
     # owns the stage computed the number and is not the one refusing, which
     # the stage detail says (``refused_by``). See :mod:`certiqs_key.runs.
     # plausibility` for the derivation, for why the bound and not the
-    # estimate is compared, and for the two comparisons: exact on a certified
-    # number, relative to the ceiling otherwise. A searched run that meets this
+    # estimate is compared, and for the two comparisons: exact on h_cert,
+    # relative to the ceiling otherwise. A searched run that meets this
     # refusal at any alpha is refused as a whole by the search
     # (runs/alpha_search.py).
     if plausibility.exceeded:

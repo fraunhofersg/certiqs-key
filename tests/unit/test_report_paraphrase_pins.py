@@ -7,9 +7,9 @@ regenerates from the claim headers. Two kinds of report prose are written by
 hand and only paraphrase claims: the run-tier sentences of
 ``src/certiqs_key/runs/report/explain.py`` (each listed in its ``PARAPHRASES``
 with the claims it leans on) and the glossary texts of
-``src/certiqs_key/runs/report/glossary.yaml`` (each naming its claim in
-``see``). Nothing regenerates those, so when a claim's statement changes the
-prose may silently say something the claim no longer says.
+``src/certiqs_key/runs/report/glossary.yaml`` (each term and each tier naming
+its claim in ``see``). Nothing regenerates those, so when a claim's statement
+changes the prose may silently say something the claim no longer says.
 
 THE GUARD. For every claim the prose paraphrases, ``data/
 report_paraphrase_pins.json`` holds a digest of the claim's STATEMENT (the
@@ -36,7 +36,7 @@ import sys
 from pathlib import Path
 
 from certiqs_key.runs.report.explain import PARAPHRASES
-from certiqs_key.runs.report.glossary import terms
+from certiqs_key.runs.report.glossary import terms, tiers
 
 ROOT = Path(__file__).resolve().parents[2]
 PINS = Path(__file__).resolve().parent / "data" / "report_paraphrase_pins.json"
@@ -90,6 +90,8 @@ def _prose() -> dict[str, list[str]]:
             found.setdefault(term.see_claim, []).append(
                 f"glossary.yaml '{term.term}'"
             )
+    for entry in tiers():
+        found.setdefault(entry.see, []).append(f"glossary.yaml tier '{entry.id}'")
     return {claim: sorted(names) for claim, names in sorted(found.items())}
 
 

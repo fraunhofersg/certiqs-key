@@ -175,7 +175,7 @@ class RunRefusalReason(StrEnum):
     #: acceptance set (``meat-core/prop:value-range`` (ii);
     #: :mod:`certiqs_key.runs.plausibility`; record schema 0.25.0): the
     #: accepted statistics contradict the declared model. Since 0.35.0 the
-    #: comparison is exact on a certified number, and an outer alpha search
+    #: comparison is exact on h_cert, and an outer alpha search
     #: that meets it stops and refuses the run as a whole
     #: (:mod:`certiqs_key.runs.alpha_search`).
     ENTROPY_BOUND_ABOVE_KEY_CEILING = "entropy_bound_above_key_ceiling"

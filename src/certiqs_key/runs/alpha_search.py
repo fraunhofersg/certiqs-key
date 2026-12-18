@@ -223,6 +223,7 @@ from pathlib import Path
 from typing import Any
 
 from certiqs_key.meat_core.finitekey.consistency import Alpha0Rule
+from certiqs_key.meat_core.finitekey.keylength import ceil_log2_reciprocal
 from certiqs_key.runs.config import AlphaSearchError, AlphaSearchSettings, RunConfig
 from certiqs_key.runs.errors import RunRefusalReason
 from certiqs_key.runs.flow import StageChild
@@ -637,7 +638,7 @@ def _no_key_reason(result: AlphaSearchResult) -> str:
         "(error correction, the verification hash and privacy amplification)"
     )
     if best.point.score < 0:
-        # The score reads the first-order h_lb; a certified run's length is
+        # The score reads the first-order h_lb; at enclosed_bound a length is
         # computed from h_cert, so the shortfall is the ranking's, not the
         # length's (module docstring, "WHAT IT RANKS").
         text += (
@@ -821,8 +822,8 @@ def unclamped_length(
     return (
         rounds * h_lb
         - lambda_ec
-        - math.ceil(math.log2(1.0 / eps_ev))
-        - alpha / (alpha - 1.0) * math.log2(1.0 / eps_pa)
+        - ceil_log2_reciprocal(eps_ev)
+        + alpha / (alpha - 1.0) * math.log2(eps_pa)
         + 1.0
     )
 

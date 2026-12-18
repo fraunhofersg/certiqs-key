@@ -58,9 +58,9 @@ key rate:
 | Field | Meaning |
 | --- | --- |
 | key length $\ell$ | final key bits for $n$ rounds. This is the headline. |
-| tier | `estimate` (backs no key length), `first-order` (a bound proved in exact arithmetic, evaluated in floating point) or `certified` (every arithmetic step exact or rigorously enclosed) |
-| `h_lb` | a lower bound on the entropy per round, valid when the solver's linear subproblems are solved exactly |
-| `h_low` | the objective at the solver's last point: an upper estimate, shown as a diagnostic, never a bound |
+| tier | `estimate` (backs no key length), `float_bound` (a bound proved in exact arithmetic, evaluated in floating point) or `enclosed_bound` (every arithmetic step exact or rigorously enclosed); a report shows each by its label |
+| `h_lb` | a lower bound on the entropy per round in exact arithmetic, where the points it reads have positive probabilities and maximal support (`meat-core/frank-wolfe/thm:firstorder`); evaluated in floating point. At `enclosed_bound` the key length is computed from h_cert, the same bound with every step exact or enclosed |
+| `h_low` | the objective at the solver's last point: an estimate of the minimum, shown as a diagnostic, never a bound |
 | Frank-Wolfe gap | the solver's convergence measure at its last point: `h_low` minus the gap is the lower bound from that point, and `h_lb` is the best such bound over the run. A large gap means the solver has not converged: `h_lb` is still valid but may lie well below the true minimum, which costs key |
 
 $$\ell=\max\Big\{0,\Big\lfloor n\max\{0,h_{\mathrm{lb}}\}-\lambda_{\mathrm{EC}}

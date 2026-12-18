@@ -481,10 +481,18 @@ def test_the_two_live_rungs_are_the_frozen_ones_and_there_is_no_third() -> None:
     nor its refusal string appears anywhere this module emits.
     """
     from certiqs_key.foundations.assurance import Assurance
+    from certiqs_key.runs.report.glossary import tier_from_deprecated
 
-    assert tuple(str(member) for member in Assurance) == registry.ASSURANCE_VALUES_1_0_0
+    # The frozen registry records contract 1.0.0's labels; the live enum
+    # carries the identifiers, so the frozen strings are translated through
+    # the term list's deprecated labels (foundations/tier-rename).
+    assert tuple(str(member) for member in Assurance) == tuple(
+        tier_from_deprecated(label) for label in registry.ASSURANCE_VALUES_1_0_0
+    )
     # def:tiers (iii) as amended: the name is the live third label.
-    assert registry.SHELVED_TIER_NAME in {str(member) for member in Assurance}
+    assert tier_from_deprecated(registry.SHELVED_TIER_NAME) in {
+        str(member) for member in Assurance
+    }
     assert registry.SHELVED_TIER_REFUSAL in RETIRED_REFUSAL_REASONS
     document = _document(INTERFACE)
     retired = {row["name"] for row in document["retired_parameter_rows"]}
@@ -494,7 +502,7 @@ def test_the_two_live_rungs_are_the_frozen_ones_and_there_is_no_third() -> None:
         row for row in document["outputs"] if row["name"] == "reported_tier"
     )
     assert "estimate" in tier_row["domain"]
-    assert "first-order" in tier_row["domain"]
+    assert "float_bound" in tier_row["domain"]
 
 
 def test_the_parameters_are_the_seven_the_interface_records() -> None:

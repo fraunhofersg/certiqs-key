@@ -83,7 +83,12 @@ mathematics is specific to a protocol, so every module may use it.
 6. **Three tiers, and only their vocabulary and reporting.** `def:tiers` and
    `req:tiers` fix the labels, the rule that each tier a run reaches is
    reported with the strongest named as the one that carries the claim, and
-   the refusal of any other tier. What the first-order bound must not do
+   the refusal of any other tier. Each label says how its number was
+   computed: a floating-point bound is defined by its evaluation in floating
+   point with unbounded rounding, so a reliable bound is not also a
+   floating-point bound, and the tiers are disjoint rather than nested; a run
+   that reaches the reliable bound reports its floating-point bound beside
+   it as a second number. What the first-order bound must not do
    (named hypotheses, no gradient perturbation, the composite point after the
    clip) and how the certified evaluation forms its number are the
    Frank–Wolfe solver's own mathematics and stay in `meat-core/frank-wolfe`;
@@ -202,7 +207,7 @@ mathematics is specific to a protocol, so every module may use it.
       the receiver's exact window, where the receiver evaluates it in
       floating point, subtracts a declared slack from a computed eigenvalue
       under its assumption A-EIG, which it cannot verify, and a key length can
-      rest on it (never a key length at the certified tier). The claims state the exception with its limits (a
+      rest on it (never a key length at the reliable-bound tier). The claims state the exception with its limits (a
       supplier, a named assumption carried in its output). Filing that slack
       as a physical bound is rejected for the same reason: it bounds a
       floating-point evaluation error, and it is never derived from the

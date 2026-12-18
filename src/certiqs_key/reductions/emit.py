@@ -847,8 +847,8 @@ def _requested_assurance(value: object) -> str:
     value that is not one of the live rungs.
 
     THE ROW'S SUBJECT IS A VALUE THAT IS NOT ONE OF THE TIERS of
-    ``foundations/def:tiers`` -- ``estimate``, ``first-order`` and, under
-    PRINCIPLES.md section 10, ``certified`` -- which is
+    ``foundations/def:tiers`` -- ``estimate``, ``float_bound`` and, under
+    PRINCIPLES.md section 10, ``enclosed_bound`` -- which is
     exactly what ``requested_assurance_unknown`` names; a string that is no
     tier receives that reason, and only a value of another type is malformed.
 
@@ -877,7 +877,7 @@ def _live_rungs() -> tuple[str, ...]:
 
     THERE IS NO SHELVED RUNG TO LEAVE OUT. Every member of
     :class:`~certiqs_key.foundations.assurance.Assurance` is a
-    tier of ``foundations/def:tiers`` (``certified`` among them,
+    tier of ``foundations/def:tiers`` (``enclosed_bound`` among them,
     PRINCIPLES.md section 10), so the ladder is the whole enum and
     the row refuses anything outside it under ``requested_assurance_unknown``.
     """

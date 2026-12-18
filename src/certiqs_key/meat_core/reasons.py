@@ -143,7 +143,7 @@ ledger's order, in the shape of :mod:`certiqs_key.domain.bindings`;
 ``A-LMO`` IS THE SUBMODULE'S and is emitted on no run: both linear minima of a
 bracket are bounded exactly, the feasible one from the oracle's dual
 (``frank-wolfe/lem:feasible-side-dual``,
-``frank-wolfe/req:verified-feasible-side``), so no first-order number rests on
+``frank-wolfe/req:verified-feasible-side``), so no first-order bound rests on
 a solver's optimality. Its key stays in the submodule's interface, which the
 claim-closure table reads; this module emits no row for it. The core's docking
 claims (``lem:estimate``, ``cor:keylength-bound``) assert nothing about how a
@@ -212,7 +212,7 @@ __all__ = [
 
 
 class AssuranceReason(StrEnum):
-    """Why a run reports ``estimate`` rather than ``first-order``.
+    """Why a run reports ``estimate`` rather than ``float_bound``.
 
     EIGHT STRINGS: the four WITHDRAWAL reasons of
     ``frank-wolfe/req:first-order-withdrawal``, two that name WHICH acceptance-set
@@ -399,7 +399,7 @@ class RefusalReason(StrEnum):
     #: The corner is REAL and reachable: at
     #: ``eps_PA = eps_EV = 1``, ``lambda_EC = 0``, ``n = 1`` the right-hand
     #: side of ``eq:keylength-h`` is 1, and a length there at
-    #: ``reported_tier`` first-order would contradict ``cor:keylength-bound``
+    #: ``reported_tier`` ``float_bound`` would contradict ``cor:keylength-bound``
     #: (b), which singles the corner out in its proof and disowns it -- "the
     #: corner carries no security claim, which is why the clause excludes it
     #: rather than claiming it".
@@ -407,7 +407,7 @@ class RefusalReason(StrEnum):
     #: THE ARITHMETIC OF ``eq:keylength-h`` IS UNTOUCHED, which is the whole
     #: shape of the decision: the expression still computes what the claim says
     #: it computes, and what the gate removes is the ADVERTISEMENT of a
-    #: first-order key-length claim at a parameter point the claim disowns. It
+    #: key-length claim from ``h_lb`` at a parameter point the claim disowns. It
     #: is a DISCLOSED SCOPE NARROWING -- the claims admit the corner and this
     #: implementation refuses it -- and never a reading of a claim.
     #:
@@ -425,7 +425,7 @@ class RefusalReason(StrEnum):
     NEGATIVE_OBJECTIVE = "negative_objective"
 
     #: A run whose ``certified_evaluation`` option is ``strict`` and that is not
-    #: reported at the certified tier (``frank-wolfe/req:certified-evaluation``
+    #: reported at the ``enclosed_bound`` tier (``frank-wolfe/req:certified-evaluation``
     #: (viii)); names the evaluation's reasons. No key length is reported.
     CERTIFICATION_REFUSED = "certification_refused"
 
@@ -620,8 +620,8 @@ KEY_LENGTH_ROWS: Final[tuple[AssumptionId, ...]] = (
     AssumptionId.A_LAB,
 )
 
-#: THE OWN ROWS A REPORTED FIRST-ORDER BOUND RESTS ON, emitted on every run
-#: that reports one, with or without a key length: the
+#: THE OWN ROWS THE FIRST-ORDER BOUND RESTS ON WHERE A RUN REPORTS IT,
+#: emitted on every run that reports one, with or without a key length: the
 #: bound is ``frank-wolfe/thm:firstorder``, which rests through
 #: ``thm:accumulated-entropy`` and ``lem:product-marginal`` on A-SEED (v) and
 #: A-LAB. A subset of :data:`KEY_LENGTH_ROWS`, emitted in

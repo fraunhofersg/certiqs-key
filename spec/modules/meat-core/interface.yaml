@@ -598,8 +598,8 @@ not_inputs:
 # ---------------------------------------------------------------------------
 # outputs
 #   Every run reports the number of every tier it reaches -- the estimate;
-#   where the submodule's hypotheses held, the first-order bound; and where
-#   its certified evaluation succeeded, the certified number -- with
+#   where the submodule's hypotheses held, the floating-point bound; and
+#   where its certified evaluation succeeded, the reliable bound -- with
 #   `reported_tier` naming the strongest, which carries the claim. A caller never receives a
 #   stronger label than the checks support, and no number is silently
 #   upgraded (spec/architecture.md 2.8; foundations/req:tiers;
@@ -744,26 +744,28 @@ outputs:
     type: enum
     presence: always
     domain: >-
-      One of the three tiers of foundations/def:tiers, `estimate`,
-      `first-order` and `certified`, and the vocabulary is foundations' and
-      not this module's. `certified` exactly when the submodule's certified
-      evaluation reports a certified number and a `key_length` is emitted
-      from it (frank-wolfe/req:certified-evaluation (vi), (vii));
-      `first-order` when `h_lb` is present, a `key_length` is emitted from it
-      and the run is not certified; `estimate` otherwise. The field names the
+      One of the three tiers of foundations/def:tiers by its identifier,
+      `estimate`, `float_bound` and `enclosed_bound` (the estimate, the
+      floating-point bound and the reliable bound), and the vocabulary is
+      foundations' and not this module's. `enclosed_bound` exactly when the
+      submodule's certified evaluation reports a reliable bound and a
+      `key_length` is emitted from it (frank-wolfe/req:certified-evaluation
+      (vi), (vii)); `float_bound` when `h_lb` is present, a `key_length` is
+      emitted from it and the run is not reported at the reliable bound;
+      `estimate` otherwise. The field names the
       strongest tier the run reached, the one whose number carries the run's
       claim, and the achieved tier is never silently upgraded, nor
       downgraded without a machine-readable reason.
     locator: "foundations/def:tiers; foundations/req:tiers; spec/architecture.md 2.8 (the tiers and the field); frank-wolfe/rem:fo-interface; frank-wolfe/cor:fo-keylength; frank-wolfe/req:certified-evaluation; frank-wolfe/cor:certified-keylength"
-    the_certified_tier: >-
-      A run is certified, never requested to be: the submodule's option
+    the_enclosed_bound_tier: >-
+      A run reaches the reliable bound, never requests it: the submodule's option
       `certified_evaluation` (on by default, off, or strict) decides whether
       the evaluation runs and whether a run that certifies no point refuses,
       and the tier reached is decided by the evaluation alone
       (frank-wolfe/req:certified-evaluation; `certified_evaluation` in
-      spec/modules/meat-core/frank-wolfe/interface.yaml). A certified run
-      records its first-order number and the key length formed from it
-      beside the certified ones. A request naming any tier
+      spec/modules/meat-core/frank-wolfe/interface.yaml). A run at the
+      reliable bound records its floating-point bound and the key length
+      formed from it beside the reliable ones. A request naming any tier
       foundations/def:tiers does not list is an unknown tier and is refused
       like any other (foundations/req:tiers).
 
@@ -771,8 +773,8 @@ outputs:
     symbol: ell
     type: "int, or absent"
     presence: >-
-      Emitted only on a run whose `reported_tier` is `first-order` or
-      `certified`, and formed from the number of that tier. Absent --
+      Emitted only on a run whose `reported_tier` is `float_bound` or
+      `enclosed_bound`, and formed from the number of that tier. Absent --
       not zero, not clamped -- when `h_lb` is absent, when h_low = +infinity,
       and on a declaration the run tier did not pass as the compiler's
       emission (req:compiled-declaration-only; `key_length_reason` then opens
@@ -783,15 +785,16 @@ outputs:
       expression of thm:keylength with no new floor and no additional term,
       where h is the lower bound on h_low the solver submodule established.
       The key-length corollaries ask no exact arithmetic of it, and at the
-      first-order tier none is required. On a run at the certified tier it
+      floating-point bound tier none is required. On a run at the reliable
+      bound tier it
       is ell_max at h, computed exactly: n h, lambda_ec and
       ceil(log2(1/eps_ev)) exactly, the term alpha/(alpha-1) log2(1/eps_pa)
       exactly where 1/eps_pa is a power of two and otherwise through a
       rigorous enclosure refined until the floor of the expression is decided
       (frank-wolfe/req:certified-evaluation (vi)). The warrant is cor:keylength-bound, and the
       instances this repository computes are frank-wolfe/cor:fo-keylength at
-      h = h_lb and, on a certified run, frank-wolfe/cor:certified-keylength at
-      h the certified number (on a reference companion with
+      h = h_lb and, on a run at the reliable bound,
+      frank-wolfe/cor:certified-keylength at h the reliable bound (on a reference companion with
       frank-wolfe/cor:certified-keylength-reference). The integer output is floored and a negative value reported
       as zero (req:reported-key-length); if h <= 0 no positive length
       satisfies the expression and no key is claimed (cor:keylength-bound
@@ -1004,7 +1007,7 @@ outputs:
       failed predicate, check or hypothesis, together with the block,
       outcome, sector or entry index at which it failed. A refusal emits no
       key length and no tier above `estimate`, and a withdrawal of the
-      first-order number is not a refusal of the run: the vocabulary
+      floating-point bound is not a refusal of the run: the vocabulary
       distinguishes the two.
     locator: "req:exact-admission; def:declaration (a declaration is exactly admissible or it is refused); frank-wolfe/req:first-order-withdrawal; frank-wolfe/req:negative-estimate-refused; the `fail_closed` rules"
 
@@ -1025,10 +1028,11 @@ outputs:
       frank-wolfe/cor:fo-reference where the bound is formed on the reference
       companion) whenever a bound is reported, beside lem:estimate where the
       length is withheld and beside cor:keylength-bound where it is reported;
-      and on a run reported at the certified tier
+      and on a run reported at the reliable bound
       frank-wolfe/cor:certified-keylength beside them, with
       frank-wolfe/cor:certified-keylength-reference on the reference
-      companion, neither adding a premise to the first-order length's. The
+      companion, neither adding a premise to the length formed from the
+      first-order bound. The
       rows, their keys and their emission rules are `assumption_ledger`
       below; what each assumption
       carries if violated is its claim file. The run manifest of
@@ -1266,7 +1270,7 @@ not_outputs:
     - item: "a lower bound from the validation oracle"
       detail: >-
         The alpha -> 1 limit of thm:oracle validates consistency and is not a
-        bound of any kind -- in particular it is not the first-order number
+        bound of any kind -- in particular it is not the first-order bound
         and no run may report it as one (req:limit-not-a-bound). Disagreement
         between an implementation and either reference value is a defect in
         the implementation, never a research question.
@@ -1424,7 +1428,7 @@ retired_parameter_rows:
       foundations/req:tiers), and
       frank-wolfe/rem:fo-interface states the two-numbers rule with no
       request in it: the tier is achieved, never requested. A request row
-      would reserve nothing and gate nothing: the certified tier too is
+      would reserve nothing and gate nothing: the reliable bound tier too is
       reached by the submodule's certified evaluation, whose option decides
       only whether the evaluation runs and whether its failure refuses
       (frank-wolfe/req:certified-evaluation).
@@ -1501,7 +1505,7 @@ conventions:
     admissible at every module boundary (foundations/req:boundary-admission).
     No claim here rests on a floating-point error budget and none is
     tracked: the optimiser's own rounding is trusted and unbudgeted, which
-    is what the `first-order` tier means. The one named exception is the
+    is what the floating-point bound tier means. The one named exception is the
     exact island below.
     Locator: def:declaration; foundations/req:exact-island;
     frank-wolfe/rem:fo-arithmetic.
@@ -1516,7 +1520,7 @@ conventions:
     vector of rationals per iterate and one convex combination. An
     implementation that admits a floating-point acceptance datum, or that
     forms the acceptance iterate in binary64, has left this contract and
-    withdraws the first-order number.
+    withdraws the floating-point bound.
     Locator: def:admissible-acceptance-set; frank-wolfe/rem:acc-side (alpha), (beta);
     frank-wolfe/req:acceptance-iterate-exact; frank-wolfe/rem:fo-iterate-checks.
     The implementation keeps the exact iterate's bit length bounded by
@@ -1606,12 +1610,12 @@ conventions:
     prop:frame-free-rows; req:frame-recorded; req:row-form-by-construction;
     req:row-form-record.
 
-  assurance_ladder: "estimate, first-order, certified"
+  assurance_ladder: "estimate, float_bound, enclosed_bound"
   assurance_ladder_note: >-
     Three tiers, each reported on every run that reaches it, with
     `reported_tier` naming the strongest, which carries the claim. The
     vocabulary lives in the foundations module (foundations/def:tiers;
-    spec/architecture.md 2.8) and not in this module. The certified tier is
+    spec/architecture.md 2.8) and not in this module. The reliable bound tier is
     reached by the submodule's certified evaluation, whose `strict` value of
     the option refuses a run that certifies no point; there is no other
     strict/lenient mode, no exact-rational mode and no per-run floating-point
@@ -1728,7 +1732,7 @@ conventions:
     emitted beside it (frank-wolfe/req:first-order-clamp) -- the two are
     handled oppositely, because one is a lower bound and the other is not.
     An iterate at which a hypothesis fails contributes no bracket to the
-    first-order number, and where no iterate is left the number is withdrawn
+    first-order bound, and where no iterate is left the number is withdrawn
     and the estimate stays, with a machine-readable reason
     (frank-wolfe/req:first-order-withdrawal); withdrawal is never a
     weakening of what the number means, there being no reduced form of the
@@ -2229,7 +2233,7 @@ fail_closed:
         eps_pa = eps_ev = 1, lambda_ec = 0 under a security statement that
         is empty -- and the arithmetic there is correct. What this rule
         decides is not the mathematics but what a run may advertise: a
-        record carrying key_length with reported_tier `first-order` at a
+        record carrying key_length with reported_tier `float_bound` at a
         parameter point the corollary disowns is the output PRINCIPLES.md
         section 2.3 refuses, and refusing the corner is the narrowing the
         engine can make while the claims stay as they are. The narrowing is
@@ -2330,7 +2334,7 @@ fail_closed:
       outcome: >-
         an iterate at which a check fails contributes no bracket, with a
         machine-readable reason naming the hypothesis that failed; where no
-        iterate is left the first-order number is withdrawn and the tier
+        iterate is left the floating-point bound is withdrawn and the tier
         falls to the estimate; the run is not refused.
       reasons: ["the submodule's, see frank-wolfe/interface.yaml"]
       fixed_by: "frank-wolfe/req:first-order-withdrawal; frank-wolfe/thm:firstorder"
@@ -2411,7 +2415,7 @@ refusal_reasons:
           this names the route rather than the symptom the three
           acceptance-side diagnoses share with it.
         fixed_by: "req:infinite-value; rem:hlow-range; frank-wolfe/thm:firstorder"
-      - reason: first_order_reported
+      - reason: float_bound_reported
         condition: >-
           The run earned the tier: at least one iterate contributed a
           bracket, every hypothesis of frank-wolfe/thm:firstorder having held
@@ -2511,7 +2515,7 @@ refusal_reasons:
     - reason: certification_refused
       condition: >-
         The run set the submodule's option `certified_evaluation` to
-        `strict` and is not reported at the certified tier: no point was
+        `strict` and is not reported at the reliable bound tier: no point was
         certified, the rigorous arithmetic is unavailable, an assumption of
         the category numerical-trust is invoked on the run, or the
         declaration carries a weight routed from a receiver weight evaluated
@@ -2520,11 +2524,11 @@ refusal_reasons:
       fixed_by: "frank-wolfe/req:certified-evaluation (vi), (vii), (viii)"
       note: >-
         A run without the strict option never refuses for this cause: it
-        keeps its first-order number, key length and tier, with the
+        keeps its floating-point bound, key length and tier, with the
         reasons. A run whose companion certifies no point but whose number
         is certified on the searched declaration (the fallback of
         frank-wolfe/req:certified-evaluation (i)) is reported at the
-        certified tier and does not refuse under the strict option either;
+        reliable bound tier and does not refuse under the strict option either;
         it rests on A-SNAP for the blocks the companion carried, named in its
         record, and only the foundations option strict_snaps, which keeps the
         fallback from running, refuses on that premise. The per-point and
@@ -2553,7 +2557,7 @@ refusal_reasons:
       strings: [gradient_hypothesis_positivity, gradient_hypothesis_support, gradient_perturbation_applied, iterate_not_feasible]
       condition: >-
         Each names why an iterate contributes no bracket to the first-order
-        number; where no iterate is left the number is withdrawn and the
+        bound; where no iterate is left the number is withdrawn and the
         tier falls to the estimate. None refuses the run. Their conditions,
         their claims and the acceptance-geometry string that joins them are
         spec/modules/meat-core/frank-wolfe/interface.yaml's.
@@ -2767,8 +2771,8 @@ assumption_ledger:
     authentication), `--assumptions
     meat-core/thm:constrained-accumulation` (the constrained accumulation,
     where the attack-set attestation is spent) and `--assumptions
-    meat-core/frank-wolfe/cor:fo-keylength` (the first-order key length,
-    which is the headline). Run them; this file names no closure it does not
+    meat-core/frank-wolfe/cor:fo-keylength` (the key length formed from
+    the first-order bound). Run them; this file names no closure it does not
     compute.
 
   own_rows:
@@ -3016,10 +3020,10 @@ assumption_ledger:
     (frank-wolfe/ass:lmo), is superseded: both linear minima of its bound are
     bounded exactly, the feasible one from the oracle's dual
     (frank-wolfe/lem:feasible-side-dual; frank-wolfe/req:verified-feasible-side),
-    so no first-order number rests on a solver's optimality. The core's
+    so no first-order bound rests on a solver's optimality. The core's
     docking claims (lem:estimate, cor:keylength-bound) assert nothing about
-    how a lower bound was obtained or in what arithmetic; what the first-order
-    number still leaves unverified, binary64 evaluation that no claim
+    how a lower bound was obtained or in what arithmetic; what the
+    floating-point bound still leaves unverified, binary64 evaluation that no claim
     budgets, is frank-wolfe/rem:fo-arithmetic's.
 
 never_verified:

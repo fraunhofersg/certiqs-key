@@ -10,19 +10,19 @@ No open item in this tree waits on a human decision.
 
 | Module | Version | Contract | draft | verified | accepted | implemented | superseded | pending | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| foundations | 0.12.0 | [pdf](../spec/modules/foundations/contract.pdf) · [graphs](../spec/modules/foundations/graphs/README.md) · [design](../spec/modules/foundations/design.md) | 0 (0) | 0 (0) | 29 (37) | 24 (16) | 0 (0) | 0 |  |
-| meat-core | 1.32.0 | [pdf](../spec/modules/meat-core/contract.pdf) · [graphs](../spec/modules/meat-core/graphs/README.md) · [design](../spec/modules/meat-core/design.md) | 0 (0) | 0 (0) | 75 (142) | 73 (6) | 1 (1) | 0 |  |
-| meat-core/frank-wolfe | 0.19.0 |  | 0 (0) | 0 (0) | 23 (49) | 26 (0) | 2 (2) | 0 |  |
-| protocol-compiler | 0.24.0 | [pdf](../spec/modules/protocol-compiler/contract.pdf) · [graphs](../spec/modules/protocol-compiler/graphs/README.md) · [design](../spec/modules/protocol-compiler/design.md) | 0 (0) | 0 (0) | 59 (93) | 37 (3) | 0 (0) | 0 |  |
-| reductions | 0.22.0 | [pdf](../spec/modules/reductions/contract.pdf) · [graphs](../spec/modules/reductions/graphs/README.md) · [design](../spec/modules/reductions/design.md) | 0 (0) | 0 (0) | 116 (143) | 30 (3) | 0 (0) | 0 |  |
+| foundations | 0.13.0 | [pdf](../spec/modules/foundations/contract.pdf) · [graphs](../spec/modules/foundations/graphs/README.md) · [design](../spec/modules/foundations/design.md) | 0 (0) | 0 (0) | 29 (37) | 24 (16) | 0 (0) | 0 |  |
+| meat-core | 1.33.0 | [pdf](../spec/modules/meat-core/contract.pdf) · [graphs](../spec/modules/meat-core/graphs/README.md) · [design](../spec/modules/meat-core/design.md) | 0 (0) | 0 (0) | 75 (142) | 73 (6) | 1 (1) | 0 |  |
+| meat-core/frank-wolfe | 0.20.0 |  | 0 (0) | 0 (0) | 23 (49) | 26 (0) | 2 (2) | 0 |  |
+| protocol-compiler | 0.25.0 | [pdf](../spec/modules/protocol-compiler/contract.pdf) · [graphs](../spec/modules/protocol-compiler/graphs/README.md) · [design](../spec/modules/protocol-compiler/design.md) | 0 (0) | 0 (0) | 59 (93) | 37 (3) | 0 (0) | 0 |  |
+| reductions | 0.23.0 | [pdf](../spec/modules/reductions/contract.pdf) · [graphs](../spec/modules/reductions/graphs/README.md) · [design](../spec/modules/reductions/design.md) | 0 (0) | 0 (0) | 116 (143) | 30 (3) | 0 (0) | 0 |  |
 | reductions/domination | 0.4.0 |  | 0 (0) | 0 (0) | 4 (4) | 0 (0) | 0 (0) | 0 |  |
 | reductions/wpfss | 0.18.0 |  | 0 (0) | 0 (0) | 31 (38) | 7 (0) | 0 (0) | 0 |  |
-| receiver | 0.11.0 | [pdf](../spec/modules/receiver/contract.pdf) · [graphs](../spec/modules/receiver/graphs/README.md) · [design](../spec/modules/receiver/design.md) | 0 (0) | 0 (0) | 79 (122) | 47 (4) | 0 (0) | 0 |  |
+| receiver | 0.12.0 | [pdf](../spec/modules/receiver/contract.pdf) · [graphs](../spec/modules/receiver/graphs/README.md) · [design](../spec/modules/receiver/design.md) | 0 (0) | 0 (0) | 79 (122) | 47 (4) | 0 (0) | 0 |  |
 | receiver/component-catalogue | 0.10.0 |  | 0 (0) | 0 (0) | 10 (12) | 3 (1) | 0 (0) | 0 |  |
-| receiver/detector-imperfections | 0.13.0 |  | 0 (0) | 0 (0) | 17 (32) | 15 (0) | 0 (0) | 0 |  |
+| receiver/detector-imperfections | 0.14.0 |  | 0 (0) | 0 (0) | 17 (32) | 15 (0) | 0 (0) | 0 |  |
 | transmitter | 0.13.0 | [pdf](../spec/modules/transmitter/contract.pdf) · [graphs](../spec/modules/transmitter/graphs/README.md) · [design](../spec/modules/transmitter/design.md) | 0 (0) | 0 (0) | 16 (19) | 8 (5) | 0 (0) | 0 |  |
 | transmitter/decoy | 0.8.0 |  | 0 (0) | 0 (0) | 6 (13) | 13 (6) | 0 (0) | 0 |  |
-| statistics | 0.10.0 | [pdf](../spec/modules/statistics/contract.pdf) · [graphs](../spec/modules/statistics/graphs/README.md) · [design](../spec/modules/statistics/design.md) | 0 (0) | 0 (0) | 10 (13) | 12 (9) | 0 (0) | 0 |  |
+| statistics | 0.11.0 | [pdf](../spec/modules/statistics/contract.pdf) · [graphs](../spec/modules/statistics/graphs/README.md) · [design](../spec/modules/statistics/design.md) | 0 (0) | 0 (0) | 10 (13) | 12 (9) | 0 (0) | 0 |  |
 | statistics/binomial-box | 0.11.0 |  | 0 (0) | 0 (0) | 14 (33) | 24 (5) | 0 (0) | 0 |  |
 | statistics/singleton | 0.5.0 |  | 0 (0) | 0 (0) | 3 (4) | 1 (0) | 0 (0) | 0 |  |
 

@@ -304,7 +304,7 @@ def figure_rounds(data: Path, build: Path, plt: Any) -> Path | None:
 
 
 def figure_solvers(data: Path, build: Path, plt: Any) -> Path | None:
-    """F4: the certified bracket [h_lb, h_low] per method, against alpha."""
+    """F4: the bracket [h_lb, h_low] per method, against alpha."""
     rows = _read(data, "solvers")
     methods: dict[str, list[tuple[float, float, float]]] = defaultdict(list)
     for row in rows:

@@ -41,7 +41,7 @@ from pathlib import Path
 from typing import Any
 
 from tests.support.report_records import (
-    as_first_order,
+    as_float_bound,
     completed_record,
     snapped_record,
     synthetic_table,
@@ -56,6 +56,7 @@ from certiqs_key.runs.report import (
     render_sweep_markdown,
 )
 from certiqs_key.runs.report.explain import costs, setup_brief
+from certiqs_key.runs.report.glossary import tier_label
 from certiqs_key.runs.report.inputs import (
     analysed_words,
     exact_with_decimal,
@@ -126,7 +127,11 @@ def test_the_costs_are_the_records_deductions_named_before_their_symbols() -> No
     # 1,810.22, rounded down to 1,810; k_auth 0 declared, net 1,810.
     assert report["sections"]["summary"]["costs"] == [
         "The accumulated entropy, bounded below by n·h_cert \u2248 2,469.2 bits "
-        "(n = 10,000 rounds, h_cert = 0.246922 bits per round).",
+        "(n = 10,000 rounds, h_cert = 0.246922 bits per round). It leaves out a "
+        "term for how unlikely the acceptance test is to pass, "
+        "\u03b1/(\u03b1\u22121)·log₂(1/p) at pass probability p, which cancels in the "
+        "key length because the security parameter weighs an attack by its pass "
+        "probability.",
         "Less 0 bits that error correction reveals (λ_EC, as declared).",
         "Less a 30-bit hash for error verification (⌈log₂(1/ε_EV)⌉).",
         "Less 630 bits that privacy amplification costs for a finite key "
@@ -282,7 +287,7 @@ def test_decimals_come_first_with_the_exact_value_beside() -> None:
 def test_the_summarys_claims_read_by_title() -> None:
     page = md(build_report(_example("optical_bb84")))
     summary = between(page, 'id="summary"', 'id="setup"')
-    assert '[Remark "What a certified number rests on"]' in summary
+    assert '[Remark "What a reliable bound rests on"]' in summary
     assert ('[Requirement "The check of the acceptance set against the feasible '
             'statistics"]') in summary
     assert "[meat-core/req:unreachable-acceptance-set]" not in summary
@@ -291,7 +296,8 @@ def test_the_summarys_claims_read_by_title() -> None:
 
 def test_the_certified_basis_names_the_quantity_before_h_cert() -> None:
     result = build_report(_example("optical_bb84"))["sections"]["summary"]["result"]
-    assert ("The key length rests on a certified lower bound, h_cert, on the "
+    assert ("The key length rests on the certified bound h_cert, reported as "
+            f"{tier_label('enclosed_bound', article=True)}: a lower bound on the "
             "attacker's worst-case uncertainty per round about the raw key.") in result
 
 
@@ -340,23 +346,28 @@ def test_the_box_holds_fragments_and_the_considerations_hold_the_nuances() -> No
             "model, so that a state your declared devices admit can produce them "
             "([A-REACH](#A-REACH)) is yours to vouch for. See [The result]"
             "(#result).") in considerations
-    assert "- The key length is certified: " in considerations
+    assert ("- The key length is computed from "
+            f"{tier_label('enclosed_bound', article=True)}: ") in considerations
 
 
 def test_the_qualifiers_stand_where_each_line_points() -> None:
     report = build_report(_example("optical_bb84"))
     summary = report["sections"]["summary"]
     lines = {item["text"].split(":", 1)[0]: item for item in summary["considerations"]}
-    certified = lines["The key length is certified"]
-    assert certified["text"] == (
-        "The key length is certified: its bound was formed again with every "
+    top = tier_label("enclosed_bound", article=True)
+    lead = f"The key length is computed from {top}"
+    enclosed_bound = lines[lead]
+    assert enclosed_bound["text"] == (
+        f"{lead}: the bound was formed again with every "
         "arithmetic step exact or rigorously enclosed, so the certified "
         "evaluation adds no premise about numerics; the premises the run lists "
         "remain.")
-    assert certified["anchor"] == "how-computed"
+    assert enclosed_bound["anchor"] == "how-computed"
     how = between(md(report), 'id="how-computed"', 'id="security-claims"')
-    assert ("the premises of the run remain ([Corollary \"Key length from the "
-            "certified bracket\"]") in how
+    assert ("is added; it rests on the claims, the declaration's modelling "
+            "premises and the correctness of the code, its interval-arithmetic "
+            "library included, checked by review and tests, not stated as a "
+            "premise ([Corollary \"Key length from the certified bracket\"]") in how
     (check,) = [item for item in summary["considerations"]
                 if item["text"].startswith("The accepted statistics")]
     assert check["anchor"] == "result"
@@ -549,23 +560,24 @@ def test_the_honest_distribution_links_the_acceptance_table() -> None:
     assert f"| {zero.replace('|', chr(92) + '|')} |" not in part
 
 
-def test_on_a_first_order_run_the_snaps_say_the_bound_is_at_the_centres() -> None:
+def test_on_a_float_bound_run_the_snaps_say_the_bound_is_at_the_centres() -> None:
     # The fixture's block m=1 is moved and evaluated off its snap on an
-    # enclosed reference; the fixture is a first-order run.
-    first_order = build_report(snapped_record(), table=synthetic_table())
-    snaps = first_order["sections"]["protocol"]["measurement_snaps"]
+    # enclosed reference; the fixture is a float_bound run.
+    float_bound = build_report(snapped_record(), table=synthetic_table())
+    snaps = float_bound["sections"]["protocol"]["measurement_snaps"]
     assert snaps is not None
     assert any(sentence.endswith(
-        "; on this first-order run, where your model is known only through "
-        "rigorous intervals, the bound is evaluated at their centres "
+        "; on this run, whose key length is computed from "
+        f"{tier_label('float_bound', article=True)}, where your model is known "
+        "only through rigorous intervals, the bound is evaluated at their centres "
         "([[meat-core/frank-wolfe/rem:fo-arithmetic]]).")
         for sentence in snaps["plain"])
     record = snapped_record()
-    record["payload"]["stages"]["key_rate"]["reported_tier"] = "certified"
-    certified = build_report(record, table=synthetic_table())["sections"][
+    record["payload"]["stages"]["key_rate"]["reported_tier"] = "enclosed_bound"
+    enclosed_bound = build_report(record, table=synthetic_table())["sections"][
         "protocol"]["measurement_snaps"]
-    assert certified is not None
-    assert not any("centres" in sentence for sentence in certified["plain"])
+    assert enclosed_bound is not None
+    assert not any("centres" in sentence for sentence in enclosed_bound["plain"])
 
 
 # --------------------------------------------------------------------------
@@ -586,7 +598,7 @@ def test_free_authentication_is_said_only_where_nothing_is_counted() -> None:
 
 
 def test_budget_means_only_the_epsilon_you_choose() -> None:
-    page = md(build_report(as_first_order(_example("bbm92"))))
+    page = md(build_report(as_float_bound(_example("bbm92"))))
     summary = between(page, 'id="summary"', 'id="setup"')
     # The floating-point arithmetic has no bound on its rounding error, said so;
     # "budget" is left to the ε you choose (A-FIXED's "error budgets").
@@ -608,7 +620,7 @@ def test_budget_means_only_the_epsilon_you_choose() -> None:
 
 
 def test_the_result_says_plainly_why_h_lb_is_not_proved() -> None:
-    result = build_report(as_first_order(_example("bbm92")))["sections"]["summary"][
+    result = build_report(as_float_bound(_example("bbm92")))["sections"]["summary"][
         "result"]
     assert ("The bound's proof is exact, and the minima it uses are bounded from "
             "below in exact arithmetic, not taken from the solver. Its objective "
@@ -734,13 +746,13 @@ def test_the_premises_are_said_to_be_sufficient_not_necessary() -> None:
                             "guaranteed when all of them hold")
 
 
-def test_a_first_order_run_names_the_gap_no_premise_covers() -> None:
-    # cor:composed-security: a first-order run also needs its computed
+def test_a_float_bound_run_names_the_gap_no_premise_covers() -> None:
+    # cor:composed-security: a float_bound run also needs its computed
     # h_lb <= h_low, which no premise covers; the sufficiency line says so.
     from certiqs_key.runs.report.explain import at_a_glance
 
     result = build_report(_example("bbm92"))["sections"]["result"]
-    result["reported_tier"] = "first-order"
+    result["reported_tier"] = "float_bound"
     box, _ = at_a_glance(result, 28, None)
     (item,) = [item for item in box if item["lead"].endswith("premises")]
     assert item["text"].endswith(

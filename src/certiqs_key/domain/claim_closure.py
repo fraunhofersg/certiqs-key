@@ -121,8 +121,6 @@ from certiqs_key.foundations.errors import CertiqsError
 __all__ = [
     "ACCEPTANCE_ROOTS",
     "ALL_ROOTS",
-    "CERTIFIED_REFERENCE_ROOT",
-    "CERTIFIED_ROOT",
     "CITED_CLAIMS",
     "CLAIM_ROOTS",
     "COMPANION_ROOTS",
@@ -131,6 +129,8 @@ __all__ = [
     "CORRECTNESS_ROOTS",
     "DEVICE_ROOTS",
     "DROPPED_ROOT",
+    "ENCLOSED_BOUND_REFERENCE_ROOT",
+    "ENCLOSED_BOUND_ROOT",
     "ESTIMATE_ROOT",
     "FIRST_ORDER_ROOT",
     "KEY_LENGTH_ROOT",
@@ -156,27 +156,27 @@ __all__ = [
 ESTIMATE_ROOT: Final[str] = "meat-core/lem:estimate"
 #: The key length computed from an entropy lower bound.
 KEY_LENGTH_ROOT: Final[str] = "meat-core/cor:keylength-bound"
-#: The ``first-order`` tier's lower bound ``h_lb``.
+#: The first-order bound ``h_lb`` (the number of the two bound tiers' runs).
 FIRST_ORDER_ROOT: Final[str] = "meat-core/frank-wolfe/thm:firstorder"
-#: The ``first-order`` bound over a dropped set of key-inert pairs.
+#: The first-order bound over a dropped set of key-inert pairs.
 DROPPED_ROOT: Final[str] = "meat-core/frank-wolfe/cor:fo-dropped"
-#: The ``first-order`` bound formed on the reference companion at the points of
+#: The first-order bound formed on the reference companion at the points of
 #: the search on the snapped declaration (the direct route,
 #: ``frank-wolfe/req:bracket-on-reference``). Its closure holds the companion's
 #: admission (``meat-core/prop:reference-companion``) and the reductions'
 #: ``cor:reference-companion`` with its conditional A-SNAP.
 REFERENCE_ROOT: Final[str] = "meat-core/frank-wolfe/cor:fo-reference"
-#: The ``certified`` tier's key length, from the certified number formed at the
+#: The ``enclosed_bound`` tier's key length, from ``h_cert`` formed at the
 #: run's final points (``frank-wolfe/req:certified-evaluation``). Named on every
-#: result reported at that tier: its closure is the first-order key length's
+#: result reported at that tier: its closure is that of the key length from ``h_lb``
 #: (``frank-wolfe/cor:fo-keylength``).
-CERTIFIED_ROOT: Final[str] = "meat-core/frank-wolfe/cor:certified-keylength"
-#: The ``certified`` tier's key length where the certified number is formed on
+ENCLOSED_BOUND_ROOT: Final[str] = "meat-core/frank-wolfe/cor:certified-keylength"
+#: The ``enclosed_bound`` tier's key length where ``h_cert`` is formed on
 #: the reference companion: it carries the conclusion over to the protocol the
 #: companion declares, as :data:`REFERENCE_ROOT` does for the first-order
-#: bound, and its closure is that root's. Named beside :data:`CERTIFIED_ROOT`
+#: bound, and its closure is that root's. Named beside :data:`ENCLOSED_BOUND_ROOT`
 #: on the reference route.
-CERTIFIED_REFERENCE_ROOT: Final[str] = (
+ENCLOSED_BOUND_REFERENCE_ROOT: Final[str] = (
     "meat-core/frank-wolfe/cor:certified-keylength-reference"
 )
 
@@ -187,8 +187,8 @@ CLAIM_ROOTS: Final[tuple[str, ...]] = (
     FIRST_ORDER_ROOT,
     DROPPED_ROOT,
     REFERENCE_ROOT,
-    CERTIFIED_ROOT,
-    CERTIFIED_REFERENCE_ROOT,
+    ENCLOSED_BOUND_ROOT,
+    ENCLOSED_BOUND_REFERENCE_ROOT,
 )
 
 #: THE THREE PROPERTIES A KEY LENGTH RESTS ON, each named by the claim that
@@ -242,7 +242,7 @@ DEVICE_ROOTS: Final[Mapping[str, tuple[str, ...]]] = MappingProxyType({
     ),
 })
 
-#: THE REDUCTIONS' RESULTS A RUN USES WHERE ITS FIRST-ORDER NUMBER IS FORMED ON
+#: THE REDUCTIONS' RESULTS A RUN USES WHERE ITS FIRST-ORDER BOUND IS FORMED ON
 #: THE REFERENCE COMPANION (the direct route): the companion of any reduction
 #: instance (``reductions/cor:reference-companion``) and (H-REF) for the flat
 #: instance (``reductions/wpfss/cor:flat-companion``, with A-RECV, A-PROBE and
@@ -296,7 +296,7 @@ LIMITATION_CLAIMS: Final[tuple[str, ...]] = (
 #: THE OTHER CLAIMS A REPORT LINKS: the requirements and definitions that
 #: decide the checks the engine ran, the claim that fixes how the
 #: completeness figure is reported, and the claims the report's own
-#: sentences name (the certified tier, the check of the statistics, the
+#: sentences name (the ``enclosed_bound`` tier, the check of the statistics, the
 #: acceptance box, the snap's reference), so that each reads by its title
 #: rather than its id. The generator carries their text so the report needs
 #: no copy of its own.

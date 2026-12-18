@@ -219,7 +219,7 @@ def test_production_general_result_has_bound_length_and_frame_records():
     payload = result.as_payload()
     # Certified by default where the evaluation certifies a point
     # (frank-wolfe/req:certified-evaluation (vi)).
-    assert payload["reported_tier"] in ("first-order", "certified")
+    assert payload["reported_tier"] in ("float_bound", "enclosed_bound")
     assert set(payload["optimizer_certificate"]["choi_input_basis"]) == set(
         d.alice_sectors
     )

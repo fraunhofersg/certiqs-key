@@ -233,7 +233,7 @@ def test_the_key_length_premises_are_emitted_exactly_with_a_key_length() -> None
     inherited A-SEQ after A-RHOM -- and none of them on a run that reports
     neither a length nor a first-order bound, whether or not a length was
     wanted. Two of them, A-SEED and A-LAB
-    (``FIRST_ORDER_ROWS``), are emitted with a reported first-order bound too,
+    (``FIRST_ORDER_ROWS``), are emitted with a reported float_bound bound too,
     which rests on them through ``lem:product-marginal``; the rule reads "on
     every run that reports a key length or a first-order bound". The inherited
     A-SEQ follows the same rule. A-KEYREG and A-HASH are key-length rows only,
@@ -446,7 +446,7 @@ def test_a_run_reports_the_composed_outputs_beside_its_length() -> None:
     # other key-length premise.
     carried = (
         {ASSUMPTION_MACHINE_KEYS[member] for member in FIRST_ORDER_ROWS}
-        if withheld.assurance in (Assurance.FIRST_ORDER, Assurance.CERTIFIED)
+        if withheld.assurance in (Assurance.FLOAT_BOUND, Assurance.ENCLOSED_BOUND)
         else set()
     )
     assert premises & set(withheld.assumption_ledger) == carried

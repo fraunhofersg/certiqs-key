@@ -81,7 +81,7 @@ def test_the_budget_carries_two_fields_and_not_the_solver_s_nine() -> None:
 
     ``FrankWolfeOptions`` carries nine, seven of which are numbers of the
     solver's own -- thresholds the ``meat-core`` interface declares, and a
-    gradient perturbation that WITHDRAWS the first-order number when it fires.
+    gradient perturbation that WITHDRAWS the first-order bound when it fires.
     A sweep axis over those would let a caller change what a reported tier
     means.
 

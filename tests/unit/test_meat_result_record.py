@@ -5,7 +5,7 @@ ONE RECORD. These tests hold
 which every declaration's run emits. Three properties carry obligations rather
 than convenience:
 
-* ``reported_tier`` is ``first-order`` exactly when a lower bound is present
+* ``reported_tier`` is ``float_bound`` exactly when a lower bound is present
   and a ``key_length`` was emitted from it, and an estimate emits no length --
   enforced by the record (the structural refusals are in
   ``tests/golden/test_fail_closed_against_registry.py``);
@@ -62,7 +62,7 @@ EXACT_BINDINGS = (
 
 #: A certificate on a run that EARNED the rung, with the per-iterate evidence
 #: its label is a statement about.
-FIRST_ORDER_CERTIFICATE: dict[str, Any] = {
+FLOAT_BOUND_CERTIFICATE: dict[str, Any] = {
     "solver_status": "converged",
     "iterations": 3,
     "frank_wolfe_gap": 1e-12,
@@ -81,11 +81,11 @@ FIRST_ORDER_CERTIFICATE: dict[str, Any] = {
             "withdrawal": None,
         }
     ],
-    "assurance_reason": "first_order_reported",
+    "assurance_reason": "float_bound_reported",
 }
 #: The same run reporting only the estimate: no contributing iterate.
 ESTIMATE_CERTIFICATE: dict[str, Any] = {
-    **FIRST_ORDER_CERTIFICATE,
+    **FLOAT_BOUND_CERTIFICATE,
     "per_iterate": [],
     "assurance_reason": "iterate_not_feasible",
 }
@@ -94,7 +94,7 @@ ESTIMATE_CERTIFICATE: dict[str, Any] = {
 def result(key_length: int | None, h_low: float) -> GeneralKeyRateResult:
     """Return a result record with the given key length and entropy estimate.
 
-    A ``first-order`` record when a length is emitted, an ``estimate`` one when
+    A ``float_bound`` record when a length is emitted, an ``estimate`` one when
     it is not: the record enforces the equivalence rather than documenting it.
     """
     return GeneralKeyRateResult(
@@ -110,12 +110,12 @@ def result(key_length: int | None, h_low: float) -> GeneralKeyRateResult:
         security_parameter=None if key_length is None else 2.0**-29,
         net_key_length=key_length,
         key_length_reason="reason",
-        # The closed reason code, first_order_reported exactly when a length is emitted.
+        # The closed reason code, float_bound_reported exactly when a length is emitted.
         key_length_reason_code=(
-            "iterate_not_feasible" if key_length is None else "first_order_reported"
+            "iterate_not_feasible" if key_length is None else "float_bound_reported"
         ),
         reported_tier=(
-            Assurance.ESTIMATE if key_length is None else Assurance.FIRST_ORDER
+            Assurance.ESTIMATE if key_length is None else Assurance.FLOAT_BOUND
         ),
         first_order_clamped=False,
         optimized_q={"chat0": 1.0},
@@ -123,7 +123,7 @@ def result(key_length: int | None, h_low: float) -> GeneralKeyRateResult:
         block_contributions={"chat0": {"s0": -0.25}},
         sector_weight_report={"weights": {}, "sum": 1.0, "residue_against_one": 0.0},
         certificate=(
-            ESTIMATE_CERTIFICATE if key_length is None else FIRST_ORDER_CERTIFICATE
+            ESTIMATE_CERTIFICATE if key_length is None else FLOAT_BOUND_CERTIFICATE
         ),
         sector_report={"records": []},
         map_validation_report=EXACT_VALIDATION_REPORT,
@@ -152,17 +152,17 @@ def test_the_tier_is_achieved_and_the_bound_absent_rather_than_null() -> None:
     present with a null value would read as 'we had a bound and lost it'".
     """
     assert [member.value for member in Assurance] == [
-        "estimate", "first-order", "certified"
+        "estimate", "float_bound", "enclosed_bound"
     ]
-    assert result(1, 1.0).reported_tier is Assurance.FIRST_ORDER
+    assert result(1, 1.0).reported_tier is Assurance.FLOAT_BOUND
     assert result(None, 1.0).reported_tier is Assurance.ESTIMATE
     assert result(None, 1.0).h_lb is None
     assert "h_lb" not in result(None, 1.0).as_payload()
     assert result(1, 1.0).h_lb == 0.5
     # The record has no default tier to fall back on: claiming the rung
     # without a bound is refused.
-    with pytest.raises(ValueError, match="first-order requires a lower bound"):
-        replace(result(None, 1.0), reported_tier=Assurance.FIRST_ORDER)
+    with pytest.raises(ValueError, match="a bound tier requires a lower bound"):
+        replace(result(None, 1.0), reported_tier=Assurance.FLOAT_BOUND)
 
 
 @pytest.mark.contract
@@ -356,7 +356,7 @@ def test_the_payload_is_data_only() -> None:
     assert "function" not in encoded
     assert payload["optimizer_certificate"]["accumulation_rule"]
     assert payload["mathematical_spec_version"] == "meat-core@1.28.0"
-    assert payload["reported_tier"] == "first-order"
+    assert payload["reported_tier"] == "float_bound"
     assert payload["h_lb"] == 0.5
     assert payload["first_order_clamped"] is False
     # THE TWO ROWS INSTEAD OF A tolerance_report, both emitted on every run and
@@ -369,7 +369,7 @@ def test_the_payload_is_data_only() -> None:
     assert "assumption_bindings" not in payload
     assert payload["security_parameter"] == 2.0**-29
     assert payload["net_key_length"] == 799_881
-    assert payload["key_length_reason_code"] == "first_order_reported"
+    assert payload["key_length_reason_code"] == "float_bound_reported"
     assert payload["reason_text"].startswith("every hypothesis")
     estimate = result(None, 1.0).as_payload()
     assert estimate["security_parameter"] is None
