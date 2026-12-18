@@ -244,12 +244,12 @@ The run was refused at its solve stage, so no key length was reported. The recor
 
 | Provenance | Value |
 | --- | --- |
-| report_id | 58738871ecbbe8fa62d8cfe3a071e72ff2789a908f828fff7fe4a5f6dace26df |
+| report_id | b22bef5a0d71e538c51ccc1832e78b33022f18e1f94bb523901670d17cdd9a65 |
 | record_schema_version | 0.47.0 |
 | report_schema_version | 0.37.0 |
 | created_by | runs.report_examples.generate |
 | config_digest | 7494363dc330a4a87548791152025100bbf2ac40e316f3aa6eb07caa463ee6b1 |
-| engine | distribution_version = 0.0.1.dev0; git_commit = 2edfc77cd6d961126952313a1a10fed3970696e1; git_dirty = false |
+| engine | distribution_version = 0.2.0; git_commit = 5dea05b8d6563fc28c3aaa56c1451922234493d5; git_dirty = false |
 | platform | — |
 | final_iterate | — |
 | reproduce | config_pointer = [record](record.md#p-.payload.config) |
@@ -284,9 +284,9 @@ No claim status is listed: the run was refused before any result named a claim.
 | compilation | — | declaration | `0bba6be1b6cecc1a8c65e623cbd0e3191775f95d25b6756a1572a7c0a351d1dc` |
 | honest_model | — | honest_distribution | `91700c4b665fb3385686fca8118fadd2b2d91c7908649a8d872ae5c190df25a7` |
 | acceptance_construction | — | acceptance_set | `640e25dbda0673544e691e90828457cc3a8f5e60e3d026cb47421030fc81f8af` |
-| docking | — | docked_declaration | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
-| bundle_write | — | bundle | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
-| bundle_read | — | bundle | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
+| docking | — | docked_declaration | `dbf0cbc8ab8b627b2023c1ad9fc2096f8c4a52c2d24666fc840d1e1cea1b51e5` |
+| bundle_write | — | bundle | `dbf0cbc8ab8b627b2023c1ad9fc2096f8c4a52c2d24666fc840d1e1cea1b51e5` |
+| bundle_read | — | bundle | `dbf0cbc8ab8b627b2023c1ad9fc2096f8c4a52c2d24666fc840d1e1cea1b51e5` |
 
 ### <a id="glossary"></a>Glossary
 

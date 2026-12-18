@@ -1,6 +1,6 @@
 # Record excerpts
 
-Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id 30b2bb4387fee83210b809680c8712544b77881b2fdef6dea047e53d64ce1f6d. [Back to the report](report.md)
+Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id 2402ea366a87261a19587b07bf4869434d3fd1a709249b75bbdfebdd8650cbf0. [Back to the report](report.md)
 
 ## <a id="p-.payload.compiled"></a>/payload/compiled
 
@@ -1214,7 +1214,7 @@ gen, ok, err, mis, nc, mc
 | `assumption_ids` | A-KEYREG, A-HASH, A-SEED, A-FIXED, A-CONFORM, A-AUTH, A-LAB, A-SRC, A-RHOM, A-SEQ |
 | `assumption_ledger` | key_register, pa_hash_family, post_processing_seeds, parameters_fixed_before_run, post_processing_as_analysed, classical_channel_authenticated, laboratory_sealed, laboratory_sealed, source_replacement_license, round_homogeneity_declaration, sequential_round_model |
 | `assurance_reason` | float_bound_reported |
-| `backend/numpy` | 2.5.3 |
+| `backend/numpy` | 2.5.4 |
 | `backend/oracle/capabilities` | choi_form, complex_hermitian_psd, direct_sum_sectors, equality_rows, inequality_rows |
 | `backend/oracle/max_sector_dim` | — |
 | `backend/oracle/name` | qics-sector-choi |
@@ -1284,7 +1284,7 @@ gen, ok, err, mis, nc, mc
 | `certified/premises` | \[\] |
 | `certified/reasons` | \[\] |
 | `certified/resting_blocks` | \[\] |
-| `certified/seconds` | 0.05533090000244556 |
+| `certified/seconds` | 0.05960750000667758 |
 | `certified/status` | certified |
 | `certified/working_precision_bits` | 128 |
 | `choi_input_basis/t0/alice_dim` | 2 |
@@ -2134,31 +2134,31 @@ gen, ok, err, mis, nc, mc
 | Field | Value |
 | --- | --- |
 | `assessment_history/0/contributes` | true |
-| `assessment_history/0/elapsed_seconds` | 0.040428300002531614 |
+| `assessment_history/0/elapsed_seconds` | 0.03131540000322275 |
 | `assessment_history/0/objective` | 34.53677677483073 |
 | `assessment_history/0/raw_bracket` | -34.34556356931705 |
 | `assessment_history/0/raw_gap` | 68.88234034402467 |
 | `assessment_history/0/withdrawal` | — |
 | `assessment_history/1/contributes` | true |
-| `assessment_history/1/elapsed_seconds` | 0.10347509999701288 |
+| `assessment_history/1/elapsed_seconds` | 0.08667470001091715 |
 | `assessment_history/1/objective` | 0.2469226516575337 |
 | `assessment_history/1/raw_bracket` | -8.666993272802676 |
 | `assessment_history/1/raw_gap` | 8.9139159241914 |
 | `assessment_history/1/withdrawal` | — |
 | `assessment_history/2/contributes` | true |
-| `assessment_history/2/elapsed_seconds` | 0.15411160000076052 |
+| `assessment_history/2/elapsed_seconds` | 0.15070680000644643 |
 | `assessment_history/2/objective` | 0.2469225788904294 |
 | `assessment_history/2/raw_bracket` | -8.541862474195666 |
 | `assessment_history/2/raw_gap` | 8.788785053010287 |
 | `assessment_history/2/withdrawal` | — |
 | `assessment_history/3/contributes` | true |
-| `assessment_history/3/elapsed_seconds` | 0.216547800002445 |
+| `assessment_history/3/elapsed_seconds` | 0.21564490000309888 |
 | `assessment_history/3/objective` | 0.24692250613293154 |
 | `assessment_history/3/raw_bracket` | 0.24680775880413588 |
 | `assessment_history/3/raw_gap` | 0.00011474732930447096 |
 | `assessment_history/3/withdrawal` | — |
 | `assessment_history/4/contributes` | true |
-| `assessment_history/4/elapsed_seconds` | 0.2641298000016832 |
+| `assessment_history/4/elapsed_seconds` | 0.2827289999986533 |
 | `assessment_history/4/objective` | 0.24692250613293154 |
 | `assessment_history/4/raw_bracket` | 0.24680775880413588 |
 | `assessment_history/4/raw_gap` | 0.00011474732930447096 |
@@ -2227,8 +2227,8 @@ gen, ok, err, mis, nc, mc
 | `max_iterations` | 5 |
 | `method` | fw |
 | `policy` | explicit-v1 |
-| `preparation_seconds` | 0.023521299997810274 |
-| `solver_seconds` | 0.29114320000371663 |
+| `preparation_seconds` | 0.020613399989088066 |
+| `solver_seconds` | 0.3185825999971712 |
 | `termination` | budget_exhausted |
 
 *best_contributing_candidate/point/0/imag*

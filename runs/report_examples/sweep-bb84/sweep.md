@@ -812,7 +812,7 @@ What differs from point to point: the varying inputs, each point's own numbers, 
 
 | Sweep | Value |
 | --- | --- |
-| id | 87983393ec96b64c16e81afc82eb0894e9538b32e7301e06200d377b04648394 |
+| id | 2a23f688042305ebc843893bd8c2f11cd7632859bb1935118e12c019d158a976 |
 | points | 3 |
 | record schema | 0.47.0 |
 | report schema | 0.37.0 |
@@ -826,7 +826,7 @@ What differs from point to point: the varying inputs, each point's own numbers, 
 
 | Provenance | Value |
 | --- | --- |
-| engine | distribution_version = 0.0.1.dev0; git_commit = 2edfc77cd6d961126952313a1a10fed3970696e1; git_dirty = false |
+| engine | distribution_version = 0.2.0; git_commit = 5dea05b8d6563fc28c3aaa56c1451922234493d5; git_dirty = false |
 | created_by | runs.report_examples.generate |
 
 ### <a id="glossary"></a>Glossary

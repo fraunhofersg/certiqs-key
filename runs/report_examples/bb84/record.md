@@ -1,6 +1,6 @@
 # Record excerpts
 
-Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id e071dc76946768976deedc8f5390e70139ab0a9c76b94ab810bd5d2a833d24ec. [Back to the report](report.md)
+Every record value the key-rate report cites, once, under its JSON pointer (RFC 6901) from the record root, in the record's order. Report id 5f3835d95cfc3441a02fe3a8c216a4f05b9c9f685aea59055d1b5b57025f85a0. [Back to the report](report.md)
 
 ## <a id="p-.payload.compiled"></a>/payload/compiled
 
@@ -761,7 +761,7 @@ gen, ok, err, disc
 | `assumption_ids` | A-KEYREG, A-HASH, A-SEED, A-FIXED, A-CONFORM, A-AUTH, A-LAB, A-SRC, A-RHOM, A-SEQ |
 | `assumption_ledger` | key_register, pa_hash_family, post_processing_seeds, parameters_fixed_before_run, post_processing_as_analysed, classical_channel_authenticated, laboratory_sealed, laboratory_sealed, source_replacement_license, round_homogeneity_declaration, sequential_round_model |
 | `assurance_reason` | float_bound_reported |
-| `backend/numpy` | 2.5.3 |
+| `backend/numpy` | 2.5.4 |
 | `backend/oracle/capabilities` | choi_form, complex_hermitian_psd, direct_sum_sectors, equality_rows, inequality_rows |
 | `backend/oracle/max_sector_dim` | — |
 | `backend/oracle/name` | qics-sector-choi |
@@ -827,7 +827,7 @@ gen, ok, err, disc
 | `certified/premises` | \[\] |
 | `certified/reasons` | \[\] |
 | `certified/resting_blocks` | \[\] |
-| `certified/seconds` | 0.018112600002496038 |
+| `certified/seconds` | 0.01811910000105854 |
 | `certified/status` | certified |
 | `certified/working_precision_bits` | 128 |
 | `choi_input_basis/t0/alice_dim` | 2 |
@@ -922,7 +922,7 @@ gen, ok, err, disc
 | `optimized_q/err` | 0.0 |
 | `optimized_q/gen` | 0.22790000000000005 |
 | `optimized_q/ok` | 0.2501571330802998 |
-| `optimizer_certificate` | an object of 18 fields (13,205 characters); not shown, see the record |
+| `optimizer_certificate` | an object of 18 fields (13,200 characters); not shown, see the record |
 | `oracle_diagnostics/0/backend` | qics |
 | `oracle_diagnostics/0/dual_feasibility` | 1.1472654798961917e-12 |
 | `oracle_diagnostics/0/dual_objective` | -5.314455722115042 |
@@ -1093,31 +1093,31 @@ gen, ok, err, disc
 | `reported_tier` | enclosed_bound |
 | `rounds` | 10000 |
 | `search/assessment_history/0/contributes` | true |
-| `search/assessment_history/0/elapsed_seconds` | 0.5842457999970065 |
+| `search/assessment_history/0/elapsed_seconds` | 2.2499964000016917 |
 | `search/assessment_history/0/objective` | 0.6894537666602687 |
 | `search/assessment_history/0/raw_bracket` | -0.29691683279551695 |
 | `search/assessment_history/0/raw_gap` | 0.9863705994482888 |
 | `search/assessment_history/0/withdrawal` | — |
 | `search/assessment_history/1/contributes` | true |
-| `search/assessment_history/1/elapsed_seconds` | 0.6015219999972032 |
+| `search/assessment_history/1/elapsed_seconds` | 2.308679599998868 |
 | `search/assessment_history/1/objective` | 0.19338755136919042 |
 | `search/assessment_history/1/raw_bracket` | 0.19337480378738606 |
 | `search/assessment_history/1/raw_gap` | 1.2747464532392172e-05 |
 | `search/assessment_history/1/withdrawal` | — |
 | `search/assessment_history/2/contributes` | true |
-| `search/assessment_history/2/elapsed_seconds` | 0.6187999999965541 |
+| `search/assessment_history/2/elapsed_seconds` | 2.3621764999988955 |
 | `search/assessment_history/2/objective` | 0.19338755136618788 |
 | `search/assessment_history/2/raw_bracket` | 0.1933869655610232 |
 | `search/assessment_history/2/raw_gap` | 5.856661432074306e-07 |
 | `search/assessment_history/2/withdrawal` | — |
 | `search/assessment_history/3/contributes` | true |
-| `search/assessment_history/3/elapsed_seconds` | 0.6364060999985668 |
+| `search/assessment_history/3/elapsed_seconds` | 2.433056200010469 |
 | `search/assessment_history/3/objective` | 0.19338755136279562 |
 | `search/assessment_history/3/raw_bracket` | 0.19338644393668747 |
 | `search/assessment_history/3/raw_gap` | 1.10741503923234e-06 |
 | `search/assessment_history/3/withdrawal` | — |
 | `search/assessment_history/4/contributes` | true |
-| `search/assessment_history/4/elapsed_seconds` | 0.6542255999956978 |
+| `search/assessment_history/4/elapsed_seconds` | 2.482422300003236 |
 | `search/assessment_history/4/objective` | 0.1933875513627738 |
 | `search/assessment_history/4/raw_bracket` | 0.1933874442562546 |
 | `search/assessment_history/4/raw_gap` | 1.0699518404599928e-07 |
@@ -1484,31 +1484,31 @@ gen, ok, err, disc
 | Field | Value |
 | --- | --- |
 | `assessment_history/0/contributes` | true |
-| `assessment_history/0/elapsed_seconds` | 0.5842457999970065 |
+| `assessment_history/0/elapsed_seconds` | 2.2499964000016917 |
 | `assessment_history/0/objective` | 0.6894537666602687 |
 | `assessment_history/0/raw_bracket` | -0.29691683279551695 |
 | `assessment_history/0/raw_gap` | 0.9863705994482888 |
 | `assessment_history/0/withdrawal` | — |
 | `assessment_history/1/contributes` | true |
-| `assessment_history/1/elapsed_seconds` | 0.6015219999972032 |
+| `assessment_history/1/elapsed_seconds` | 2.308679599998868 |
 | `assessment_history/1/objective` | 0.19338755136919042 |
 | `assessment_history/1/raw_bracket` | 0.19337480378738606 |
 | `assessment_history/1/raw_gap` | 1.2747464532392172e-05 |
 | `assessment_history/1/withdrawal` | — |
 | `assessment_history/2/contributes` | true |
-| `assessment_history/2/elapsed_seconds` | 0.6187999999965541 |
+| `assessment_history/2/elapsed_seconds` | 2.3621764999988955 |
 | `assessment_history/2/objective` | 0.19338755136618788 |
 | `assessment_history/2/raw_bracket` | 0.1933869655610232 |
 | `assessment_history/2/raw_gap` | 5.856661432074306e-07 |
 | `assessment_history/2/withdrawal` | — |
 | `assessment_history/3/contributes` | true |
-| `assessment_history/3/elapsed_seconds` | 0.6364060999985668 |
+| `assessment_history/3/elapsed_seconds` | 2.433056200010469 |
 | `assessment_history/3/objective` | 0.19338755136279562 |
 | `assessment_history/3/raw_bracket` | 0.19338644393668747 |
 | `assessment_history/3/raw_gap` | 1.10741503923234e-06 |
 | `assessment_history/3/withdrawal` | — |
 | `assessment_history/4/contributes` | true |
-| `assessment_history/4/elapsed_seconds` | 0.6542255999956978 |
+| `assessment_history/4/elapsed_seconds` | 2.482422300003236 |
 | `assessment_history/4/objective` | 0.1933875513627738 |
 | `assessment_history/4/raw_bracket` | 0.1933874442562546 |
 | `assessment_history/4/raw_gap` | 1.0699518404599928e-07 |
@@ -1552,8 +1552,8 @@ gen, ok, err, disc
 | `max_iterations` | 5 |
 | `method` | fw |
 | `policy` | explicit-v1 |
-| `preparation_seconds` | 0.006161400007840712 |
-| `solver_seconds` | 0.664313499997661 |
+| `preparation_seconds` | 0.009960399998817593 |
+| `solver_seconds` | 2.5104690000007395 |
 | `termination` | budget_exhausted |
 
 *best_contributing_candidate/point/0/imag*

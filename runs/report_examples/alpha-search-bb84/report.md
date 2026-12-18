@@ -906,10 +906,10 @@ How the search stopped, as a whole: The search did not meet its gap target (1e-1
 
 | alpha | Phase | Key length | h_lb | Score | Reason | Set aside | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.0001 | coarse | 0 | 0.2499935024617661 | -297559.06497541536 | enclosed_bound_reported | — | 1.7013462999966578 |
-| 1.00316227766 | coarse | 0 | 0.24979522952443534 | -7047.880685765953 | enclosed_bound_reported | — | 1.7718066000015824 |
-| 1.1 | coarse | 2081 | 0.24400728994250598 | 2081.0 | enclosed_bound_reported | — | 1.7608987999992678 |
-| 1.01182902683 | refine | 0 | 0.2492413326654987 | -102.72091592832885 | enclosed_bound_reported | — | 1.6740677000052528 |
+| 1.0001 | coarse | 0 | 0.2499935024617661 | -297559.06497541536 | enclosed_bound_reported | — | 1.7419139000121504 |
+| 1.00316227766 | coarse | 0 | 0.24979522952443534 | -7047.880685765953 | enclosed_bound_reported | — | 2.6303791999962414 |
+| 1.1 | coarse | 2081 | 0.24400728994250598 | 2081.0 | enclosed_bound_reported | — | 1.9209256000031019 |
+| 1.01182902683 | refine | 0 | 0.2492413326654987 | -102.72091592832885 | enclosed_bound_reported | — | 1.849904200003948 |
 
 ### <a id="security-claims"></a>Security claims
 
@@ -1032,13 +1032,13 @@ How the search stopped, as a whole: The search did not meet its gap target (1e-1
 
 | Provenance | Value |
 | --- | --- |
-| report_id | a1ff42093638abd2e0db988f253f4374df45ce9b58f777778dedaa771cd5c7dc |
+| report_id | cdae77f7b7a86ab210d26990b308ab93eef0e674ce04be6bc21c4385fa508a77 |
 | record_schema_version | 0.47.0 |
 | report_schema_version | 0.37.0 |
 | created_by | runs.report_examples.generate |
 | config_digest | 4314deec10f11dfcb900399e9bf2c5263018170b93cb1bb45f13033338d6d0b2 |
-| engine | distribution_version = 0.0.1.dev0; git_commit = 2edfc77cd6d961126952313a1a10fed3970696e1; git_dirty = false |
-| platform | numpy = 2.5.3; oracle = (capabilities = (choi_form, complex_hermitian_psd, direct_sum_sectors, equality_rows, inequality_rows); max_sector_dim = none; name = qics-sector-choi; version = 1.1.3); python = 3.14.6; qics = 1.1.3; scipy = 1.18.1 |
+| engine | distribution_version = 0.2.0; git_commit = 5dea05b8d6563fc28c3aaa56c1451922234493d5; git_dirty = false |
+| platform | numpy = 2.5.4; oracle = (capabilities = (choi_form, complex_hermitian_psd, direct_sum_sectors, equality_rows, inequality_rows); max_sector_dim = none; name = qics-sector-choi; version = 1.1.3); python = 3.14.6; qics = 1.1.3; scipy = 1.18.1 |
 | final_iterate | — |
 | reproduce | config_pointer = [record](record.md#p-.payload.config) |
 
@@ -1079,10 +1079,10 @@ How the search stopped, as a whole: The search did not meet its gap target (1e-1
 | compilation | — | declaration | `0bba6be1b6cecc1a8c65e623cbd0e3191775f95d25b6756a1572a7c0a351d1dc` |
 | honest_model | — | honest_distribution | `91700c4b665fb3385686fca8118fadd2b2d91c7908649a8d872ae5c190df25a7` |
 | acceptance_construction | — | acceptance_set | `640e25dbda0673544e691e90828457cc3a8f5e60e3d026cb47421030fc81f8af` |
-| docking | — | docked_declaration | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
-| bundle_write | — | bundle | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
-| bundle_read | — | bundle | `1e57768f0a85f590f2764d6446b12ad158d8af53285f738ef51f1732ec4f1dd5` |
-| solve | — | key_rate_result | `152a205bfe02510d7e2d89f79f0445f74f1b8340c201dc1b122b8fd86bd92d0a` |
+| docking | — | docked_declaration | `dbf0cbc8ab8b627b2023c1ad9fc2096f8c4a52c2d24666fc840d1e1cea1b51e5` |
+| bundle_write | — | bundle | `dbf0cbc8ab8b627b2023c1ad9fc2096f8c4a52c2d24666fc840d1e1cea1b51e5` |
+| bundle_read | — | bundle | `dbf0cbc8ab8b627b2023c1ad9fc2096f8c4a52c2d24666fc840d1e1cea1b51e5` |
+| solve | — | key_rate_result | `b78a7c7ebc3a239106c75d50d20097f268d46438a75cda486875d00e72108802` |
 
 ### <a id="glossary"></a>Glossary
 

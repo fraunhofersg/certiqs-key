@@ -81,7 +81,7 @@ they open the committed PDFs from a checkout.
 Each record names its engine in `payload.provenance.engine`
 (`git_commit`, `git_dirty`). The records are one full generation at record
 schema 0.47.0, run on a clean checkout of
-`2edfc77cd6d961126952313a1a10fed3970696e1` on Windows (Python 3.14), so they
+`5dea05b8d6563fc28c3aaa56c1451922234493d5` on Windows (Python 3.14), so they
 carry `git_dirty: false`; the reports and excerpts are rendered from them at
 report schema 0.37.0.
 

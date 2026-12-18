@@ -1249,13 +1249,13 @@ Every block's reference, radii, flags and record pointers, the reduction's own r
 
 | Provenance | Value |
 | --- | --- |
-| report_id | 00e777f492c568509c82f3af0183f604cd3e7c64a7536b5d4c681baa62bfdeb2 |
+| report_id | 4f77a985fae406ae651db6ff90b0294f9d2ded39647e64b0a96b6da811101914 |
 | record_schema_version | 0.47.0 |
 | report_schema_version | 0.37.0 |
 | created_by | runs.report_examples.generate |
 | config_digest | 56c6b170d6dc110d25417ffb97d9b8dad07da9e0024a68ac8625b847c478f131 |
-| engine | distribution_version = 0.0.1.dev0; git_commit = 2edfc77cd6d961126952313a1a10fed3970696e1; git_dirty = false |
-| platform | numpy = 2.5.3; oracle = (capabilities = (choi_form, complex_hermitian_psd, direct_sum_sectors, equality_rows, inequality_rows); max_sector_dim = none; name = qics-sector-choi; version = 1.1.3); python = 3.14.6; qics = 1.1.3; scipy = 1.18.1 |
+| engine | distribution_version = 0.2.0; git_commit = 5dea05b8d6563fc28c3aaa56c1451922234493d5; git_dirty = false |
+| platform | numpy = 2.5.4; oracle = (capabilities = (choi_form, complex_hermitian_psd, direct_sum_sectors, equality_rows, inequality_rows); max_sector_dim = none; name = qics-sector-choi; version = 1.1.3); python = 3.14.6; qics = 1.1.3; scipy = 1.18.1 |
 | final_iterate | — |
 | reproduce | config_pointer = [record](record.md#p-.payload.config) |
 
@@ -1300,10 +1300,10 @@ Every block's reference, radii, flags and record pointers, the reduction's own r
 | compilation | — | declaration | `1ac466606a7b96be885dcc20898604eb19a6f9af0b0887d57d62bc78f0df0b97` |
 | honest_model | — | honest_distribution | `7f156f03b6239f5c3715fe0c9e3ab3cd8067a0c2745f4e44b51644a01c8ea2dd` |
 | acceptance_construction | — | acceptance_set | `ed63a2340bda96e78588cdb63b6433404afa93970b21097e17cfbc01a72902a4` |
-| docking | — | docked_declaration | `9f9f6b1933a5e1694551ac0320c858a6d4369edcea48ec781e1bf8001e9e79a3` |
-| bundle_write | — | bundle | `9f9f6b1933a5e1694551ac0320c858a6d4369edcea48ec781e1bf8001e9e79a3` |
-| bundle_read | — | bundle | `9f9f6b1933a5e1694551ac0320c858a6d4369edcea48ec781e1bf8001e9e79a3` |
-| solve | — | key_rate_result | `88b24eb95e809d5aa2ab725b5eb11ee95ccd8e84f9fe32cb0ec19907cf742c11` |
+| docking | — | docked_declaration | `b544f4300806cbc750e4ce2a2c6f175aff05dd8cc0ff1af59012e17460adeee1` |
+| bundle_write | — | bundle | `b544f4300806cbc750e4ce2a2c6f175aff05dd8cc0ff1af59012e17460adeee1` |
+| bundle_read | — | bundle | `b544f4300806cbc750e4ce2a2c6f175aff05dd8cc0ff1af59012e17460adeee1` |
+| solve | — | key_rate_result | `061a6f7b55abdbb3a475d5a0ce1758adb95596d3d6234395e1a4b1a05570a4ec` |
 
 ### <a id="glossary"></a>Glossary
 
